@@ -30,8 +30,13 @@ export default function NotificationsView() {
   const [messageDe, setMessageDe] = useState('');
   const [messageNl, setMessageNl] = useState('');
   
-  const [deeplinkType, setDeeplinkType] = useState('app'); // 'app', 'profile', 'event', 'venue'
+  const [pushType, setPushType] = useState<LinkType>('notification');
+  const [pushLink, setPushLink] = useState('');
+  const [detailsType, setDetailsType] = useState<LinkType>('none');
   const [deeplink, setDeeplink] = useState('');
+  const [buttonText, setButtonText] = useState<Record<'en' | 'tr' | 'de' | 'nl', string>>({ en: '', tr: '', de: '', nl: '' });
+  const [buttonLang, setButtonLang] = useState<'en' | 'tr' | 'de' | 'nl'>('en');
+  const [searchFor, setSearchFor] = useState<'push' | 'details'>('details');
   
   const [showSearchModal, setShowSearchModal] = useState(false);
   const [searchTarget, setSearchTarget] = useState<'event' | 'venue' | null>(null);
@@ -42,8 +47,23 @@ export default function NotificationsView() {
   
   const [userCount, setUserCount] = useState<number | null>(null);
   const [isCounting, setIsCounting] = useState(false);
+  const [countError, setCountError] = useState('');
   
   const [isSending, setIsSending] = useState(false);
+  const [testers, setTesters] = useState<{ id: string; username: string | null; first_name: string | null; last_name: string | null; photo_url: string | null }[]>([]);
+  const [selectedTesters, setSelectedTesters] = useState<Set<string>>(new Set());
+  const [isSendingTest, setIsSendingTest] = useState(false);
+  const [testResult, setTestResult] = useState('');
+
+  useEffect(() => {
+    (async () => {
+      const { data } = await supabase.rpc('admin_list_test_recipients');
+      if (data) {
+        setTesters(data as any[]);
+        setSelectedTesters(new Set((data as any[]).map((u) => u.id)));
+      }
+    })();
+  }, []);
   const [sendError, setSendError] = useState('');
   const [sendSuccess, setSendSuccess] = useState(false);
 
@@ -65,16 +85,26 @@ export default function NotificationsView() {
     fetchOptions();
   }, []);
 
-  useEffect(() => {
-    if (deeplinkType === 'app') setDeeplink('');
-    else if (deeplinkType === 'profile') setDeeplink('/profile');
-    else if (deeplinkType === 'event') {
-      if (!deeplink.startsWith('/events/')) setDeeplink('');
+  const applyPreset = (which: 'push' | 'details', t: LinkType) => {
+    const setType = which === 'push' ? setPushType : setDetailsType;
+    const setValue = which === 'push' ? setPushLink : setDeeplink;
+    setType(t);
+    const preset = PRESETS.find((p) => p.type === t);
+    if (t === 'event' || t === 'venue') {
+      setValue('');
+      openSearch(which, t);
+    } else if (t !== 'custom') {
+      setValue(preset?.value ?? '');
     }
-    else if (deeplinkType === 'venue') {
-      if (!deeplink.startsWith('/venues/')) setDeeplink('');
-    }
-  }, [deeplinkType]);
+  };
+
+  const openSearch = (which: 'push' | 'details', t: 'event' | 'venue') => {
+    setSearchFor(which);
+    setSearchTarget(t);
+    setShowSearchModal(true);
+    setModalSearchTerm('');
+    setSearchResults([]);
+  };
 
   useEffect(() => {
     if (!showSearchModal || !searchTarget) return;
@@ -122,28 +152,23 @@ export default function NotificationsView() {
       if (orientationId) params.p_sexual_orientation_id = parseInt(orientationId);
       if (accountTier) params.p_account_tier = accountTier;
       
+      setCountError('');
       const { data, error } = await supabase.rpc('admin_get_segmented_user_count', params);
       if (error) throw error;
-      setUserCount(data as number);
+      const n = typeof data === 'number' ? data : Number((data as any)?.count ?? data);
+      if (!Number.isFinite(n)) throw new Error(`Unexpected response: ${JSON.stringify(data)}`);
+      setUserCount(n);
     } catch (err: any) {
       console.error(err);
+      setUserCount(null);
+      setCountError(err?.message || 'Failed to calculate target size');
     } finally {
       setIsCounting(false);
     }
   };
 
-  const handleSend = async () => {
-    if (!titleEn || !messageEn) {
-      setSendError('English title and message are required.');
-      return;
-    }
-    
-    setIsSending(true);
-    setSendError('');
-    setSendSuccess(false);
-    
-    try {
-      const params: any = {
+  const buildContentParams = () => {
+    const params: any = {
         p_title_en: titleEn,
         p_title_tr: titleTr || titleEn,
         p_title_de: titleDe || titleEn,
@@ -153,7 +178,54 @@ export default function NotificationsView() {
         p_message_de: messageDe || messageEn,
         p_message_nl: messageNl || messageEn,
         p_deeplink: deeplink || null,
+        p_push_link: pushLink || null,
       };
+      if (deeplink) {
+        (['en', 'tr', 'de', 'nl'] as const).forEach((l) => {
+          if (buttonText[l].trim()) params[`p_button_text_${l}`] = buttonText[l].trim();
+        });
+      }
+    return params;
+  };
+
+  const handleSendTest = async () => {
+    if (!titleEn || !messageEn) { setSendError('English title and message are required.'); return; }
+    if (!selectedTesters.size) { setSendError('Select at least one test account.'); return; }
+    setIsSendingTest(true);
+    setSendError('');
+    setTestResult('');
+    try {
+      const { data, error } = await supabase.rpc('admin_send_test_notification', {
+        ...buildContentParams(),
+        p_user_ids: [...selectedTesters],
+      });
+      if (error) throw error;
+      setTestResult(`Test sent to ${data ?? selectedTesters.size} account(s). Check the phone(s), then send to everyone.`);
+    } catch (err: any) {
+      setSendError(err.message || 'Failed to send test notification');
+    } finally {
+      setIsSendingTest(false);
+    }
+  };
+
+  const handleSend = async () => {
+    if (!titleEn || !messageEn) {
+      setSendError('English title and message are required.');
+      return;
+    }
+    if (selectedTesters.size > 0) {
+      setSendError('Deselect all test accounts before sending to everyone.');
+      return;
+    }
+    if (!confirm(`Send this notification to ${userCount !== null ? userCount : 'all targeted'} users? This cannot be undone.`)) return;
+    
+    setIsSending(true);
+    setSendError('');
+    setSendSuccess(false);
+    setTestResult('');
+    
+    try {
+      const params: any = buildContentParams();
       
       if (minAge) params.p_min_age = parseInt(minAge);
       if (maxAge) params.p_max_age = parseInt(maxAge);
@@ -171,7 +243,10 @@ export default function NotificationsView() {
       setTitleEn(''); setTitleTr(''); setTitleDe(''); setTitleNl('');
       setMessageEn(''); setMessageTr(''); setMessageDe(''); setMessageNl('');
       setDeeplink('');
-      setDeeplinkType('app');
+      setDetailsType('none');
+      setButtonText({ en: '', tr: '', de: '', nl: '' });
+      setPushLink('');
+      setPushType('notification');
       
     } catch (err: any) {
       setSendError(err.message || 'Failed to send notifications');
@@ -245,6 +320,7 @@ export default function NotificationsView() {
                 {userCount !== null && (
                   <p className="text-sm">Targeting <strong className="text-live-red text-lg">{userCount}</strong> users</p>
                 )}
+                {countError && <p className="text-xs text-red-300 max-w-xs">{countError}</p>}
               </div>
               <Button onClick={handleCalculateCount} disabled={isCounting} variant="outline" className="border-white/20 hover:bg-white/10">
                 {isCounting ? <Loader2 className="size-4 animate-spin mr-2" /> : null}
@@ -296,33 +372,59 @@ export default function NotificationsView() {
               </div>
             </details>
             
-            <div>
-              <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-white/50">Deeplink Target</label>
-              <div className="grid grid-cols-2 gap-2 mb-3">
-                <Button variant={deeplinkType === 'app' ? 'default' : 'outline'} onClick={() => setDeeplinkType('app')} className={deeplinkType === 'app' ? 'bg-live-red hover:bg-live-red/90 text-white' : 'border-white/10 bg-black/40 hover:bg-white/10 hover:text-white'}>Open App</Button>
-                <Button variant={deeplinkType === 'profile' ? 'default' : 'outline'} onClick={() => setDeeplinkType('profile')} className={deeplinkType === 'profile' ? 'bg-live-red hover:bg-live-red/90 text-white' : 'border-white/10 bg-black/40 hover:bg-white/10 hover:text-white'}>Open Profile</Button>
-                <Button variant={deeplinkType === 'event' ? 'default' : 'outline'} onClick={() => { setDeeplinkType('event'); setSearchTarget('event'); setShowSearchModal(true); setModalSearchTerm(''); setSearchResults([]); }} className={deeplinkType === 'event' ? 'bg-live-red hover:bg-live-red/90 text-white' : 'border-white/10 bg-black/40 hover:bg-white/10 hover:text-white'}>Open Event</Button>
-                <Button variant={deeplinkType === 'venue' ? 'default' : 'outline'} onClick={() => { setDeeplinkType('venue'); setSearchTarget('venue'); setShowSearchModal(true); setModalSearchTerm(''); setSearchResults([]); }} className={deeplinkType === 'venue' ? 'bg-live-red hover:bg-live-red/90 text-white' : 'border-white/10 bg-black/40 hover:bg-white/10 hover:text-white'}>Open Venue</Button>
-              </div>
-              
-              <Input 
-                value={deeplink} 
-                onChange={(e) => setDeeplink(e.target.value)} 
-                placeholder={deeplinkType === 'app' ? 'No specific target (opens app)' : 'e.g. /events/uuid-here'} 
-                className="bg-black/40 border-white/10 text-sm" 
-                readOnly={deeplinkType === 'event' || deeplinkType === 'venue' || deeplinkType === 'profile' || deeplinkType === 'app'}
+            <div className="space-y-5">
+              <LinkPicker
+                label="1 · Push tap opens"
+                hint="Where tapping the push notification takes the user (needs the latest app build; older builds open the notification detail)."
+                mode="push"
+                type={pushType}
+                value={pushLink}
+                onType={(t) => applyPreset('push', t)}
+                onValue={setPushLink}
+                onSearch={(t) => openSearch('push', t)}
               />
-              {(deeplinkType === 'event' || deeplinkType === 'venue') && (
-                <Button 
-                  variant="link" 
-                  className="px-0 text-live-red hover:text-live-red/80 h-auto mt-2 text-xs"
-                  onClick={() => { setSearchTarget(deeplinkType); setShowSearchModal(true); setModalSearchTerm(''); setSearchResults([]); }}
-                >
-                  Search for another {deeplinkType}
-                </Button>
+              <LinkPicker
+                label="2 · Details button link"
+                hint="Where the Details button on the notification detail page goes. None = no Details button."
+                mode="details"
+                type={detailsType}
+                value={deeplink}
+                onType={(t) => applyPreset('details', t)}
+                onValue={setDeeplink}
+                onSearch={(t) => openSearch('details', t)}
+              />
+              {deeplink && (
+                <div>
+                  <label className="mb-1 block text-xs font-bold uppercase tracking-wider text-white/50">Button text</label>
+                  <p className="mb-2 text-xs text-white/40">Optional. Shown in the user&apos;s app language, falling back to English, then &quot;Details&quot;.</p>
+                  <div className="mb-2 flex gap-1">
+                    {(['en', 'tr', 'de', 'nl'] as const).map((l) => (
+                      <button
+                        key={l}
+                        type="button"
+                        onClick={() => setButtonLang(l)}
+                        className={`rounded-md px-3 py-1 text-xs font-bold uppercase ${buttonLang === l ? 'bg-live-red text-white' : 'bg-black/40 text-white/50 hover:text-white'}`}
+                      >
+                        {l}{buttonText[l] ? ' •' : ''}
+                      </button>
+                    ))}
+                  </div>
+                  <Input
+                    value={buttonText[buttonLang]}
+                    onChange={(e) => setButtonText((prev) => ({ ...prev, [buttonLang]: e.target.value }))}
+                    placeholder={buttonLang === 'en' ? 'Details' : buttonText.en || 'Details'}
+                    maxLength={40}
+                    className="bg-black/40 border-white/10 text-sm"
+                  />
+                </div>
               )}
+              <div className="rounded-lg border border-dashed border-white/10 p-3 text-xs text-white/50">
+                <span className="font-bold uppercase tracking-wider text-white/40">Preview: </span>
+                Push tap → <span className="font-mono text-white/70">{describeLink(pushLink, 'push')}</span>
+                <span className="mx-2">·</span>
+                {(buttonText.en.trim() || 'Details')} button → <span className="font-mono text-white/70">{describeLink(deeplink, 'details')}</span>
+              </div>
             </div>
-            
             {sendError && (
               <div className="flex gap-2 rounded-lg border border-red-500/30 bg-red-500/10 p-3 text-sm text-red-300">
                 <AlertTriangle className="mt-0.5 size-4 shrink-0" /><span>{sendError}</span>
@@ -335,10 +437,47 @@ export default function NotificationsView() {
               </div>
             )}
             
-            <Button onClick={handleSend} disabled={isSending} className="w-full bg-live-red hover:bg-live-red/90 text-white gap-2">
+            <div className="rounded-lg border border-white/10 bg-black/20 p-4 space-y-3">
+              <div>
+                <div className="text-xs font-bold uppercase tracking-wider text-white/50">Test first</div>
+                <p className="text-xs text-white/40">Sends only to the selected admin accounts. Segment filters are ignored.</p>
+              </div>
+              {testers.length === 0 ? (
+                <p className="text-xs text-white/40">No admin accounts found.</p>
+              ) : (
+                <div className="flex flex-wrap gap-2">
+                  {testers.map((u) => {
+                    const on = selectedTesters.has(u.id);
+                    const name = [u.first_name, u.last_name].filter(Boolean).join(' ') || u.username || 'Admin';
+                    return (
+                      <button key={u.id} type="button"
+                        onClick={() => setSelectedTesters((p) => { const n = new Set(p); n.has(u.id) ? n.delete(u.id) : n.add(u.id); return n; })}
+                        className={`flex items-center gap-2 rounded-full border py-1 pl-1 pr-3 text-sm ${on ? 'border-live-red bg-live-red/15 text-white' : 'border-white/10 bg-black/40 text-white/50 hover:text-white'}`}>
+                        <span className="size-6 overflow-hidden rounded-full bg-white/10">
+                          {u.photo_url && <img src={u.photo_url} alt="" className="h-full w-full object-cover" />}
+                        </span>
+                        {name}
+                        <input type="checkbox" readOnly checked={on} className="accent-[#ff2d55]" />
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+              <Button onClick={handleSendTest} disabled={isSendingTest || isSending || !selectedTesters.size} variant="outline"
+                className="w-full border-white/20 hover:bg-white/10 gap-2">
+                {isSendingTest ? <Loader2 className="size-4 animate-spin" /> : <Send className="size-4" />}
+                Send only to selected ({selectedTesters.size})
+              </Button>
+              {testResult && <p className="text-xs text-green-300">{testResult}</p>}
+            </div>
+
+            <Button onClick={handleSend} disabled={isSending || isSendingTest || selectedTesters.size > 0} className="w-full bg-live-red hover:bg-live-red/90 text-white gap-2">
               {isSending ? <Loader2 className="size-4 animate-spin" /> : <Send className="size-4" />}
-              Send Notification
+              Send to all targeted users
             </Button>
+            {selectedTesters.size > 0 && (
+              <p className="text-center text-xs text-white/40">Deselect all test accounts to enable sending to everyone.</p>
+            )}
           </div>
         </div>
       </div>
@@ -381,7 +520,8 @@ export default function NotificationsView() {
                     <button
                       key={item.id}
                       onClick={() => {
-                        setDeeplink(`/${searchTarget}s/${item.id}`);
+                        const link = `/${searchTarget}/${item.id}`;
+                        if (searchFor === 'push') setPushLink(link); else setDeeplink(link);
                         setShowSearchModal(false);
                       }}
                       className="w-full flex items-center gap-3 p-3 hover:bg-white/5 transition-colors text-left"
@@ -406,5 +546,72 @@ export default function NotificationsView() {
         </div>
       )}
     </AdminLayout>
+  );
+}
+
+type LinkType = 'notification' | 'none' | 'app' | 'event' | 'venue' | 'profile' | 'likes' | 'custom';
+
+const PRESETS: { type: LinkType; label: string; value: string; only?: 'push' | 'details' }[] = [
+  { type: 'notification', label: 'Notification detail', value: '', only: 'push' },
+  { type: 'none', label: 'None', value: '', only: 'details' },
+  { type: 'app', label: 'Open app', value: '/', only: 'push' },
+  { type: 'event', label: 'Event', value: '' },
+  { type: 'venue', label: 'Venue', value: '' },
+  { type: 'profile', label: 'Profile', value: '/profile' },
+  { type: 'likes', label: 'Likes', value: '/chat/likes/received' },
+  { type: 'custom', label: 'Custom path', value: '' },
+];
+
+function describeLink(value: string, mode: 'push' | 'details') {
+  if (!value || value === 'notification') return mode === 'push' ? 'notification detail' : '(no Details button)';
+  if (value === '/') return 'Home';
+  return value;
+}
+
+function LinkPicker(props: {
+  label: string;
+  hint: string;
+  mode: 'push' | 'details';
+  type: LinkType;
+  value: string;
+  onType: (t: LinkType) => void;
+  onValue: (v: string) => void;
+  onSearch: (t: 'event' | 'venue') => void;
+}) {
+  const { label, hint, mode, type, value, onType, onValue, onSearch } = props;
+  const presets = PRESETS.filter((p) => !p.only || p.only === mode);
+  return (
+    <div>
+      <label className="mb-1 block text-xs font-bold uppercase tracking-wider text-white/50">{label}</label>
+      <p className="mb-2 text-xs text-white/40">{hint}</p>
+      <div className="mb-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
+        {presets.map((p) => (
+          <Button
+            key={p.type}
+            variant={type === p.type ? 'default' : 'outline'}
+            onClick={() => onType(p.type)}
+            className={type === p.type ? 'bg-live-red hover:bg-live-red/90 text-white' : 'border-white/10 bg-black/40 hover:bg-white/10 hover:text-white'}
+          >
+            {p.label}
+          </Button>
+        ))}
+      </div>
+      <Input
+        value={value}
+        onChange={(e) => onValue(e.target.value)}
+        placeholder={type === 'custom' ? 'e.g. /event/<id>, bouncinn://..., https://bouncinn.com/...' : describeLink('', mode)}
+        className="bg-black/40 border-white/10 text-sm"
+        readOnly={type !== 'custom' && type !== 'profile'}
+      />
+      {(type === 'event' || type === 'venue') && (
+        <Button
+          variant="link"
+          className="px-0 text-live-red hover:text-live-red/80 h-auto mt-2 text-xs"
+          onClick={() => onSearch(type)}
+        >
+          {value ? `Pick another ${type}` : `Pick ${type}`}
+        </Button>
+      )}
+    </div>
   );
 }

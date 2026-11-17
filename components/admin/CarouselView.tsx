@@ -7,6 +7,7 @@ import { Loader2, Plus, Edit2, Trash2, Calendar, GripVertical, Search, X } from 
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useDebounce } from 'use-debounce';
+import DateTimePicker, { toLocalValue } from '@/components/admin/DateTimePicker';
 
 export default function CarouselView() {
   const [items, setItems] = useState<any[]>([]);
@@ -69,9 +70,9 @@ export default function CarouselView() {
     const nextWeek = new Date(now);
     nextWeek.setDate(now.getDate() + 7);
     
-    setFormStartTime(now.toISOString().slice(0, 16));
-    setFormEndTime(nextWeek.toISOString().slice(0, 16));
-    setFormSponsoredEnds(nextWeek.toISOString().slice(0, 16));
+    setFormStartTime(toLocalValue(now));
+    setFormEndTime(toLocalValue(nextWeek));
+    setFormSponsoredEnds(toLocalValue(nextWeek));
     
     setFormIndex(items.length);
     setFormImage('');
@@ -89,9 +90,9 @@ export default function CarouselView() {
     setFormType(item.type);
     setFormStatus(item.status);
     
-    setFormStartTime(new Date(item.start_time).toISOString().slice(0, 16));
-    setFormEndTime(new Date(item.end_time).toISOString().slice(0, 16));
-    setFormSponsoredEnds(new Date(item.sponsored_ends).toISOString().slice(0, 16));
+    setFormStartTime(toLocalValue(item.start_time));
+    setFormEndTime(toLocalValue(item.end_time));
+    setFormSponsoredEnds(toLocalValue(item.sponsored_ends));
     
     setFormIndex(item.carousel_index);
     setFormImage(item.image_url || '');
@@ -341,18 +342,18 @@ export default function CarouselView() {
                 )}
               </div>
 
-              <div className="grid grid-cols-3 gap-4">
+              <div className="grid gap-4 md:grid-cols-3">
                 <div>
                   <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-white/50">Start Time</label>
-                  <Input type="datetime-local" value={formStartTime} onChange={(e) => setFormStartTime(e.target.value)} className="bg-black/40 border-white/10" />
+                  <DateTimePicker value={formStartTime} onChange={setFormStartTime} defaultTime="00:00" placeholder="Start date & time" />
                 </div>
                 <div>
                   <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-white/50">End Time</label>
-                  <Input type="datetime-local" value={formEndTime} onChange={(e) => setFormEndTime(e.target.value)} className="bg-black/40 border-white/10" />
+                  <DateTimePicker value={formEndTime} onChange={setFormEndTime} defaultTime="23:55" minDate={formStartTime} placeholder="End date & time" />
                 </div>
                 <div>
                   <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-white/50">Sponsor Ends</label>
-                  <Input type="datetime-local" value={formSponsoredEnds} onChange={(e) => setFormSponsoredEnds(e.target.value)} className="bg-black/40 border-white/10" />
+                  <DateTimePicker value={formSponsoredEnds} onChange={setFormSponsoredEnds} defaultTime="23:55" minDate={formStartTime} placeholder="Sponsor end date & time" />
                 </div>
               </div>
               

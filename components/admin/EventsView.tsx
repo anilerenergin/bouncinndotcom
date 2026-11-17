@@ -7,7 +7,7 @@ import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import {
   Loader2, AlertTriangle, Search, ChevronLeft, 
-  ChevronRight, ArrowUpDown, Calendar, MapPin
+  ChevronRight, ArrowUpDown, Calendar, MapPin, Plus
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -106,6 +106,9 @@ export default function EventsView() {
             Manage all events across venues. Showing {events.length} of {totalCount} events.
           </p>
         </div>
+        <Link href={`/${currentLocale}/admin/events/new`}>
+          <Button className="bg-live-red hover:bg-live-red/90 text-white gap-2"><Plus className="size-4" /> Add Event</Button>
+        </Link>
       </div>
 
       {error && (

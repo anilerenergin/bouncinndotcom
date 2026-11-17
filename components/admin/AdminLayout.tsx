@@ -5,7 +5,7 @@ import { useRouter, usePathname, useParams } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
 import { supabase } from '@/lib/supabase';
-import { Loader2, LogOut, BarChart3, LayoutDashboard, Users, SlidersHorizontal, Calendar, MapPin, Menu, X, Flag, Bell, Image as ImageIcon } from 'lucide-react';
+import { Loader2, LogOut, BarChart3, LayoutDashboard, Users, SlidersHorizontal, Calendar, MapPin, Menu, X, Flag, Bell, Image as ImageIcon, Building2, Clock, Ticket, UserCheck } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { clsx } from 'clsx';
 
@@ -68,9 +68,13 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
     { name: 'Users', href: `/${currentLocale}/admin/users`, icon: Users },
     { name: 'Events', href: `/${currentLocale}/admin/events`, icon: Calendar },
     { name: 'Venues', href: `/${currentLocale}/admin/venues`, icon: MapPin },
+    { name: 'Guests', href: `/${currentLocale}/admin/guests`, icon: UserCheck },
+    { name: 'Organizations', href: `/${currentLocale}/admin/organizations`, icon: Building2 },
+    { name: 'Promo Codes', href: `/${currentLocale}/admin/promo-codes`, icon: Ticket },
     { name: 'Reports', href: `/${currentLocale}/admin/reports`, icon: Flag },
     { name: 'Notifications', href: `/${currentLocale}/admin/notifications`, icon: Bell },
     { name: 'Carousel', href: `/${currentLocale}/admin/carousel`, icon: ImageIcon },
+    { name: 'Cron Jobs', href: `/${currentLocale}/admin/cron`, icon: Clock },
   ];
 
   const activeItem = navItems.find(item =>

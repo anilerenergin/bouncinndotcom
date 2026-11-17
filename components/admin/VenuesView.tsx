@@ -7,7 +7,7 @@ import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import {
   Loader2, AlertTriangle, Search, ChevronLeft,
-  ChevronRight, ArrowUpDown, MapPin, Users, Eye
+  ChevronRight, ArrowUpDown, MapPin, Users, Eye, Plus
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -87,6 +87,9 @@ export default function VenuesView() {
           <h2 className="text-2xl font-black tracking-tight sm:text-3xl">Venues</h2>
           <p className="mt-1 text-sm text-white/60">Showing {venues.length} of {totalCount} venues.</p>
         </div>
+        <Link href={`/${currentLocale}/admin/venues/new`}>
+          <Button className="bg-live-red hover:bg-live-red/90 text-white gap-2"><Plus className="size-4" /> Add Venue</Button>
+        </Link>
       </div>
 
       {error && (
