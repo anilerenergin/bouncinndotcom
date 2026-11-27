@@ -1,16 +1,8 @@
-import { SiteShell } from '@/components/SiteShell';
-import { AppPromotionsSection } from '@/components/sections/AppPromotionsSection';
-import { HowItWorksSection } from '@/components/sections/HowItWorksSection';
-import { RealTimeContextSection } from '@/components/sections/RealTimeContextSection';
+import { redirect } from 'next/navigation';
+import { localizedPath } from '@/lib/site';
 
-export default function AppPage() {
-  return (
-    <SiteShell>
-      <div className="pt-36 md:pt-24">
-        <HowItWorksSection />
-        <RealTimeContextSection />
-        <AppPromotionsSection />
-      </div>
-    </SiteShell>
-  );
+// The app explainer now lives on the home page.
+export default async function AppPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  redirect(`${localizedPath(locale, '/')}#how-it-works`);
 }

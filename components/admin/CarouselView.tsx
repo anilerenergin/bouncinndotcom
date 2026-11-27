@@ -25,7 +25,6 @@ export default function CarouselView() {
   const [formStatus, setFormStatus] = useState('active');
   const [formStartTime, setFormStartTime] = useState('');
   const [formEndTime, setFormEndTime] = useState('');
-  const [formSponsoredEnds, setFormSponsoredEnds] = useState('');
   const [formIndex, setFormIndex] = useState(0);
   const [formImage, setFormImage] = useState('');
   const [formDeeplink, setFormDeeplink] = useState('');
@@ -72,7 +71,6 @@ export default function CarouselView() {
     
     setFormStartTime(toLocalValue(now));
     setFormEndTime(toLocalValue(nextWeek));
-    setFormSponsoredEnds(toLocalValue(nextWeek));
     
     setFormIndex(items.length);
     setFormImage('');
@@ -92,7 +90,6 @@ export default function CarouselView() {
     
     setFormStartTime(toLocalValue(item.start_time));
     setFormEndTime(toLocalValue(item.end_time));
-    setFormSponsoredEnds(toLocalValue(item.sponsored_ends));
     
     setFormIndex(item.carousel_index);
     setFormImage(item.image_url || '');
@@ -112,9 +109,9 @@ export default function CarouselView() {
         p_sponsored_title: formTitle,
         p_type: formType,
         p_start_time: new Date(formStartTime).toISOString(),
-        p_end_time: new Date(formEndTime).toISOString(),
+        // Empty end time = shown forever.
+        p_end_time: formEndTime ? new Date(formEndTime).toISOString() : null,
         p_carousel_index: parseInt(formIndex.toString()),
-        p_sponsored_ends: new Date(formSponsoredEnds).toISOString(),
         p_status: formStatus,
         p_event_id: formEventId,
         p_venue_id: formVenueId,
@@ -246,7 +243,7 @@ export default function CarouselView() {
                 )}
                 <div className="text-xs text-white/60 flex items-center gap-1 pt-1">
                   <Calendar className="size-3 text-white/40" /> 
-                  {new Date(item.start_time).toLocaleDateString()} - {new Date(item.end_time).toLocaleDateString()}
+                  {new Date(item.start_time).toLocaleDateString()} - {item.end_time ? new Date(item.end_time).toLocaleDateString() : 'No end'}
                 </div>
               </div>
               
@@ -342,18 +339,19 @@ export default function CarouselView() {
                 )}
               </div>
 
-              <div className="grid gap-4 md:grid-cols-3">
+              <div className="grid gap-4 md:grid-cols-2">
                 <div>
                   <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-white/50">Start Time</label>
                   <DateTimePicker value={formStartTime} onChange={setFormStartTime} defaultTime="00:00" placeholder="Start date & time" />
                 </div>
                 <div>
                   <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-white/50">End Time</label>
-                  <DateTimePicker value={formEndTime} onChange={setFormEndTime} defaultTime="23:55" minDate={formStartTime} placeholder="End date & time" />
-                </div>
-                <div>
-                  <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-white/50">Sponsor Ends</label>
-                  <DateTimePicker value={formSponsoredEnds} onChange={setFormSponsoredEnds} defaultTime="23:55" minDate={formStartTime} placeholder="Sponsor end date & time" />
+                  <DateTimePicker value={formEndTime} onChange={setFormEndTime} defaultTime="23:55" minDate={formStartTime} placeholder="No end (shown forever)" />
+                  {formEndTime && (
+                    <button type="button" onClick={() => setFormEndTime('')} className="mt-1 text-xs text-white/50 hover:text-white">
+                      Clear end (show forever)
+                    </button>
+                  )}
                 </div>
               </div>
               

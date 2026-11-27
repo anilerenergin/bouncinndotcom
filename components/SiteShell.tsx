@@ -4,126 +4,124 @@ import { ReactNode } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Check, ChevronDown, Languages } from 'lucide-react';
+import { Check, ChevronDown, Download } from 'lucide-react';
+import { localizedPath, pathForLocale, routeFromPathname } from '@/lib/site';
+import { cn } from '@/lib/utils';
 
 const LANGUAGE_OPTIONS = [
-  { code: 'en', label: 'English' },
   { code: 'tr', label: 'Türkçe' },
+  { code: 'en', label: 'English' },
   { code: 'de', label: 'Deutsch' },
 ];
 
-function pathForLocale(pathname: string, locale: string) {
-  const pathWithoutLocale = pathname.replace(/^\/(en|tr|de)(?=\/|$)/, '') || '/';
+function LanguageMenu() {
+  const locale = useLocale();
+  const pathname = usePathname();
 
-  return pathWithoutLocale === '/' ? `/${locale}` : `/${locale}${pathWithoutLocale}`;
-}
-
-function localizedPath(locale: string, path: string) {
-  if (locale === 'en') {
-    return path;
-  }
-
-  return path === '/' ? `/${locale}` : `/${locale}${path}`;
-}
-
-function routeFromPathname(pathname: string) {
-  return pathname.replace(/^\/(en|tr|de)(?=\/|$)/, '') || '/';
+  return (
+    <details className="group relative text-xs font-bold text-white/80">
+      <summary
+        aria-label="Language"
+        className="flex h-10 cursor-pointer list-none items-center gap-1 rounded-full border border-white/10 bg-white/[0.04] px-3 transition-colors hover:border-white/25 [&::-webkit-details-marker]:hidden"
+      >
+        <span>{locale.toUpperCase()}</span>
+        <ChevronDown className="size-3.5 text-white/45 transition-transform group-open:rotate-180" aria-hidden />
+      </summary>
+      <div className="absolute right-0 top-12 z-50 min-w-40 overflow-hidden rounded-2xl border border-white/10 bg-[#141414]/95 p-1 shadow-2xl backdrop-blur-xl">
+        {LANGUAGE_OPTIONS.map((language) => (
+          <Link
+            key={language.code}
+            href={pathForLocale(pathname, language.code)}
+            className={cn(
+              'flex items-center justify-between gap-4 rounded-xl px-4 py-3 text-sm transition-colors',
+              language.code === locale ? 'text-white' : 'text-white/65 hover:bg-white/10 hover:text-white',
+            )}
+          >
+            <span>{language.label}</span>
+            {language.code === locale && <Check className="size-4 text-[#FF3332]" aria-hidden />}
+          </Link>
+        ))}
+      </div>
+    </details>
+  );
 }
 
 export function SiteShell({ children }: { children: ReactNode }) {
   const locale = useLocale();
   const pathname = usePathname();
-  const t = useTranslations('Index');
-  const currentRoute = routeFromPathname(pathname);
-  const navItems = [
-    { href: '/', label: t('nav_home') || 'HOME' },
-    { href: '/app', label: t('nav_app') || 'APP' },
-    { href: '/business', label: t('nav_crm') || 'BUSINESS' },
-    { href: '/contact', label: t('nav_contact') || 'CONTACT' },
-  ];
-  const navLinkClass = (route: string) => {
-    const isActive = currentRoute === route;
+  const t = useTranslations('Site');
+  const route = routeFromPathname(pathname);
 
-    return [
-      'px-3 py-2 rounded-full transition-colors border border-transparent',
-      isActive
-        ? 'bg-primary text-primary-foreground'
-        : 'text-muted-foreground hover:text-white hover:border-white/20',
-    ].join(' ');
-  };
+  const tabs = [
+    { href: '/', label: t('tab_discover'), active: route === '/' },
+    { href: '/business', label: t('tab_business'), active: route.startsWith('/business') },
+  ];
 
   return (
-    <main className="min-h-screen bg-[#09090B] text-white selection:bg-live-red/30 overflow-x-hidden">
-      <nav className="fixed top-0 left-0 w-full z-50 bg-[#09090B]/80 backdrop-blur-[20px] border-b border-white/5 transition-all">
-        <div className="w-full max-w-7xl mx-auto px-4 py-4 flex items-center justify-between md:px-6">
-          <Link href={localizedPath(locale, '/')} className="flex items-center gap-3 -ml-2">
-            <img src="/images/icon.png" alt="Bouncinn Icon" className="h-[28px] w-auto" />
-            <div className="text-[18px] font-bold tracking-tight text-white mt-0.5 sm:text-[22px]">BOUNCINN</div>
+    <div className="font-inter min-h-screen overflow-x-clip bg-[#090909] text-white selection:bg-[#FF3332]/30">
+      <header className="fixed inset-x-0 top-0 z-50 border-b border-white/[0.06] bg-[#090909]/85 pt-[env(safe-area-inset-top)] backdrop-blur-xl">
+        <div className="mx-auto flex h-16 w-full max-w-7xl items-center gap-3 px-4 md:px-6">
+          <Link href={localizedPath(locale, '/')} className="flex shrink-0 items-center gap-2" aria-label="Bouncinn">
+            <span className="flex size-8 items-center justify-center rounded-[10px] bg-[#FF3332]">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/images/icon.png" alt="" className="size-[18px]" />
+            </span>
+            <span className="text-[17px] font-black tracking-tight">BOUNCINN</span>
           </Link>
 
-          <div className="flex items-center gap-6 md:gap-10">
-            <div className="hidden md:flex items-center gap-3 md:gap-4 text-[12px] md:text-[13px] font-bold tracking-widest uppercase">
-              {navItems.map((item) => (
-                <Link key={item.href} href={localizedPath(locale, item.href)} className={navLinkClass(item.href)}>
-                  {item.label}
-                </Link>
-              ))}
-            </div>
+          <nav
+            aria-label="Main"
+            className="ml-6 hidden items-center rounded-full border border-white/10 bg-white/[0.03] p-1 md:flex"
+          >
+            {tabs.map((tab) => (
+              <Link
+                key={tab.href}
+                href={localizedPath(locale, tab.href)}
+                aria-current={tab.active ? 'page' : undefined}
+                className={cn(
+                  'rounded-full px-4 py-2 text-[13px] font-bold transition-colors',
+                  tab.active ? 'bg-white text-black' : 'text-white/65 hover:text-white',
+                )}
+              >
+                {tab.label}
+              </Link>
+            ))}
+          </nav>
 
-            <div className="hidden md:block w-px h-5 bg-white/10" />
-
-            <details className="group relative text-xs font-bold tracking-wide text-white/70">
-              <summary className="flex h-10 cursor-pointer list-none items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3 transition-colors hover:border-white/25 [&::-webkit-details-marker]:hidden">
-                <Languages className="hidden h-4 w-4 text-white/45 sm:block" aria-hidden="true" />
-                <span className="text-white sm:hidden">{locale.toUpperCase()}</span>
-                <span className="hidden text-left sm:inline">
-                  {LANGUAGE_OPTIONS.find((language) => language.code === locale)?.label || locale}
-                </span>
-                <ChevronDown className="h-4 w-4 text-white/45 transition-transform group-open:rotate-180" aria-hidden="true" />
-              </summary>
-
-              <div className="absolute right-0 top-12 z-50 min-w-40 overflow-hidden rounded-2xl border border-white/10 bg-[#09090B]/95 p-1 shadow-2xl backdrop-blur-xl">
-                {LANGUAGE_OPTIONS.map((language) => (
-                  <Link
-                    key={language.code}
-                    href={pathForLocale(pathname, language.code)}
-                    className={`flex items-center justify-between gap-4 rounded-xl px-4 py-3 transition-colors ${
-                      language.code === locale
-                        ? 'text-white'
-                        : 'text-white/65 hover:bg-white/10 hover:text-white'
-                    }`}
-                  >
-                    <span>{language.label}</span>
-                    {language.code === locale && (
-                      <Check className="h-4 w-4 text-live-red" aria-hidden="true" />
-                    )}
-                  </Link>
-                ))}
-              </div>
-            </details>
+          <div className="ml-auto flex items-center gap-2">
+            <LanguageMenu />
+            <Link
+              href={localizedPath(locale, '/download')}
+              className="flex h-10 items-center gap-1.5 rounded-full bg-[#FF3332] px-4 text-[13px] font-extrabold text-white transition hover:bg-[#ff4a49] active:scale-95"
+            >
+              <Download className="size-4" aria-hidden />
+              <span className="sm:hidden">{t('download_short')}</span>
+              <span className="hidden sm:inline">{t('download')}</span>
+            </Link>
           </div>
         </div>
 
-        <div className="md:hidden border-t border-white/5">
-          <div className="mx-auto flex w-full max-w-7xl gap-2 overflow-x-auto px-4 py-3 text-[11px] font-bold uppercase tracking-widest [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-            {navItems.map((item) => (
+        {/* Mobile tabs: full-width segmented control, like the app's toggles */}
+        <nav aria-label="Main" className="px-4 pb-3 md:hidden">
+          <div className="grid grid-cols-2 rounded-full border border-white/10 bg-white/[0.03] p-1">
+            {tabs.map((tab) => (
               <Link
-                key={item.href}
-                href={localizedPath(locale, item.href)}
-                className={`shrink-0 rounded-full border px-3 py-2 transition-colors ${
-                  currentRoute === item.href
-                    ? 'border-primary bg-primary text-primary-foreground'
-                    : 'border-white/10 bg-white/[0.03] text-muted-foreground'
-                }`}
+                key={tab.href}
+                href={localizedPath(locale, tab.href)}
+                aria-current={tab.active ? 'page' : undefined}
+                className={cn(
+                  'truncate rounded-full px-3 py-2 text-center text-[13px] font-bold transition-colors',
+                  tab.active ? 'bg-white text-black' : 'text-white/65',
+                )}
               >
-                {item.label}
+                {tab.label}
               </Link>
             ))}
           </div>
-        </div>
-      </nav>
+        </nav>
+      </header>
 
-      {children}
-    </main>
+      <main className="pt-[calc(7.5rem+env(safe-area-inset-top))] md:pt-16">{children}</main>
+    </div>
   );
 }
