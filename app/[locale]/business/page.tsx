@@ -82,13 +82,19 @@ export default async function BusinessPage({ params }: { params: Promise<{ local
             <CopyEmailButton className="mt-8 max-sm:w-full" />
           </div>
 
-          {/* An event on the home banner (real capture) next to the CRM panel */}
-          <div className="relative pb-[12%] pl-[30%] md:pl-[24%]">
-            <BrowserFrame src="/images/analytics.png" alt="Bouncinn Business" priority />
+          {/* An event on the home banner (real capture) next to the CRM panel.
+              The screenshot is in normal flow so the block's height always contains it. */}
+          <div className="relative">
+            <BrowserFrame
+              src="/images/analytics.png"
+              alt="Bouncinn Business"
+              priority
+              className="absolute right-0 top-[14%] w-[72%] md:w-[76%]"
+            />
             <HomeBannerPhone
               priority
-              sizes="(max-width: 768px) 40vw, 240px"
-              className="absolute bottom-0 left-0 w-[40%] max-w-[240px] md:w-[34%]"
+              sizes="(max-width: 768px) 45vw, 260px"
+              className="relative z-10 w-[44%] max-w-[260px]"
             />
           </div>
         </div>
