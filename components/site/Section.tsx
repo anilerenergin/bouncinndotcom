@@ -14,7 +14,7 @@ export function Section({ id, className, children }: { id?: string; className?: 
 /** Small monospaced label used for metadata, indexes and kickers. */
 export function Mono({ children, className }: { children: ReactNode; className?: string }) {
   return (
-    <span className={cn('font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-white/45', className)}>
+    <span className={cn('text-[11px] font-medium uppercase tracking-[0.12em] text-white/45', className)}>
       {children}
     </span>
   );
@@ -56,7 +56,7 @@ export function SectionHeader({
         {actionHref && actionLabel && (
           <Link
             href={actionHref}
-            className="group flex shrink-0 items-center gap-1 font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-white/45 transition-colors hover:text-white"
+            className="group flex shrink-0 items-center gap-1 text-[11px] font-medium uppercase tracking-[0.12em] text-white/45 transition-colors hover:text-white"
           >
             {actionLabel}
             <ArrowUpRight className="size-3.5 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />

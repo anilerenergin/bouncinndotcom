@@ -27,7 +27,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
   return (
     <SiteShell>
-      <HomeHero weeklyCheckins={weeklyCheckins} goers={heroGoers} now={generatedAt} />
+      <HomeHero weeklyCheckins={weeklyCheckins} goers={heroGoers} />
       <LiveTicker events={events} />
 
       {events.length > 0 && (

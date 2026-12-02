@@ -72,7 +72,7 @@ export function PopularEvents({ events }: { events: DiscoverEvent[] }) {
       </div>
 
       {visible.length === 0 ? (
-        <p className="mt-6 border-y border-white/[0.08] py-12 text-center font-mono text-[12px] uppercase tracking-[0.12em] text-white/40">
+        <p className="mt-6 border-y border-white/[0.08] py-12 text-center text-[12px] uppercase tracking-[0.12em] text-white/40">
           {t('no_events')}
         </p>
       ) : (

@@ -36,7 +36,7 @@ export function EventCard({ event, className }: { event: DiscoverEvent; classNam
         className,
       )}
     >
-      <div className="relative aspect-[16/10] overflow-hidden bg-[#1a1a1a]">
+      <div className="relative aspect-square overflow-hidden bg-[#1a1a1a]">
         <CoverImage src={event.cover} alt={event.title} className="transition duration-700 group-hover:scale-[1.03]" />
 
         {event.isGuestOpen && (
@@ -47,7 +47,7 @@ export function EventCard({ event, className }: { event: DiscoverEvent; classNam
         )}
 
         <div className="absolute right-3 top-3 flex min-w-[44px] flex-col items-center rounded-xl border border-white/15 bg-black/60 px-2 py-1.5 text-white backdrop-blur-md">
-          <span className="font-mono text-[9px] font-medium leading-none tracking-[0.12em]">{formatMonthShort(event.startsAt, locale)}</span>
+          <span className="text-[9px] font-medium leading-none tracking-[0.12em]">{formatMonthShort(event.startsAt, locale)}</span>
           <span className="mt-1 text-[17px] font-extrabold leading-none tabular-nums">{formatDay(event.startsAt, locale)}</span>
         </div>
 
@@ -56,7 +56,7 @@ export function EventCard({ event, className }: { event: DiscoverEvent; classNam
             {event.tags.slice(0, 2).map((tag) => (
               <span
                 key={tag}
-                className="rounded-md border border-white/15 bg-black/55 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.08em] text-white/90 backdrop-blur-md"
+                className="rounded-md border border-white/15 bg-black/55 px-2 py-0.5 text-[10px] uppercase tracking-[0.08em] text-white/90 backdrop-blur-md"
               >
                 {tag}
               </span>
@@ -67,8 +67,8 @@ export function EventCard({ event, className }: { event: DiscoverEvent; classNam
 
       <div className="flex flex-1 flex-col p-4 pt-3.5">
         <h3 className="line-clamp-2 text-[16px] font-bold leading-snug tracking-[-0.01em] text-white">{event.title}</h3>
-        <p className="mt-1.5 truncate font-mono text-[11px] uppercase tracking-[0.08em] text-white/45">
-          {[event.venueName, formatTime(event.startsAt, locale)].filter(Boolean).join(' · ')}
+        <p className="mt-1.5 line-clamp-2 text-[11px] uppercase tracking-[0.08em] text-white/45">
+          {[event.tags[0], event.venueName, formatTime(event.startsAt, locale)].filter(Boolean).join(' • ')}
         </p>
 
         <div className="mt-auto flex items-center justify-between gap-3 pt-4">

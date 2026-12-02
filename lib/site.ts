@@ -37,6 +37,10 @@ export function formatMonthShort(value: string, locale: string) {
   return parts(value, locale, { month: 'short' }).replace('.', '').toLocaleUpperCase(intlLocale(locale));
 }
 
+export function formatMonth(value: string, locale: string) {
+  return parts(value, locale, { month: 'long' });
+}
+
 export function formatTime(value: string, locale: string) {
   return parts(value, locale, { hour: '2-digit', minute: '2-digit', hour12: false });
 }

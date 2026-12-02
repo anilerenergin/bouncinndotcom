@@ -63,7 +63,7 @@ export function CopyEmailButton({
         variant === 'primary' &&
           'h-14 rounded-full bg-[#FF3332] px-6 text-[15px] font-bold text-white hover:bg-[#ff4847]',
         variant === 'light' && 'h-14 rounded-full bg-white px-6 text-[15px] font-bold text-black hover:bg-white/90',
-        variant === 'quiet' && 'font-mono text-[12px] uppercase tracking-[0.1em] text-white/55 hover:text-white',
+        variant === 'quiet' && 'text-[12px] uppercase tracking-[0.1em] text-white/55 hover:text-white',
         className,
       )}
     >
@@ -91,7 +91,7 @@ export function CopyEmailIcon({ className }: { className?: string }) {
     >
       {copied ? <Check className="size-4" aria-hidden /> : <Mail className="size-4" aria-hidden />}
       {copied && (
-        <span className="absolute left-1/2 top-full mt-2 -translate-x-1/2 whitespace-nowrap rounded-md bg-white px-2 py-1 font-mono text-[10px] uppercase tracking-[0.08em] text-black">
+        <span className="absolute left-1/2 top-full mt-2 -translate-x-1/2 whitespace-nowrap rounded-md bg-white px-2 py-1 text-[10px] uppercase tracking-[0.08em] text-black">
           {t('email_copied')}
         </span>
       )}

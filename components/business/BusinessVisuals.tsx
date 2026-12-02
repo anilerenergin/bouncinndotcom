@@ -82,8 +82,8 @@ export function InstagramVisual({ goers }: { goers: string[] }) {
       </div>
       <div className="relative flex aspect-[4/5] flex-col justify-between border-y border-white/[0.08] bg-[#0b0b0b] p-5">
         <div className="flex items-center justify-between">
-          <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-white/50">Bouncinn ×</span>
-          <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#FF3332]">● {tHome('live')}</span>
+          <span className="text-[10px] uppercase tracking-[0.14em] text-white/50">BOUNCINN ×</span>
+          <span className="text-[10px] uppercase tracking-[0.14em] text-[#FF3332]">● {tHome('live')}</span>
         </div>
         <p className="text-[34px] font-extrabold leading-[0.92] tracking-[-0.05em]">{t('ig_caption')}</p>
         <div className="flex items-center justify-between">
@@ -116,7 +116,7 @@ export function MatchVisual({ goers }: { goers: string[] }) {
           <BlurAvatar src={goers[1]} className="-ml-3 size-12 ring-[3px] ring-[#FF3332]" />
         </div>
         <p className="mt-3 text-[22px] font-extrabold leading-none tracking-[-0.03em]">{t('match')}</p>
-        <p className="mt-1.5 font-mono text-[10px] uppercase tracking-[0.1em] text-white/75">{t('match_sub')}</p>
+        <p className="mt-1.5 text-[10px] uppercase tracking-[0.1em] text-white/75">{t('match_sub')}</p>
       </div>
     </div>
   );

@@ -14,12 +14,12 @@ export function LiveTicker({ events }: { events: DiscoverEvent[] }) {
       {items.map((event) => (
         <li key={event.id} className="flex items-center gap-3 whitespace-nowrap px-6">
           <span className="text-[14px] font-semibold text-white">{event.title}</span>
-          <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-white/40">
+          <span className="text-[12px] font-medium uppercase tracking-[0.02em] text-white/45">
             {[event.venueName, `${formatDay(event.startsAt, locale)} ${formatMonthShort(event.startsAt, locale)}`]
               .filter(Boolean)
               .join(' · ')}
           </span>
-          <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#FF3332]">
+          <span className="text-[12px] font-semibold uppercase tracking-[0.02em] text-[#FF3332]">
             {event.checkins} {t('going')}
           </span>
           <span className="ml-3 text-white/15">／</span>

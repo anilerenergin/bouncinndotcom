@@ -35,13 +35,13 @@ export function VenueCard({ venue, className }: { venue: DiscoverVenue; classNam
       <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-black/90" />
 
       {venue.upcomingCount > 0 && (
-        <span className="absolute right-3 top-3 rounded-md border border-white/15 bg-black/55 px-2 py-1 font-mono text-[10px] uppercase tracking-[0.08em] text-white/90 backdrop-blur-md">
+        <span className="absolute right-3 top-3 rounded-md border border-white/15 bg-black/55 px-2 py-1 text-[10px] uppercase tracking-[0.08em] text-white/90 backdrop-blur-md">
           {t('upcoming_events', { count: venue.upcomingCount })}
         </span>
       )}
 
       <div className="absolute inset-x-0 bottom-0 p-4">
-        <p className="truncate font-mono text-[10px] uppercase tracking-[0.12em] text-white/55">{meta}</p>
+        <p className="truncate text-[10px] uppercase tracking-[0.12em] text-white/55">{meta}</p>
         <h3 className="mt-1 truncate text-[24px] font-extrabold leading-tight tracking-[-0.03em] text-white">{venue.name}</h3>
         {venue.checkins > 0 && (
           <div className="mt-3 flex items-center gap-2">
