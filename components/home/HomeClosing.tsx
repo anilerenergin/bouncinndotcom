@@ -33,7 +33,7 @@ export function HomeClosing() {
         {/* Real app screen, shown whole */}
         <div className="flex items-center justify-center px-6 pb-10 md:py-12">
           <PhoneFrame
-            src="/images/3.png"
+            src="/images/app-social-v2.png"
             alt="Bouncinn"
             sizes="300px"
             className="w-[240px] md:w-[270px]"

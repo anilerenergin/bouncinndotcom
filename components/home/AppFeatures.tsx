@@ -3,11 +3,10 @@ import { PhoneFrame } from '@/components/site/PhoneFrame';
 import { Section, SectionHeader } from '@/components/site/Section';
 
 const FEATURES = [
-  { key: 'f1', src: '/images/3.png', alt: 'Swipe' },
-  // Real "Bounced" sheet; every avatar and name is blurred in the file itself.
-  { key: 'f2', src: '/images/app-bounced.jpg', alt: 'Who is going', ratio: '750 / 1218' },
-  { key: 'f3', src: '/images/1.png', alt: 'Home' },
-  { key: 'f4', src: '/images/promotionimage.png', alt: 'QR code' },
+  { key: 'f1', src: '/images/app-social-v2.png', alt: 'Swipe' },
+  { key: 'f2', src: '/images/app-bounced-v2.jpg', alt: 'Who is going', ratio: '828 / 1792' },
+  { key: 'f3', src: '/images/app-home-v2.png', alt: 'Home' },
+  { key: 'f4', src: '/images/app-promo-v2.png', alt: 'QR code' },
 ] as Array<{ key: string; src: string; alt: string; ratio?: string }>;
 
 export function AppFeatures() {

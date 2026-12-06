@@ -5,10 +5,9 @@ import { AvatarStack, BlurAvatar } from '@/components/site/AvatarStack';
 import { PhoneFrame } from '@/components/site/PhoneFrame';
 import { cn } from '@/lib/utils';
 
-// Real app captures. app-bounced.jpg has every avatar and name blurred at the
-// pixel level, so no real user is identifiable on the public site.
-const HOME_BANNER = '/images/app-home-banner.jpg';
-const BOUNCED_SHEET = '/images/app-bounced.jpg';
+// Real app captures (demo accounts).
+const HOME_BANNER = '/images/app-home-banner-v2.jpg';
+const BOUNCED_SHEET = '/images/app-bounced-v2.jpg';
 
 export function BrowserFrame({ src, alt, className, priority }: { src: string; alt: string; className?: string; priority?: boolean }) {
   return (
@@ -27,7 +26,7 @@ export function BrowserFrame({ src, alt, className, priority }: { src: string; a
 
 /** The app's home screen with the sponsored banner (real capture). */
 export function HomeBannerPhone({ className, priority, sizes = '280px' }: { className?: string; priority?: boolean; sizes?: string }) {
-  return <PhoneFrame src={HOME_BANNER} alt="Bouncinn home banner" fit="cover" ratio="750 / 1294" priority={priority} sizes={sizes} className={className} />;
+  return <PhoneFrame src={HOME_BANNER} alt="Bouncinn home banner" fit="cover" ratio="828 / 1792" priority={priority} sizes={sizes} className={className} />;
 }
 
 /** 1 — The event on the home banner. */
@@ -109,7 +108,7 @@ export function MatchVisual({ goers }: { goers: string[] }) {
   const t = useTranslations('Business');
   return (
     <div className="relative mx-auto w-full max-w-[380px] pb-8">
-      <PhoneFrame src={BOUNCED_SHEET} alt="Who bounced in" fit="cover" ratio="750 / 1218" className="w-[250px] sm:w-[280px]" />
+      <PhoneFrame src={BOUNCED_SHEET} alt="Who bounced in" fit="cover" ratio="828 / 1792" className="w-[250px] sm:w-[280px]" />
       <div className="absolute bottom-0 right-0 w-[180px] rounded-[22px] bg-[#FF3332] p-4 text-white shadow-[0_30px_60px_-20px_rgba(0,0,0,0.9)] sm:w-[190px]">
         <div className="flex">
           <BlurAvatar src={goers[0]} className="size-12 ring-[3px] ring-[#FF3332]" />
