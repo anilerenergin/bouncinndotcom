@@ -7,9 +7,12 @@ import { avatarToken, blurredPhotoUrl } from './avatar-token';
 
 const REVALIDATE_SECONDS = 300;
 
-// Istanbul, ~50 km around the centre (same radius the app uses for cities).
-const CITY_CENTER = { lat: 41.01384, lng: 28.94966 };
+// ~50 km around a city's centre (same radius the app uses for cities).
 const CITY_RADIUS_KM = 50;
+export const DEFAULT_CITY_ID = 745044; // Istanbul
+
+export type DiscoverCity = { id: number; name: string; lat: number; lng: number };
+type Center = { lat: number; lng: number };
 
 type LocalizedName = string | Record<string, string> | null;
 
@@ -73,7 +76,8 @@ export type DiscoverVenue = {
   goers: string[];
 };
 
-function distanceKm(lat: number, lng: number) {
+function distanceKm(center: Center, lat: number, lng: number) {
+  const CITY_CENTER = center;
   const toRad = (deg: number) => (deg * Math.PI) / 180;
   const dLat = toRad(lat - CITY_CENTER.lat);
   const dLng = toRad(lng - CITY_CENTER.lng);
@@ -83,9 +87,47 @@ function distanceKm(lat: number, lng: number) {
   return 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
 }
 
-function inCity(lat: number | null | undefined, lng: number | null | undefined) {
+function inCity(center: Center, lat: number | null | undefined, lng: number | null | undefined) {
   if (lat == null || lng == null) return false;
-  return distanceKm(lat, lng) <= CITY_RADIUS_KM;
+  return distanceKm(center, lat, lng) <= CITY_RADIUS_KM;
+}
+
+/** Bounding box around the city, used to pre-filter rows in PostgREST. */
+function bbox(center: Center) {
+  const dLat = CITY_RADIUS_KM / 111;
+  const dLng = CITY_RADIUS_KM / (111 * Math.cos((center.lat * Math.PI) / 180));
+  const f = (n: number) => n.toFixed(4);
+  return {
+    latMin: f(center.lat - dLat),
+    latMax: f(center.lat + dLat),
+    lngMin: f(center.lng - dLng),
+    lngMax: f(center.lng + dLng),
+  };
+}
+
+/** Cities the app is live in: remote_configs.global.available_cities joined with public.cities. */
+export async function getAvailableCities(locale: string): Promise<DiscoverCity[]> {
+  const config = await rest<Array<{ available_cities: number[] | null }>>(
+    'remote_configs?key=eq.global&select=available_cities:value->available_cities',
+  );
+  const ids = (config?.[0]?.available_cities || []).filter((id) => Number.isFinite(id));
+  if (!ids.includes(DEFAULT_CITY_ID)) ids.unshift(DEFAULT_CITY_ID);
+
+  const rows = await rest<Array<{ geonameid: number; city_local: string; city_english: string; lat: number; lng: number }>>(
+    `cities?geonameid=in.(${ids.join(',')})&select=geonameid,city_local,city_english,lat,lng`,
+  );
+  const byId = new Map((rows || []).map((row) => [row.geonameid, row]));
+  const cities = ids
+    .map((id) => byId.get(id))
+    .filter((row): row is NonNullable<typeof row> => Boolean(row))
+    .map((row) => ({
+      id: row.geonameid,
+      name: (locale === 'tr' ? row.city_local : row.city_english) || row.city_english,
+      lat: Number(row.lat),
+      lng: Number(row.lng),
+    }));
+  if (cities.length === 0) return [{ id: DEFAULT_CITY_ID, name: locale === 'tr' ? 'İstanbul' : 'Istanbul', lat: 41.01384, lng: 28.94966 }];
+  return cities;
 }
 
 function localizedName(name: LocalizedName, locale: string) {
@@ -165,7 +207,8 @@ function hourFloorIso(offsetHours = 0) {
   return date.toISOString();
 }
 
-async function fetchUpcomingEvents(): Promise<EventRow[]> {
+async function fetchUpcomingEvents(center: Center): Promise<EventRow[]> {
+  const box = bbox(center);
   const params = new URLSearchParams({
     select:
       'id,title,starts_at,ends_at,cover_photo,checkin_count,is_guest_open,address,latitude,longitude,venue_id,' +
@@ -173,6 +216,8 @@ async function fetchUpcomingEvents(): Promise<EventRow[]> {
     status: 'eq.active',
     display_until: `gt.${hourFloorIso()}`,
     starts_at: `gt.${hourFloorIso(-12)}`,
+    // Events without own coordinates fall back to their venue's (checked below).
+    or: `(latitude.is.null,and(latitude.gte.${box.latMin},latitude.lte.${box.latMax},longitude.gte.${box.lngMin},longitude.lte.${box.lngMax}))`,
     order: 'checkin_count.desc.nullslast,starts_at.asc',
     limit: '300',
   });
@@ -186,7 +231,7 @@ async function fetchUpcomingEvents(): Promise<EventRow[]> {
     const start = new Date(row.starts_at).getTime();
     const end = row.ends_at ? new Date(row.ends_at).getTime() : start + 6 * 3600_000;
     if (end < now) return false;
-    return inCity(row.latitude, row.longitude) || inCity(row.venues?.latitude, row.venues?.longitude);
+    return inCity(center, row.latitude, row.longitude) || inCity(center, row.venues?.latitude, row.venues?.longitude);
   });
 }
 
@@ -211,13 +256,17 @@ function toEvent(row: EventRow, locale: string): DiscoverEvent {
   };
 }
 
-export async function getDiscoverData(locale: string) {
+const DEFAULT_CITY: DiscoverCity = { id: DEFAULT_CITY_ID, name: 'Istanbul', lat: 41.01384, lng: 28.94966 };
+
+export async function getDiscoverData(locale: string, city: DiscoverCity = DEFAULT_CITY) {
+  const box = bbox(city);
   const [eventRows, venueRows] = await Promise.all([
-    fetchUpcomingEvents(),
+    fetchUpcomingEvents(city),
     rest<VenueRow[]>(
       `venues?${new URLSearchParams({
         select: 'id,name,address,cover_photo,checkins_count,venue_type,latitude,longitude,is_guest_open',
         status: 'eq.active',
+        and: `(latitude.gte.${box.latMin},latitude.lte.${box.latMax},longitude.gte.${box.lngMin},longitude.lte.${box.lngMax})`,
         order: 'checkins_count.desc.nullslast',
         limit: '60',
       }).toString()}`,
@@ -240,7 +289,7 @@ export async function getDiscoverData(locale: string) {
   }
 
   const venues: DiscoverVenue[] = (venueRows || [])
-    .filter((venue) => inCity(venue.latitude, venue.longitude) && venue.cover_photo)
+    .filter((venue) => inCity(city, venue.latitude, venue.longitude) && venue.cover_photo)
     .slice(0, 12)
     .map((venue) => ({
       id: venue.id,

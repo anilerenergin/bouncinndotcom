@@ -11,9 +11,7 @@ import { CoverImage } from './CoverImage';
 /** Blurred faces + "88 going", the app's social proof line. */
 export function GoingLine({ count, photos, className }: { count: number; photos: string[]; className?: string }) {
   const t = useTranslations('Home');
-  if (count <= 0) {
-    return <span className={cn('text-[13px] text-white/40', className)}>{t('be_first')}</span>;
-  }
+  if (count <= 0) return <span className={className} />;
   return (
     <span className={cn('flex min-w-0 items-center gap-2', className)}>
       <AvatarStack photos={photos} max={3} size="sm" ringClassName="ring-[#111]" />

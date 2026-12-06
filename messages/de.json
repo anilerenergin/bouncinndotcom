@@ -7,7 +7,7 @@
     "hero_title": "Was ist Bouncinn?",
     "hero_subtitle": "Bouncinn ist eine eventbasierte Social App, die dich mit Menschen im selben Raum verbindet und gemeinsame Orte in echte Begegnungen verwandelt.",
     "download_title": "Bouncinn herunterladen",
-    "download_subtitle": "Nimm die Nacht mit. Hol dir die App fur Event-Discovery, Check-ins, Matches und Rewards.",
+    "download_subtitle": "Nimm die Nacht mit. Hol dir die App fur Event-Discovery, Bounce-ins, Matches und Rewards.",
     "download_app_store_overline": "Laden im",
     "download_app_store": "App Store",
     "download_play_store_overline": "Jetzt bei",
@@ -91,7 +91,7 @@
     "hero_secondary": "Beliebte Events",
     "hero_live": "<b>{count}</b> Leute sind bei den Events dieser Woche dabei",
     "popular_events": "Beliebte Events",
-    "popular_events_sub": "Die Events mit den meisten Check-ins, live.",
+    "popular_events_sub": "Die Events mit den meisten Bounce-ins, live.",
     "popular_venues": "Beliebte Locations",
     "popular_venues_sub": "Istanbuls meistbesuchte Locations.",
     "this_week": "Diese Woche",
@@ -103,7 +103,7 @@
     "see_all": "Alle ansehen",
     "bounce_in": "Bounce-in",
     "going": "gehen hin",
-    "checkins": "Check-ins",
+    "checkins": "Bounce-ins",
     "guestlist_open": "Gästeliste offen",
     "upcoming_events": "{count} kommende Events",
     "no_events": "Keine Events für diesen Filter. Probier einen anderen.",
@@ -136,7 +136,8 @@
     "match": "It's a Match!",
     "be_first": "Sei als Erstes dabei",
     "live": "Live",
-    "city": "Istanbul"
+    "city": "Istanbul",
+    "choose_city": "Stadt wählen"
   },
   "Business": {
     "hero_eyebrow": "Bouncinn Business",
