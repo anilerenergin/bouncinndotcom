@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import AdminLayout from '@/components/admin/AdminLayout';
 import { supabase } from '@/lib/supabase';
 import { 
-  Users, Activity, UserPlus, Heart, MapPin, 
+  Users, Activity, UserPlus, Heart, 
   MessageSquare, Layers, Loader2, AlertTriangle, XCircle
 } from 'lucide-react';
 
@@ -87,7 +87,6 @@ export default function AdminDashboard() {
         <MetricCard icon={<Activity className="text-green-400" />} label="Online (24h)" value={metrics.usersOnline24h.toLocaleString()} />
         
         <MetricCard icon={<Heart className="text-pink-500" />} label="Total Matches" value={metrics.totalMatches.toLocaleString()} />
-        <MetricCard icon={<MapPin className="text-live-red" />} label="Real Life Matches" value={metrics.totalRealLifeMatches.toLocaleString()} />
         <MetricCard icon={<MessageSquare className="text-blue-400" />} label="Total Messages" value={metrics.totalMessages.toLocaleString()} />
         <MetricCard icon={<Layers className="text-purple-400" />} label="Total Swipes" value={metrics.totalSwipes.toLocaleString()} />
         <MetricCard icon={<XCircle className="text-red-400" />} label="Deleted Accounts" value={metrics.deletedAccounts.toLocaleString()} />
