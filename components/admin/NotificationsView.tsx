@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import AdminLayout from '@/components/admin/AdminLayout';
 import { supabase } from '@/lib/supabase';
-import { Loader2, AlertTriangle, Send, Users, Search, X } from 'lucide-react';
+import { Loader2, AlertTriangle, Send, Users, Search, X, ImagePlus } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useDebounce } from 'use-debounce';
@@ -37,6 +37,12 @@ export default function NotificationsView() {
   const [buttonText, setButtonText] = useState<Record<'en' | 'tr' | 'de' | 'nl', string>>({ en: '', tr: '', de: '', nl: '' });
   const [buttonLang, setButtonLang] = useState<'en' | 'tr' | 'de' | 'nl'>('en');
   const [searchFor, setSearchFor] = useState<'push' | 'details'>('details');
+  // Image of the event/venue picked for each link (null = none picked / not event-venue).
+  const [linkImages, setLinkImages] = useState<Record<'push' | 'details', { url: string; label: string } | null>>({ push: null, details: null });
+  const [photoSource, setPhotoSource] = useState<'none' | 'upload' | 'details' | 'push'>('none');
+  const [uploadedPhotoUrl, setUploadedPhotoUrl] = useState('');
+  const [isUploading, setIsUploading] = useState(false);
+  const [uploadError, setUploadError] = useState('');
   
   const [showSearchModal, setShowSearchModal] = useState(false);
   const [searchTarget, setSearchTarget] = useState<'event' | 'venue' | null>(null);
@@ -89,6 +95,8 @@ export default function NotificationsView() {
     const setType = which === 'push' ? setPushType : setDetailsType;
     const setValue = which === 'push' ? setPushLink : setDeeplink;
     setType(t);
+    setLinkImages((prev) => ({ ...prev, [which]: null }));
+    setPhotoSource((src) => (src === which ? 'none' : src));
     const preset = PRESETS.find((p) => p.type === t);
     if (t === 'event' || t === 'venue') {
       setValue('');
@@ -167,6 +175,35 @@ export default function NotificationsView() {
     }
   };
 
+  const resolvedPhotoUrl =
+    photoSource === 'upload' ? uploadedPhotoUrl
+    : photoSource === 'details' || photoSource === 'push' ? linkImages[photoSource]?.url ?? ''
+    : '';
+
+  const handlePhotoUpload = async (file: File | undefined) => {
+    if (!file) return;
+    if (!file.type.startsWith('image/')) { setUploadError('Please choose an image file.'); return; }
+    if (file.size > 5 * 1024 * 1024) { setUploadError('Image must be 5 MB or smaller.'); return; }
+    setIsUploading(true);
+    setUploadError('');
+    try {
+      const ext = (file.name.split('.').pop() || 'jpg').toLowerCase();
+      const path = `${new Date().toISOString().slice(0, 10)}/${crypto.randomUUID()}.${ext}`;
+      const { error } = await supabase.storage.from('notification_images').upload(path, file, {
+        contentType: file.type,
+        cacheControl: '31536000',
+      });
+      if (error) throw error;
+      const { data } = supabase.storage.from('notification_images').getPublicUrl(path);
+      setUploadedPhotoUrl(data.publicUrl);
+      setPhotoSource('upload');
+    } catch (err: any) {
+      setUploadError(err?.message || 'Upload failed');
+    } finally {
+      setIsUploading(false);
+    }
+  };
+
   const buildContentParams = () => {
     const params: any = {
         p_title_en: titleEn,
@@ -179,6 +216,7 @@ export default function NotificationsView() {
         p_message_nl: messageNl || messageEn,
         p_deeplink: deeplink || null,
         p_push_link: pushLink || null,
+        p_photo_url: resolvedPhotoUrl || null,
       };
       if (deeplink) {
         (['en', 'tr', 'de', 'nl'] as const).forEach((l) => {
@@ -247,6 +285,9 @@ export default function NotificationsView() {
       setButtonText({ en: '', tr: '', de: '', nl: '' });
       setPushLink('');
       setPushType('notification');
+      setLinkImages({ push: null, details: null });
+      setPhotoSource('none');
+      setUploadedPhotoUrl('');
       
     } catch (err: any) {
       setSendError(err.message || 'Failed to send notifications');
@@ -418,6 +459,57 @@ export default function NotificationsView() {
                   />
                 </div>
               )}
+              <div>
+                <label className="mb-1 block text-xs font-bold uppercase tracking-wider text-white/50">3 · Photo</label>
+                <p className="mb-2 text-xs text-white/40">Optional. Shown at the top of the notification detail page in the app.</p>
+                <div className="mb-3 flex flex-wrap gap-2">
+                  {([
+                    { key: 'none', label: 'No photo', show: true },
+                    { key: 'upload', label: uploadedPhotoUrl ? 'Uploaded photo' : 'Upload photo', show: true },
+                    { key: 'details', label: `Use ${detailsType} image`, show: !!linkImages.details && (detailsType === 'event' || detailsType === 'venue') },
+                    { key: 'push', label: `Use push-tap ${pushType} image`, show: !!linkImages.push && (pushType === 'event' || pushType === 'venue') && linkImages.push?.url !== linkImages.details?.url },
+                  ] as const).filter((o) => o.show).map((o) => (
+                    <Button
+                      key={o.key}
+                      type="button"
+                      variant={photoSource === o.key ? 'default' : 'outline'}
+                      onClick={() => {
+                        if (o.key === 'upload' && !uploadedPhotoUrl) { document.getElementById('notif-photo-input')?.click(); return; }
+                        setPhotoSource(o.key);
+                      }}
+                      className={photoSource === o.key ? 'bg-live-red hover:bg-live-red/90 text-white' : 'border-white/10 bg-black/40 hover:bg-white/10 hover:text-white'}
+                    >
+                      {o.label}
+                    </Button>
+                  ))}
+                </div>
+                <input
+                  id="notif-photo-input"
+                  type="file"
+                  accept="image/*"
+                  className="hidden"
+                  onChange={(e) => { handlePhotoUpload(e.target.files?.[0]); e.target.value = ''; }}
+                />
+                {photoSource === 'upload' && (
+                  <Button type="button" variant="link" className="h-auto px-0 text-xs text-live-red hover:text-live-red/80"
+                    onClick={() => document.getElementById('notif-photo-input')?.click()} disabled={isUploading}>
+                    {isUploading ? <Loader2 className="mr-1 size-3 animate-spin" /> : <ImagePlus className="mr-1 size-3" />}
+                    {uploadedPhotoUrl ? 'Replace photo' : 'Choose photo'}
+                  </Button>
+                )}
+                {isUploading && photoSource !== 'upload' && (
+                  <p className="flex items-center gap-1 text-xs text-white/50"><Loader2 className="size-3 animate-spin" /> Uploading…</p>
+                )}
+                {uploadError && <p className="text-xs text-red-300">{uploadError}</p>}
+                {resolvedPhotoUrl && (
+                  <div className="mt-2 overflow-hidden rounded-lg border border-white/10 bg-black/40">
+                    <img src={resolvedPhotoUrl} alt="" className="max-h-56 w-full object-cover" />
+                    {(photoSource === 'details' || photoSource === 'push') && (
+                      <p className="truncate px-3 py-2 text-xs text-white/50">From {linkImages[photoSource]?.label}</p>
+                    )}
+                  </div>
+                )}
+              </div>
               <div className="rounded-lg border border-dashed border-white/10 p-3 text-xs text-white/50">
                 <span className="font-bold uppercase tracking-wider text-white/40">Preview: </span>
                 Push tap → <span className="font-mono text-white/70">{describeLink(pushLink, 'push')}</span>
@@ -522,6 +614,9 @@ export default function NotificationsView() {
                       onClick={() => {
                         const link = `/${searchTarget}/${item.id}`;
                         if (searchFor === 'push') setPushLink(link); else setDeeplink(link);
+                        const img = item.cover_photo || item.photo_url;
+                        setLinkImages((prev) => ({ ...prev, [searchFor]: img ? { url: img, label: item.title || item.name || searchTarget } : null }));
+                        if (!img) setPhotoSource((src) => (src === searchFor ? 'none' : src));
                         setShowSearchModal(false);
                       }}
                       className="w-full flex items-center gap-3 p-3 hover:bg-white/5 transition-colors text-left"
