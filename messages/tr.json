@@ -81,7 +81,8 @@
     "invite_desc": "Daveti kabul etmek için Bouncinn uygulamasını indir, sonra bu linke tekrar dokun.",
     "email_copied": "Mail adresi kopyalandı",
     "copied_short": "Kopyalandı",
-    "copy_email": "Kopyala"
+    "copy_email": "Kopyala",
+    "delete_account": "Hesabı sil"
   },
   "Home": {
     "hero_eyebrow": "İstanbul · Bu gece",
@@ -185,5 +186,29 @@
     "bounced_title": "Bu gece Bounced",
     "match": "Eşleştiniz!",
     "match_sub": "Aynı etkinliğe gidiyorsunuz"
+  },
+  "DeleteAccount": {
+    "title": "Hesabını sil",
+    "intro": "Silmek istediğin Bouncinn hesabına giriş yap. Sonraki adımda onayın istenecek.",
+    "loading": "Yükleniyor",
+    "google": "Google ile devam et",
+    "apple": "Apple ile devam et",
+    "or": "veya e-postanla",
+    "email": "E-posta",
+    "password": "Şifre",
+    "sign_in": "Giriş yap",
+    "signed_in_as": "Giriş yapılan hesap",
+    "warning_permanent": "Bu işlem kalıcıdır. Hesabın geri getirilemez.",
+    "warning_content": "Profiline, eşleşmelerine ve sohbetlerine erişimini kaybedersin.",
+    "warning_subscription": "Premium aboneliğin otomatik olarak iptal edilmez. App Store veya Google Play üzerinden iptal etmelisin.",
+    "confirm": "Hesabımı silmeyi onaylıyorum",
+    "cancel": "Vazgeç ve çıkış yap",
+    "done_title": "Hesabın silindi",
+    "done_body": "Oturumun kapatıldı. Bu sayfayı kapatabilirsin.",
+    "error_credentials": "E-posta veya şifre hatalı.",
+    "error_oauth": "Giriş tamamlanamadı. Lütfen tekrar dene.",
+    "error_generic": "Bir sorun oluştu. Bağlantını kontrol edip tekrar dene.",
+    "error_delete": "Hesabın silinemedi. Lütfen tekrar dene.",
+    "error_session": "Oturumunun süresi doldu. Lütfen tekrar giriş yap."
   }
 }

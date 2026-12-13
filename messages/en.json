@@ -81,7 +81,8 @@
     "invite_desc": "Download the Bouncinn app to accept the invite, then tap this link again.",
     "email_copied": "Email address copied",
     "copied_short": "Copied",
-    "copy_email": "Copy"
+    "copy_email": "Copy",
+    "delete_account": "Delete account"
   },
   "Home": {
     "hero_eyebrow": "Istanbul · Tonight",
@@ -185,5 +186,29 @@
     "bounced_title": "Bounced tonight",
     "match": "It's a match!",
     "match_sub": "Going to the same event"
+  },
+  "DeleteAccount": {
+    "title": "Delete your account",
+    "intro": "Sign in to the Bouncinn account you want to delete. You will confirm on the next step.",
+    "loading": "Loading",
+    "google": "Continue with Google",
+    "apple": "Continue with Apple",
+    "or": "or use your email",
+    "email": "Email",
+    "password": "Password",
+    "sign_in": "Sign in",
+    "signed_in_as": "Signed in as",
+    "warning_permanent": "This is permanent. Your account cannot be restored.",
+    "warning_content": "You will lose access to your profile, matches and chats.",
+    "warning_subscription": "Premium subscriptions are not cancelled automatically. Cancel yours in the App Store or Google Play.",
+    "confirm": "I confirm, delete my account",
+    "cancel": "Cancel and sign out",
+    "done_title": "Your account has been deleted",
+    "done_body": "You have been signed out. You can close this page.",
+    "error_credentials": "Wrong email or password.",
+    "error_oauth": "Sign-in was not completed. Please try again.",
+    "error_generic": "Something went wrong. Check your connection and try again.",
+    "error_delete": "Your account could not be deleted. Please try again.",
+    "error_session": "Your session has expired. Please sign in again."
   }
 }

@@ -22,6 +22,7 @@ export function SiteFooter() {
     { href: '/download', label: t('download') },
     { href: '/contact', label: t('contact') },
     { href: '/legal', label: t('legal') },
+    { href: '/delete-account', label: t('delete_account') },
   ];
 
   return (
