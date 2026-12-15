@@ -12,7 +12,6 @@ import {
 } from '@/components/business/BusinessVisuals';
 import { CopyEmailButton, MobileCopyBar } from '@/components/site/CopyEmailButton';
 import { Mono, Section } from '@/components/site/Section';
-import { getDiscoverData } from '@/lib/discover';
 import { PARTNERSHIP_EMAIL } from '@/lib/site';
 import { cn } from '@/lib/utils';
 
@@ -54,17 +53,14 @@ function FeatureRow({
   );
 }
 
-export default async function BusinessPage({ params }: { params: Promise<{ locale: string }> }) {
-  const { locale } = await params;
-  const [t, { venues }] = await Promise.all([getTranslations('Business'), getDiscoverData(locale)]);
-
-  const goers = venues.find((venue) => venue.goers.length >= 4)?.goers || venues.flatMap((venue) => venue.goers);
+export default async function BusinessPage() {
+  const t = await getTranslations('Business');
 
   const features = [
     { key: 'f1', visual: <BannerVisual /> },
     { key: 'f2', visual: <PushVisual /> },
-    { key: 'f3', visual: <InstagramVisual goers={goers} /> },
-    { key: 'f4', visual: <MatchVisual goers={goers} /> },
+    { key: 'f3', visual: <InstagramVisual /> },
+    { key: 'f4', visual: <MatchVisual /> },
     { key: 'f5', visual: <CrmVisual /> },
   ];
 

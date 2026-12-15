@@ -1,6 +1,3 @@
-import { unstable_cache } from 'next/cache';
-import { avatarToken, blurredPhotoUrl } from './avatar-token';
-
 // Server-side only (imported from server components). Public discovery data for the marketing site. Uses the anon key only:
 // events.checkin_count / venues.checkins_count are denormalized counters that
 // anon can read, so no check-in rows (or user ids) ever leave the database.
@@ -61,7 +58,6 @@ export type DiscoverEvent = {
   venueName: string | null;
   tags: string[];
   /** Blurred profile photos of people who bounced in (same images the app shows non-premium users). */
-  goers: string[];
 };
 
 export type DiscoverVenue = {
@@ -73,7 +69,6 @@ export type DiscoverVenue = {
   venueType: string | null;
   isGuestOpen: boolean;
   upcomingCount: number;
-  goers: string[];
 };
 
 function distanceKm(center: Center, lat: number, lng: number) {
@@ -157,49 +152,6 @@ async function rest<T>(path: string): Promise<T | null> {
   }
 }
 
-// The checked-in-users RPCs are SECURITY DEFINER and, for anon callers, only
-// return masked names and blurred photo URLs — never real photos or names.
-async function fetchGoers(kind: 'event' | 'venue', id: string, limit: number): Promise<string[]> {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-  if (!url || !key) return [];
-
-  const fn = kind === 'event' ? 'get_event_checked_in_users_v2' : 'get_venue_checked_in_users_v2';
-  try {
-    const response = await fetch(`${url}/rest/v1/rpc/${fn}`, {
-      method: 'POST',
-      headers: { apikey: key, Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify(kind === 'event' ? { p_event_id: id, p_limit: limit } : { p_venue_id: id, p_limit: limit }),
-      cache: 'no-store',
-    });
-    if (!response.ok) return [];
-    const rows = (await response.json()) as Array<{ photo_url: string | null }>;
-    // Keep blurred images only (guard in case the RPC ever changes) and pull out the user id.
-    const pattern = /\/storage\/v1\/object\/public\/blurred_user_photos\/([0-9a-f-]{36})\/1\.jpg$/i;
-    const userIds = rows
-      .map((row) => (row.photo_url || '').match(pattern)?.[1])
-      .filter((userId): userId is string => Boolean(userId));
-    // Users without a profile photo have no blurred file; drop them so no empty circles show.
-    const exists = await Promise.all(
-      userIds.map((userId) =>
-        fetch(blurredPhotoUrl(userId), { method: 'HEAD', cache: 'no-store' })
-          .then((head) => head.ok)
-          .catch(() => false),
-      ),
-    );
-    // The browser only ever sees /api/avatar/<encrypted token>, never a user id.
-    return userIds
-      .filter((_, index) => exists[index])
-      .map((userId) => avatarToken(userId))
-      .filter((token): token is string => Boolean(token))
-      .map((token) => `/api/avatar/${token}`);
-  } catch {
-    return [];
-  }
-}
-
-const getGoers = unstable_cache(fetchGoers, ['discover-goers-v3'], { revalidate: REVALIDATE_SECONDS, tags: ['discover'] });
-
 // Rounded to the hour so the URL (and therefore the fetch cache key) is stable.
 function hourFloorIso(offsetHours = 0) {
   const date = new Date(Date.now() + offsetHours * 3600_000);
@@ -252,7 +204,6 @@ function toEvent(row: EventRow, locale: string): DiscoverEvent {
     isGuestOpen: Boolean(row.is_guest_open),
     venueName: row.venues?.name?.trim() || null,
     tags: Array.from(new Set(tags)).slice(0, 3),
-    goers: [],
   };
 }
 
@@ -300,18 +251,7 @@ export async function getDiscoverData(locale: string, city: DiscoverCity = DEFAU
       venueType: venue.venue_type,
       isGuestOpen: Boolean(venue.is_guest_open),
       upcomingCount: upcomingByVenue.get(venue.id) || 0,
-      goers: [] as string[],
     }));
-
-  // Avatars only for what is shown above the fold of each rail.
-  await Promise.all([
-    ...events.slice(0, 12).map(async (event) => {
-      if (event.checkins > 0) event.goers = await getGoers('event', event.id, 6);
-    }),
-    ...venues.slice(0, 6).map(async (venue) => {
-      if (venue.checkins > 0) venue.goers = await getGoers('venue', venue.id, 8);
-    }),
-  ]);
 
   // Snapshot time, so components can compute 'today' / 'this week' purely.
   return { events, venues, generatedAt: Date.now() };

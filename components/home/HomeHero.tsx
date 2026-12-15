@@ -8,10 +8,8 @@ import { formatCount, localizedPath } from '@/lib/site';
 
 export function HomeHero({
   weeklyCheckins,
-  goers,
 }: {
   weeklyCheckins: number;
-  goers: string[];
 }) {
   const locale = useLocale();
   const t = useTranslations('Home');
@@ -43,7 +41,7 @@ export function HomeHero({
 
           {weeklyCheckins > 0 && (
             <div className="mt-10 flex items-center gap-3 border-t border-white/[0.08] pt-5">
-              <AvatarStack photos={goers} max={4} size="lg" ringClassName="ring-[#090909]" />
+              <AvatarStack seed="hero" count={weeklyCheckins} max={4} size="lg" ringClassName="ring-[#090909]" />
               <p className="text-[14px] leading-snug text-white/55">
                 {t.rich('hero_live', {
                   count: formatCount(weeklyCheckins, locale),

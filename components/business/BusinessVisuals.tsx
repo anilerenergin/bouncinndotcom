@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import { Bookmark, Heart, MessageCircle, MoreHorizontal, Send } from 'lucide-react';
-import { AvatarStack, BlurAvatar } from '@/components/site/AvatarStack';
+import { AvatarStack, ColorAvatar } from '@/components/site/AvatarStack';
 import { PhoneFrame } from '@/components/site/PhoneFrame';
 import { cn } from '@/lib/utils';
 
@@ -61,7 +61,7 @@ export function PushVisual() {
 }
 
 /** 3 — A type-led 4:5 Instagram post made for the event. */
-export function InstagramVisual({ goers }: { goers: string[] }) {
+export function InstagramVisual() {
   const t = useTranslations('Business');
   const tHome = useTranslations('Home');
   return (
@@ -87,7 +87,7 @@ export function InstagramVisual({ goers }: { goers: string[] }) {
         <p className="text-[34px] font-extrabold leading-[0.92] tracking-[-0.05em]">{t('ig_caption')}</p>
         <div className="flex items-center justify-between">
           <span className="flex items-center gap-2">
-            <AvatarStack photos={goers} max={4} size="md" ringClassName="ring-[#0b0b0b]" />
+            <AvatarStack seed="business-instagram" count={4} max={4} size="md" ringClassName="ring-[#0b0b0b]" />
             <span className="text-[12px] text-white/60">{tHome('going')}</span>
           </span>
           <span className="rounded-full bg-[#FF3332] px-3 py-1.5 text-[11px] font-bold">{tHome('bounce_in')}</span>
@@ -104,15 +104,15 @@ export function InstagramVisual({ goers }: { goers: string[] }) {
 }
 
 /** 4 — The app's "Bounced" sheet (real capture, blurred) plus the match. */
-export function MatchVisual({ goers }: { goers: string[] }) {
+export function MatchVisual() {
   const t = useTranslations('Business');
   return (
     <div className="relative mx-auto w-full max-w-[380px] pb-8">
       <PhoneFrame src={BOUNCED_SHEET} alt="Who bounced in" fit="cover" ratio="828 / 1792" className="w-[250px] sm:w-[280px]" />
       <div className="absolute bottom-0 right-0 w-[180px] rounded-[22px] bg-[#FF3332] p-4 text-white shadow-[0_30px_60px_-20px_rgba(0,0,0,0.9)] sm:w-[190px]">
         <div className="flex">
-          <BlurAvatar src={goers[0]} className="size-12 ring-[3px] ring-[#FF3332]" />
-          <BlurAvatar src={goers[1]} className="-ml-3 size-12 ring-[3px] ring-[#FF3332]" />
+          <ColorAvatar seed="business-match:0" className="size-12 ring-[3px] ring-[#FF3332]" />
+          <ColorAvatar seed="business-match:1" className="-ml-3 size-12 ring-[3px] ring-[#FF3332]" />
         </div>
         <p className="mt-3 text-[22px] font-extrabold leading-none tracking-[-0.03em]">{t('match')}</p>
         <p className="mt-1.5 text-[10px] uppercase tracking-[0.1em] text-white/75">{t('match_sub')}</p>

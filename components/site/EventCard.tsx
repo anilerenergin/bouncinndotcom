@@ -8,13 +8,13 @@ import { AvatarStack } from './AvatarStack';
 import { BounceInPill } from './BounceInPill';
 import { CoverImage } from './CoverImage';
 
-/** Blurred faces + "88 going", the app's social proof line. */
-export function GoingLine({ count, photos, className }: { count: number; photos: string[]; className?: string }) {
+/** Coloured avatars + "88 going", the app's social proof line. */
+export function GoingLine({ count, seed, className }: { count: number; seed: string; className?: string }) {
   const t = useTranslations('Home');
   if (count <= 0) return <span className={className} />;
   return (
     <span className={cn('flex min-w-0 items-center gap-2', className)}>
-      <AvatarStack photos={photos} max={3} size="sm" ringClassName="ring-[#111]" />
+      <AvatarStack seed={seed} count={count} max={3} size="sm" ringClassName="ring-[#111]" />
       <span className="truncate text-[13px] text-white/60">
         <span className="font-semibold tabular-nums text-white">{count}</span> {t('going')}
       </span>
@@ -70,7 +70,7 @@ export function EventCard({ event, className }: { event: DiscoverEvent; classNam
         </p>
 
         <div className="mt-auto flex items-center justify-between gap-3 pt-4">
-          <GoingLine count={event.checkins} photos={event.goers} />
+          <GoingLine count={event.checkins} seed={event.id} />
           <BounceInPill label={t('bounce_in')} size="sm" />
         </div>
       </div>

@@ -34,7 +34,6 @@ export default async function HomePage({
   const weekAhead = generatedAt + 7 * 24 * 3600_000;
   const thisWeek = events.filter((event) => new Date(event.startsAt).getTime() <= weekAhead);
   const weeklyCheckins = thisWeek.reduce((sum, event) => sum + event.checkins, 0);
-  const heroGoers = Array.from(new Set(events.flatMap((event) => event.goers))).slice(0, 4);
 
   // LiveTicker renders nothing with fewer than 3 bounced-in events; tighten the gap under the city selector then.
   const tickerVisible = events.filter((event) => event.checkins > 0).length >= 3;
@@ -42,7 +41,7 @@ export default async function HomePage({
 
   return (
     <SiteShell>
-      <HomeHero weeklyCheckins={weeklyCheckins} goers={heroGoers} />
+      <HomeHero weeklyCheckins={weeklyCheckins} />
       <CitySelector cities={cities} activeId={city.id} label={t('choose_city')} />
       <LiveTicker events={events} />
 

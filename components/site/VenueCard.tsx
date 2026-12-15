@@ -45,7 +45,7 @@ export function VenueCard({ venue, className }: { venue: DiscoverVenue; classNam
         <h3 className="mt-1 truncate text-[24px] font-extrabold leading-tight tracking-[-0.03em] text-white">{venue.name}</h3>
         {venue.checkins > 0 && (
           <div className="mt-3 flex items-center gap-2">
-            <AvatarStack photos={venue.goers} max={4} size="sm" ringClassName="ring-black" />
+            <AvatarStack seed={venue.id} count={venue.checkins} max={4} size="sm" ringClassName="ring-black" />
             <span className="text-[13px] text-white/70">
               <span className="font-semibold tabular-nums text-white">{venue.checkins}</span> {t('checkins')}
             </span>
