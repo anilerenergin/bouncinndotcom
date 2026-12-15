@@ -6,10 +6,8 @@ type Props = {
   params: Promise<{ id: string; locale: string }>;
 };
 
-export function generateStaticParams() {
-  return LEGAL_TABS.map((_, index) => ({ id: String(index + 1) }));
-}
-
+// No generateStaticParams here: next-intl reads the locale from request headers,
+// which throws (500 in production only) when the page is statically generated.
 export default async function LegalDocumentPage({ params }: Props) {
   const { id } = await params;
   const index = /^\d+$/.test(id) ? Number(id) - 1 : -1;
