@@ -17,6 +17,7 @@ export const config = {
     // Match all pathnames except for
     // - … if they start with `/api`, `/_next` or `/_vercel`
     // - … the ones containing a dot (e.g. `favicon.ico`)
-    '/((?!api|_next|_vercel|.*\\..*).*)',
+    // - … generated OG images (link-preview bots may not follow the locale redirect)
+    '/((?!api|_next|_vercel|.*opengraph-image|.*\\..*).*)',
   ],
 };

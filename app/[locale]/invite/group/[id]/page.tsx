@@ -25,7 +25,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description,
       url: `https://www.bouncinn.com/invite/group/${id}`,
       siteName: 'Bouncinn',
-      images: [{ url: 'https://www.bouncinn.com/images/promotionimage.png', alt: 'Bouncinn' }],
     },
   };
 }

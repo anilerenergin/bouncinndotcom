@@ -22,6 +22,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://www.bouncinn.com'),
   title: 'Bouncinn',
   description: 'Event matchmaking and CRM platform',
   icons: {
