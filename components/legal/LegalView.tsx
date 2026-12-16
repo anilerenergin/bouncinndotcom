@@ -24,14 +24,12 @@ export default function LegalView({ initialTab = 'kvkk', linkTabs = false }: Pro
     { id: 'kvkk', label: t('kvkk_title') },
     { id: 'community', label: t('community_title') },
     { id: 'terms', label: t('terms_title') },
-    { id: 'privacy', label: t('privacy_title') },
   ] as const;
 
   const contentMap = {
     kvkk: t('kvkk_content'),
     community: t('community_content'),
     terms: t('terms_content'),
-    privacy: t('privacy_content'),
   };
 
   return (

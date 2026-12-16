@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import { Bookmark, Heart, MessageCircle, MoreHorizontal, Send } from 'lucide-react';
-import { AvatarStack, ColorAvatar } from '@/components/site/AvatarStack';
+import { AvatarStack, PhotoAvatar } from '@/components/site/AvatarStack';
 import { PhoneFrame } from '@/components/site/PhoneFrame';
 import { cn } from '@/lib/utils';
 
@@ -111,8 +111,8 @@ export function MatchVisual() {
       <PhoneFrame src={BOUNCED_SHEET} alt="Who bounced in" fit="cover" ratio="828 / 1792" className="w-[250px] sm:w-[280px]" />
       <div className="absolute bottom-0 right-0 w-[180px] rounded-[22px] bg-[#FF3332] p-4 text-white shadow-[0_30px_60px_-20px_rgba(0,0,0,0.9)] sm:w-[190px]">
         <div className="flex">
-          <ColorAvatar seed="business-match:0" className="size-12 ring-[3px] ring-[#FF3332]" />
-          <ColorAvatar seed="business-match:1" className="-ml-3 size-12 ring-[3px] ring-[#FF3332]" />
+          <PhotoAvatar seed="business-match" className="size-12 ring-[3px] ring-[#FF3332]" />
+          <PhotoAvatar seed="business-match" index={1} className="-ml-3 size-12 ring-[3px] ring-[#FF3332]" />
         </div>
         <p className="mt-3 text-[22px] font-extrabold leading-none tracking-[-0.03em]">{t('match')}</p>
         <p className="mt-1.5 text-[10px] uppercase tracking-[0.1em] text-white/75">{t('match_sub')}</p>

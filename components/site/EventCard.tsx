@@ -8,7 +8,7 @@ import { AvatarStack } from './AvatarStack';
 import { BounceInPill } from './BounceInPill';
 import { CoverImage } from './CoverImage';
 
-/** Coloured avatars + "88 going", the app's social proof line. */
+/** Blurred stock avatars + "88 going", the app's social proof line. */
 export function GoingLine({ count, seed, className }: { count: number; seed: string; className?: string }) {
   const t = useTranslations('Home');
   if (count <= 0) return <span className={className} />;
