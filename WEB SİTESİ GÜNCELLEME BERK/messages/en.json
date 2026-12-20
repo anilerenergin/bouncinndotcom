@@ -1,0 +1,665 @@
+{
+  "Index": {
+    "nav_app": "APP",
+    "nav_home": "HOME",
+    "nav_crm": "BUSINESS",
+    "nav_contact": "CONTACT",
+    "hero_title": "What is Bouncinn?",
+    "hero_subtitle": "Bouncinn is an event-based social app that matches you with people in the same room, turning shared venues into instant, real-life connections.",
+    "download_title": "Download Bouncinn",
+    "download_subtitle": "Take the night with you. Get the app for event discovery, bounce-ins, matches, and rewards.",
+    "download_app_store_overline": "Download on the",
+    "download_app_store": "App Store",
+    "download_play_store_overline": "Get it on",
+    "download_play_store": "Google Play",
+    "download_page_eyebrow": "Where is the crowd?",
+    "download_page_badge": "A new way to meet",
+    "download_page_brand": "Bouncinn",
+    "download_page_description": "See who's going to the same event or venue, and start matching with the people already moving your way.",
+    "download_page_apple_alt": "Download on the App Store",
+    "download_page_google_alt": "Get it on Google Play",
+    "download_page_footer": "Bouncinn.com",
+    "how_title": "How it works",
+    "how_step1": "Find your event",
+    "how_step2": "Bounce in",
+    "how_step3": "Meet the people",
+    "realtime_title": "Real-Time Context",
+    "realtime_desc": "Explore the nightlife scene as it unfolds. See who's where, find the best vibe, and make instant connections with people in the same room.",
+    "promo_app_title": "Unlock Exclusive Rewards",
+    "promo_app_sub": "Your Night, Rewarded.",
+    "promo_app_desc": "Discover exclusive promotions, free shots, and VIP access directly on the Bouncinn app. As you bounce around the best venues, your loyalty turns into real rewards.",
+    "quote_text": "\"Digital dating is broken: we are exhausted by endless swiping and the void between the screen and the real world.\"",
+    "quote_sub": "We brought the bounce back.",
+    "feat_promoter_title": "Promoter Management",
+    "feat_promoter_sub": "Real-Time Promoter Analytics",
+    "feat_promoter_desc": "Optimize your PR strategy with data-driven insights by monitoring which promoter sold how many tickets or brought in how many guests in real-time.",
+    "feat_promo_title": "Promotion Engine",
+    "feat_promo_sub": "Direct-to-Consumer Campaigns",
+    "feat_promo_desc": "Reach the end-user directly through high-impact mobile campaigns and personalized notifications.",
+    "feat_target_title": "Precision Targeting",
+    "feat_target_sub": "Direct-to-Consumer Campaigns",
+    "feat_target_desc": "Define your target audience using integrated PR and event data. Reach the right people, not just \"more\" people.",
+    "feat_analytics_title": "Analytics Dashboard",
+    "feat_analytics_sub": "Real-time insights for venue growth",
+    "feat_analytics_desc": "Use data insights to optimize promotions, pricing and capacity. Identify who attends your venue, their demographics and visit patterns. Track check-ins, entrances and event popularity in real time.",
+    "feat_guest_title": "Guest Management",
+    "feat_guest_sub": "Smart guest list and check-in management for venues",
+    "feat_guest_desc": "You are gathering massive amounts of data from PR channels, yet struggling to pivot this into actionable strategies.",
+    "cta_lets": "Let's talk",
+    "cta_desc": "Running a venue usually feels like juggling ten glass balls at once. Currently, your data and operations are scattered everywhere—and that’s exactly where you’re losing money. We're here to help you integrate Bouncinn's cutting-edge CRM and nightlife network.",
+    "contact_name": "Name",
+    "contact_email": "Email",
+    "contact_message": "Message",
+    "contact_submit": "Send",
+    "contact_success_title": "Message Sent!",
+    "contact_success_desc": "We will get back to you shortly.",
+    "nav_legal": "Privacy & Legal",
+    "legal_title": "Legal Information",
+    "kvkk_title": "KVKK Privacy Notice",
+    "kvkk_content": "BOUNCINN KVKK PRIVACY NOTICE\n\nLast updated: 16 December 2026\n\nThis notice explains, under the Turkish Personal Data Protection Law No. 6698 (\"KVKK\"), which of your personal data we process through the Bouncinn app and bouncinn.com, for what purpose and on what legal ground.\n\nBouncinn is not meant for anyone under 18. Accounts of users found to be under 18 are closed.\n\n1. DATA CONTROLLER\n\nAnıl Eren Ergin and Mahmut Berk Yıldırım, who operate the Bouncinn brand, are jointly responsible for your data. Contact: support@bouncinn.com\n\n2. DATA WE PROCESS\n\n- Account: first name, last name, username, email, phone number if any, password (stored as a one-way hash), date of birth, gender, language; if you sign in with Apple or Google, that account's ID and email address.\n- Profile: photos, bio, hometown, height, habits, interests, your sexual orientation if you choose to state it, music details (if you connect SoundCloud, the tracks you like and listen to) and your preferences. Other users can see the details you show on your profile and filter by them when matching.\n- Profile verification, only if you do it: your selfie and, during the comparison, the face data in it.\n- Interactions: likes, matches, messages, posts, blocks, reports; the text you type when searching for GIFs in chat (sent to our GIF provider). When a report or safety review requires it, our authorised team can access the relevant messages, including deleted or edited ones.\n- Events and venues: your location, if you allow it; the places you are going to, visit and view; your guest list requests. When you bounce-in at an event or venue, or mark that you are going, other users can see you in its \"who's going / who's here\" list.\n- Purchases: subscription and purchase records. Your card details are processed by Apple or Google, not by us.\n- Device and usage: device model and operating system, IP address, sign-in and usage records, app error and performance records, notification preferences.\n- Advertising and measurement platforms, only if you allow it: in-app events (such as sign-up, matches and purchases), user ID, advertising ID, and the one-way encrypted (hashed) form of your email address and, if any, your phone number.\n- Contact: your contact details and message when you write to us.\n\n3. PURPOSES AND LEGAL GROUNDS\n\n- Managing your account and providing matching, messaging, event discovery, suggestions, guest list and purchase services: forming and performing the contract (Art. 5/2-c).\n- Storing your sexual orientation, showing it on your profile if you wish, and using it in matching filters: your explicit consent (Art. 6/3-a). You can withdraw it by setting your choice to \"Prefer not to say\".\n- Comparing your selfie automatically with your profile photos to verify your profile: your explicit consent (Art. 6/3-a). Face data is not stored; the selfie is deleted after the comparison and only the result is recorded. You can withdraw your consent by removing your profile verification in Settings.\n- Keeping the service safe, checking photos and texts automatically for unsuitable content, reviewing reports, answering your requests, fixing app errors, measuring how the app is used as statistics on our own servers without identifying you for advertising, and improving the app: legitimate interest (Art. 5/2-f).\n- Keeping legally required records and meeting official requests: legal obligation (Art. 5/2-ç).\n- After you delete your account, being able to show which purchase was yours in refunds, chargebacks and consumer disputes: establishing, exercising or defending a right (Art. 5/2-e).\n- Measuring the results of our ads and how the app is used with Meta and Google, showing our ads to people similar to our users (lookalike audiences) and leaving people who already use the app out of our ads: only if you allow it, explicit consent (Art. 5/1). You can withdraw it in the app's Settings; on iPhone, turning off tracking in the phone's settings also withdraws it.\n- Sending you notifications about campaigns and offers: only if you allow it, explicit consent (Art. 5/1). You can withdraw it in the app's notification settings.\n\nNot giving explicit consent does not stop you from using the app's other features.\n\n4. COLLECTION AND TRANSFER\n\nWe collect your data through the app and website, directly from you and your device, by automatic or partly automatic means, including software development kits (SDKs) built into the app. Our database is kept on our server in Turkey. Limited to the purposes above, your data may be transferred to:\n\n- service providers in Turkey and abroad that we use for services such as hosting, sign-in, profile verification, notifications, email, purchases, error tracking, music and maps; your notifications are delivered through our notification provider,\n- if you allowed it, advertising and measurement platforms abroad, such as Meta Platforms (Facebook, Instagram) and Google,\n- the venue, organiser or promoter you send a guest list request to (the first and last names of you and the people added to the list),\n- public authorities with legal power.\n\nEmail and phone details sent to Meta and Google for ads and measurement are one-way encrypted (hashed). Your photos, sexual orientation, messages and location are not shared with these platforms. Data transferred to them is subject to Meta's and Google's own data policies and retention rules. When you delete your account or withdraw your consent, we stop sending new data to these platforms. The text you consented to and the date are kept in our consent records as proof.\n\n5. STORAGE\n\nWe keep access records containing your IP address, access time and the action taken for 2 years because of our legal obligations, and application and error logs for 90 days.\n\nYou can delete your account in the app's Settings or by signing in at bouncinn.com/delete-account. When you delete your account:\n\n- your profile disappears at once, and your sign-in details, sessions and photos are deleted,\n- your records at our notification, analytics and purchase service providers are deleted (if you have a subscription, you need to cancel it yourself first in the App Store or Google Play),\n- within 30 days at the latest, your remaining personal data (first and last name, bio, message contents, posts, location and profile details) is deleted or anonymised so that it can never be linked to you again. Anonymous data is not personal data and may be used for statistics.\n\nIf your account has been reported or banned, your name, username, photos and the reported messages are kept, with restricted access, for 2 years for safety reviews and official requests, and then deleted. Records we must keep by law and those needed for an ongoing dispute or review are kept for as long as needed.\n\nWhen you delete your account, your App Store and Google Play order numbers are kept, with restricted access, for possible refunds, chargebacks and consumer disputes for 1 year after your last subscription ends, and then deleted. The rest of the purchase records (price, product, date) stay anonymous and can no longer be linked to you.\n\n6. DATA SECURITY\n\nWe take technical and organisational measures, such as encryption and access control, to protect your data against unauthorised access, loss and misuse.\n\n7. YOUR RIGHTS\n\nUnder Article 11 of KVKK you have the right to learn whether your data is processed, ask for information, learn the purpose and whether the data is used for it, know who receives it in Turkey or abroad, have it corrected, deleted or destroyed and have the recipients told, object to a result against you that came only from automated analysis, and claim compensation for damage caused by unlawful processing.\n\nSend your request to support@bouncinn.com, from the email address registered with us if your account is open. We complete your request free of charge within 30 days at the latest.",
+    "community_title": "Community Guidelines",
+    "community_content": "BOUNCINN COMMUNITY GUIDELINES\n\nLast updated: 16 December 2026\n\nBouncinn is where people who love the same music and the same nights meet. Follow these rules so everyone feels safe.\n\n1. Be respectful. Insults, threats, humiliation and hate speech are forbidden. Don't target anyone for their race, nationality, religion, gender, sexual orientation, gender identity, disability or appearance.\n\n2. Respect consent. No means no, and silence is not a yes. Repeated messages, unwanted sexual content and pressure to meet are forbidden. This also applies at events.\n\n3. Be yourself. Don't use someone else's photos or pretend to be another person. Multiple accounts, bots and fake locations are forbidden.\n\n4. 18+ only, and child protection. Nobody under 18 may use Bouncinn. Any content or behaviour involving the sexual abuse or exploitation of children (including contacting a child for sexual purposes, and asking for, sharing or threatening with images) is strictly forbidden. We close the account at once and report it to the authorities. Report such a case immediately in the app or at support@bouncinn.com.\n\n5. Share suitable content. Nudity, pornography, violence, content that encourages self-harm, and illegal activity are forbidden.\n\n6. No drugs or illegal sales. Selling, asking for or promoting drugs, weapons or illegal goods is forbidden.\n\n7. Respect privacy. Don't share other people's messages, photos or personal details without permission. Never share anyone's sexual or private images without their consent, or threaten to. Don't try to save view-once photos. Don't take photos or videos of other people at events or venues and share them in the app without their consent.\n\n8. No scams or spam. Asking for money, selling fake tickets, unauthorised advertising and mass messages are forbidden.\n\n9. Stay safe.\n- Meet in a busy place the first time and tell a friend.\n- Don't send money, and don't share your address or ID details.\n- Don't leave your drink unattended, and arrange your own way there and back.\n- If you are in danger, call the emergency number first: 112 if you are in Turkey, otherwise the one for the country you are in.\n\n10. Report and block. You can report people, messages and content that break the rules, and block people, in the app. We don't tell the person you report who you are, subject to requests from authorities with legal power. Knowingly false reports also break the rules.\n\n11. What do we do? Photos and texts are checked automatically and our team reviews reports as soon as possible. Depending on how serious it is, we remove content, warn, limit visibility or close the account. If we suspect a crime, we may notify the authorities. You can object at support@bouncinn.com.\n\nIf the Turkish and English texts differ, the Turkish text applies.",
+    "privacy_title": "Privacy Policy",
+    "privacy_content": "BOUNCINN PRIVACY POLICY\nLast Update: March 18, 2026\n\nAt Bouncinn, we take your privacy seriously. This Privacy Policy explains how we collect, use, share, and protect your personal information.\n\n1. Information We Collect\nAccount information (name, email, date of birth, gender), profile data (photo, bio, preferences), location data, event and check-in data, message content, device and technical data (IP address, operating system, cookies) are collected.\n\n2. How We Use Your Information\nWe use your data to provide and personalize our services, operate the matching algorithm, conduct security and verification processes, send marketing notifications (with your consent), develop products and run analytics, and fulfill legal obligations.\n\n3. Sharing of Data\nWe may share your data with other users (profile info, check-in status), our service providers (cloud, payment, analytics infrastructure), business partners (only with your explicit consent), and authorized public authorities (when legally required). We never sell your data to third parties.\n\n4. Data Security\nYour data is protected with SSL/TLS encryption, secure server infrastructure, and regular security audits. However, no system is 100% secure; we will notify you if we detect any breach.\n\n5. Data Retention\nYour personal data is stored as long as your account is active. If you delete your account, your data will be deleted within 30 days, except where retention is required by law.\n\n6. Your Rights\nYou have the right to access, correct, delete, and port your data. You may opt out of marketing communications at any time. For requests, contact hello@bouncinn.com.\n\n7. Third-Party Links\nOur app may contain third-party links. We are not responsible for the privacy practices of those sites.\n\n8. Children's Privacy\nBouncinn is not intended for individuals under 18 and we do not knowingly collect data from them.\n\n9. Policy Changes\nWe may update this policy. For significant changes, we will notify you via email or in-app notification.\n\n10. Contact\nFor privacy-related questions: hello@bouncinn.com",
+    "terms_title": "Terms of Service",
+    "terms_content": "BOUNCINN TERMS OF SERVICE\n\nLast updated: 16 December 2026\n\nThese terms are between you and Anıl Eren Ergin and Mahmut Berk Yıldırım, who operate Bouncinn (\"Bouncinn\", \"we\"). You accept them by giving your approval when you open an account.\n\nContact: support@bouncinn.com\n\n1. THE SERVICE\n\nBouncinn offers event and venue discovery, visit verification, meeting new people, messaging, guest list requests and music features. Unless clearly stated otherwise, we don't organise the events or sell tickets. Features may differ by country, device and version.\n\n2. AGE AND ACCOUNT\n\n- You must be at least 18 to use Bouncinn.\n- Give correct information, use one account, and don't let anyone else use it.\n- Keep your password safe and tell us if you notice unauthorised use.\n- If we doubt your age, or the law requires it, we may ask for age verification. Without it we may restrict or close the account.\n- If we closed your account for a serious violation, you may not open a new one without our permission.\n\n3. CONDUCT\n\nThe Community Guidelines are part of these terms. We don't tolerate objectionable content or abusive users. Fake accounts, unlawful use, collecting data without permission, bots, fake locations and damaging the system are forbidden.\n\n4. YOUR CONTENT\n\n- What you upload stays yours and you are responsible for it. Upload only what you have the right to share.\n- You allow us to store, copy, resize and pass on your content to other users, only to provide, display and protect the service. This permission is free of charge, non-exclusive and ends when you delete the content or your account. Records kept for safety, disputes or legal reasons are not shown to other users.\n- Messages you sent to others may remain on their devices.\n- We may remove content that breaks the rules or the law.\n\n5. REPORTS AND UNLAWFUL CONTENT\n\nYou can report people, messages and posts in the app. For copyright or personal rights violations you can also write to support@bouncinn.com, stating the content and your reason. We review reports as soon as possible.\n\n6. VERIFICATION BADGE\n\nThe badge shows that a selfie matched the profile photos. It doesn't guarantee a person's identity, age, intentions or reliability. Adding a new photo may remove it.\n\n7. VISIT VERIFICATION\n\nApps that fake your location are forbidden. Records and benefits gained that way can be cancelled.\n\n8. GUEST LIST\n\n- A guest list request is not a guarantee of entry. Decisions about approval, the door, age, dress code and capacity belong to the venue or organiser.\n- When you send a request, the first and last names of you and the people you add are sent to them.\n- Add someone else only if they know about it and agree.\n\n9. PREMIUM, SUBSCRIPTIONS AND ONE-TIME PURCHASES\n\n- The total price including taxes, the period, the renewal terms and the contents are shown before you buy. Payment is taken from your App Store or Google Play account.\n- A subscription renews automatically for the same period, at the price valid on that day, unless you cancel at least 24 hours before the period ends.\n- You can cancel at any time, free of charge, in the subscription settings of your store account. Premium lasts until the end of the paid period.\n- A price increase is not applied without notifying you in advance and, where needed, getting your approval, under the store's rules.\n- If there is a free trial, its length and the price after it are shown before you buy. If you don't cancel before the trial ends, the paid subscription starts.\n- One-time items such as super likes belong to your account and can't be transferred or exchanged for money.\n- Deleting the app does not cancel a subscription. Before you delete your account, you need to cancel your subscription yourself in the App Store or Google Play. When the account is deleted, we also send a cancellation request for a Google Play subscription; check in the store that it has been cancelled.\n- Right of withdrawal: As a consumer you can, as a rule, withdraw within 14 days without giving a reason. However, under Article 15 of the Turkish Regulation on Distance Contracts, this right can't be used for services performed instantly in electronic form, for intangible goods delivered instantly, and for services started with your approval before the withdrawal period ends. For Premium and one-time items this exception applies if, on the purchase screen, you approved that the service starts at once and were told that your right of withdrawal ends.\n- You can request a refund through the App Store or Google Play, or at support@bouncinn.com. Your rights concerning defective services and your other rights under consumer law are not affected.\n- If we close your account without fault on your part, or remove a paid feature before the period ends, you can ask for a refund for the unused time.\n\n10. THIRD PARTIES\n\nServices such as ticket sellers, maps and music services have their own terms. Event information may come from other sources and may have changed; check with the organiser before you go.\n\n11. SPONSORED CONTENT\n\nThe app may show promotions and sponsored content.\n\n12. YOUR SAFETY\n\nWe don't check users' identity or criminal background. Be careful when you meet in person and follow the safety advice in the Community Guidelines. In an emergency, call 112 if you are in Turkey, otherwise the emergency number for the country you are in.\n\n13. RESTRICTION AND CLOSING\n\n- Depending on how serious the violation is, we may warn an account, limit its visibility, suspend it or close it.\n- Unless safety or the law prevents it, we tell you the decision and the reason. For serious violations or safety risks we may act without prior warning.\n- You can object at support@bouncinn.com. A person will review your objection.\n- You can delete your account at any time in the app's Settings or by signing in at bouncinn.com/delete-account.\n\n14. LIABILITY\n\nWe provide the service with care but can't guarantee it will be uninterrupted or free of errors. Unless we are at fault, we are not responsible for the behaviour of users, meetings in person, or decisions of venues and organisers. This section does not affect our liability for intent or gross negligence, for death or bodily injury, or rights that can't be limited by law.\n\n15. INTELLECTUAL PROPERTY\n\nThe Bouncinn brand, design and software belong to us or our licensors. We give you a non-transferable permission to use the app under these terms for personal, non-commercial purposes. Except where the law allows it, the app may not be copied, changed or reverse engineered.\n\n16. PERSONAL DATA\n\nThe KVKK Privacy Notice explains how your data is processed. It is not part of this contract, and accepting these terms is not explicit consent. You can withdraw explicit consents you gave separately as follows: advertising and usage measurement in the app's Settings (on iPhone, turning off tracking in the phone's settings also withdraws it); profile verification by removing it in Settings; sexual orientation by setting your choice to \"Prefer not to say\".\n\n17. CHANGES\n\nWe may change these terms for a valid legal, technical or service-related reason. We announce important changes in the app and ask for your approval; a change applies to you once you accept it. If you don't accept them, you can delete your account; your rights for the period you paid for are not affected.\n\n18. USE ON APPLE DEVICES\n\n- This contract is with us, not with Apple. We, not Apple, are responsible for the app and its content.\n- Your permission to use the app is limited to Apple devices you own or control and to the App Store rules.\n- Maintenance and support are ours. If the app fails to meet a warranty, you can notify Apple, and Apple will refund the purchase price, if any. To the extent the law allows, Apple has no other warranty obligation.\n- We, not Apple, handle claims about product liability, legal compliance, consumer rights and intellectual property.\n- You declare that you are not in a country under a US embargo and not on a US list of prohibited persons.\n- Apple and its subsidiaries are third-party beneficiaries of this contract and may enforce it against you.\n\n19. LAW AND REMEDIES\n\nTurkish law applies to these terms. The competent courts are determined by law. As a consumer you can, depending on the monetary limits, apply to the consumer arbitration committee or consumer court where you live or where the transaction took place. If you live outside Turkey, the mandatory consumer rights of your country still apply.\n\n20. FINAL PROVISIONS\n\nIf one section is invalid, the others still apply. If the Turkish and English texts differ, the Turkish text applies."
+  },
+  "Site": {
+    "tab_discover": "Discover",
+    "tab_business": "Business",
+    "download": "Download the app",
+    "download_short": "Get app",
+    "contact": "Contact",
+    "legal": "Privacy & Legal",
+    "tagline": "Meet the people going to your event.",
+    "footer_rights": "Bouncinn Technologies.",
+    "app_banner_title": "Bouncinn",
+    "app_banner_sub": "See who's going tonight.",
+    "app_banner_cta": "Open",
+    "invite_badge": "Group invite",
+    "invite_title": "Join my group on Bouncinn",
+    "invite_desc": "Download the Bouncinn app to accept the invite, then tap this link again.",
+    "email_copied": "Email address copied",
+    "copied_short": "Copied",
+    "copy_email": "Copy",
+    "delete_account": "Delete account",
+    "tab_blog": "Blog",
+    "faq": "FAQ",
+    "contact_general": "General",
+    "contact_support": "Support",
+    "contact_partnership": "Partnerships"
+  },
+  "Home": {
+    "hero_eyebrow": "Istanbul · Tonight",
+    "hero_title": "Meet the people going to your event",
+    "hero_sub": "Wherever you’re heading tonight in Istanbul, see who’s going before you buy a ticket. Match with people going to the same event and start the night together.",
+    "hero_cta": "Download the app",
+    "hero_secondary": "Popular events",
+    "hero_live": "<b>{count}</b> people bounced in to this week's events",
+    "popular_events": "Popular events",
+    "popular_events_sub": "The most bounced-in events, live.",
+    "popular_venues": "Popular venues",
+    "popular_venues_sub": "Istanbul's most visited venues.",
+    "this_week": "This week",
+    "this_week_sub": "Your calendar for the next 7 days.",
+    "chip_popular": "Popular",
+    "chip_week": "This week",
+    "chip_today": "Today",
+    "chip_weekend": "Weekend",
+    "see_all": "See all",
+    "bounce_in": "Bounce-in",
+    "going": "going",
+    "checkins": "bounce-ins",
+    "guestlist_open": "Guestlist open",
+    "upcoming_events": "{count} upcoming events",
+    "no_events": "No events for this filter. Try another one.",
+    "rank": "#{rank}",
+    "today": "Today",
+    "tomorrow": "Tomorrow",
+    "more_in_app": "More in the app",
+    "more_in_app_sub": "See every event, venue and who's going.",
+    "features_eyebrow": "How Bouncinn works",
+    "features_title": "A ticket, and more than a ticket.",
+    "f1_title": "Meet before the night begins",
+    "f1_desc": "Discover who's going to the same event or venue, match, and go together.",
+    "f2_title": "See who's going",
+    "f2_desc": "See the people going to an event before you buy your ticket.",
+    "f3_title": "Don't miss what's on tonight",
+    "f3_desc": "Istanbul's events and venues on a single screen. Get on the guest list.",
+    "f4_title": "Bouncinn-only perks",
+    "f4_desc": "Scan your QR code for promotions at partner venues. Everyone is 18+, and profiles can be verified with a selfie.",
+    "closing_title": "Don't go alone 🖤",
+    "closing_sub": "Let your next night start with your new crew.",
+    "business_teaser_title": "Running an event or a venue?",
+    "business_teaser_sub": "In-app featuring, push notifications, discount codes and a guest list panel for venues and promoters.",
+    "business_teaser_cta": "Explore Bouncinn Business",
+    "venue_type_nightclub": "Nightclub",
+    "venue_type_bar": "Bar",
+    "venue_type_hall": "Concert hall",
+    "venue_type_beach_club": "Beach club",
+    "venue_type_restaurant": "Restaurant",
+    "venue_type_other": "Venue",
+    "match": "It's a match!",
+    "be_first": "Be the first",
+    "live": "Live",
+    "city": "Istanbul",
+    "choose_city": "Choose city",
+    "meta_title": "Bouncinn: Meet people going to the same event | Istanbul",
+    "meta_description": "See who’s going to concerts, club nights and festivals in Istanbul before you buy a ticket, match and go together. Free to download on iOS and Android.",
+    "alt_home": "Bouncinn home screen: popular events in Istanbul",
+    "alt_event": "Bouncinn event detail: who is going to the event",
+    "alt_match": "Bouncinn match screen: matching with someone going to the same event",
+    "alt_who": "List of people going to an event",
+    "alt_qr": "Bouncinn QR perk scanned at a partner venue",
+    "faq_kicker": "FAQ",
+    "faq_title": "Common questions",
+    "faq_sub": "What people ask most about Bouncinn",
+    "faq_intro_title": "Going to a concert, party or festival alone?",
+    "faq_intro_text": "That’s exactly what Bouncinn is for. Below are answers to the questions we hear most. If yours isn’t here, write to us.",
+    "faq_business_link": "Run a venue or events?",
+    "org_description": "Bouncinn is an app that introduces people going to the same event in Istanbul before the night begins.",
+    "app_description": "Meet people going to the same event. See who’s going before you buy a ticket, match and go together. Concerts, club nights and festivals in Istanbul.",
+    "faq": [
+      {
+        "q": "What is Bouncinn?",
+        "a": "Bouncinn is an app that helps you meet people going to the same event in Istanbul before the night begins. You pick an event, see who’s going, match and go together. It focuses on concerts, club nights, techno parties and festivals."
+      },
+      {
+        "q": "How do I meet people going to the same event?",
+        "a": "On Bouncinn you pick an event and match with other people going to it. Once you match, you can chat in the app and plan to go together."
+      },
+      {
+        "q": "Can I see who’s going to an event before I buy a ticket?",
+        "a": "Yes, Bouncinn shows you who’s going to an event before you buy your ticket. Download the app and open the event to see the crowd."
+      },
+      {
+        "q": "I’m going to a concert or party alone. How do I find someone to go with?",
+        "a": "Open the event on Bouncinn and match with people going the same night. Instead of waiting at the door alone, you arrive with someone you’ve already met or a new crew."
+      },
+      {
+        "q": "Is Bouncinn free?",
+        "a": "Yes, Bouncinn is free to download. Bouncinn Premium, Superlikes and message packs are optional paid extras, with prices shown in the App Store and Google Play."
+      },
+      {
+        "q": "Are profiles verified? Is Bouncinn safe?",
+        "a": "You can verify your Bouncinn profile with a selfie; the selfie is deleted after the check and face data is not stored. The app is for people aged 18 and over, and you can report anyone who bothers you. We recommend meeting for the first time at the event itself, in a busy place."
+      },
+      {
+        "q": "Which cities, venues and events does Bouncinn cover?",
+        "a": "Bouncinn currently covers events and venues in Istanbul. Events at venues such as 74HALL, FLUX, Klein Phönix, nacht., THE END and Life Park are in the app, and the list changes every week."
+      },
+      {
+        "q": "Can I buy tickets or get on the guest list through Bouncinn?",
+        "a": "Bouncinn doesn’t sell tickets; you buy them from the event’s own ticketing channel. In the app you can get on the guest list, use promo codes and, at partner events and venues, scan your QR code for Bouncinn-only perks."
+      },
+      {
+        "q": "How is Bouncinn different from Tinder, Radiate or togodo?",
+        "a": "On Bouncinn you match with people going to the same event or venue, while apps like Tinder match by distance and profile. Radiate is built around event chats and community worldwide, and apps like togodo and Eventle help you find a companion for events in general. Bouncinn focuses on Istanbul’s nightlife, concerts and festivals, with guest lists, promo codes and QR perks in the same app."
+      },
+      {
+        "q": "How do I delete my account?",
+        "a": "You can delete your account in the app’s Settings or at bouncinn.com/delete-account. Your profile disappears immediately and the rest of your personal data is deleted or anonymised within 30 days; cancel any subscription separately in the App Store or Google Play."
+      },
+      {
+        "q": "How can my venue or event use Bouncinn?",
+        "a": "Venues and promoters can feature their events with Bouncinn Business through in-app banners, push notifications, discount codes and Instagram campaigns. Guest lists, check-ins and campaign data are tracked in one panel; email partnership@bouncinn.com to get started."
+      }
+    ]
+  },
+  "Business": {
+    "hero_eyebrow": "Bouncinn Business · CRM & Analytics",
+    "hero_title": "Run your night from one panel and win new guests.",
+    "hero_sub": "Guest list, check-in, PR tracking and campaigns in one place. On top of that, the Bouncinn app puts you in front of people who don’t know you yet but are going out that night.",
+    "closing_title": "New friendships, new customers.",
+    "closing_sub": "Let’s plan your next night together.",
+    "banner_label": "Featured",
+    "push_app": "BOUNCINN",
+    "push_now": "now",
+    "push_title": "Don’t miss this Saturday 🔥",
+    "push_body": "Your Bouncinn-only 15% discount code is ready.",
+    "push_time": "21:41",
+    "push_date": "Friday, 27 November",
+    "ig_handle": "bouncinn",
+    "ig_caption": "Who are you going with this Saturday? 👀",
+    "ig_sponsored": "Sponsored",
+    "goers_title": "Going",
+    "goers_more": "+{count} more",
+    "city": "Istanbul",
+    "tab_home": "Home",
+    "tab_discover": "Discover",
+    "tab_social": "Social",
+    "tab_chat": "Chat",
+    "tab_profile": "Profile",
+    "chip_event": "Event",
+    "chip_sponsored": "Sponsored",
+    "chip_bounced": "Bounced",
+    "chip_view": "View",
+    "banner_title": "Your event, here",
+    "bounced_title": "Bounced tonight",
+    "match": "It's a match!",
+    "match_sub": "Going to the same event",
+    "meta_title": "Bouncinn Business | CRM and campaign panel for venues",
+    "meta_description": "Guest lists, check-ins, PR tracking, push notifications and QR brand campaigns in one panel. Bouncinn Business for venues and promoters in Istanbul.",
+    "schema_description": "CRM and campaign panel for venues and promoters: analytics dashboard, guest list and check-in management, PR performance tracking, targeted push notifications and QR brand campaigns. Campaigns reach users of the Bouncinn app.",
+    "schema_features": [
+      "Analytics dashboard: guests, check-ins, favourites, subscribers, age split, first-time and returning guests, no-shows",
+      "Guest list and check-in management, capacity and arrival rate",
+      "PR management: invite-to-check-in conversion rate",
+      "Targeted push notification campaigns with live preview",
+      "QR brand campaigns tied to an event or venue",
+      "In-app banners and Instagram campaigns",
+      "Private, unshared database per venue; white-label use"
+    ],
+    "hero_brand_link": "Brand campaigns",
+    "demo": "Sample panel view",
+    "demo_preview": "Sample panel view · live preview",
+    "days": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat",
+      "Sun"
+    ],
+    "panel": {
+      "overview": "Overview",
+      "overview_sub": "What’s happening at your venue this week",
+      "download": "↓ Download report",
+      "guests": "Guests",
+      "guests_sub": "list requests",
+      "checkin": "Check-ins",
+      "checkin_sub": "arrived tonight",
+      "fav": "Favourites",
+      "fav_sub": "saved your venue",
+      "subs": "Subscribers",
+      "subs_sub": "active",
+      "traffic": "Guest traffic",
+      "traffic_sub": "Check-ins over the last 7 days",
+      "traffic_sub2": "Last 7 days · daily check-ins",
+      "top_age": "Top age",
+      "first": "First time",
+      "repeat": "Returning",
+      "repeat_short": "Returning",
+      "noshow": "No-show",
+      "analytics": "Analytics",
+      "gl_title": "Guest list",
+      "gl_sub": "Event list and check-ins",
+      "gl_add": "+ Add guest",
+      "total": "Total",
+      "capacity": "capacity 3,000",
+      "arrival": "73% arrived",
+      "invited": "Invited",
+      "pending_arrival": "expected",
+      "noshow_rate": "12.5%",
+      "col_guest": "Guest",
+      "col_status": "Status",
+      "col_pr": "PR",
+      "col_req": "Requested",
+      "st_came": "ARRIVED",
+      "st_wait": "PENDING",
+      "st_ok": "APPROVED",
+      "ago_now": "just now",
+      "ago_2": "2 min",
+      "ago_5": "5 min",
+      "pr_title": "PR management",
+      "pr_team": "PR team",
+      "pr_team_sub": "Manage your team and track performance",
+      "pr_count": "PR",
+      "pr_count_sub": "active network",
+      "pr_pending": "Pending",
+      "pr_pending_sub": "new requests",
+      "pr_avg": "Avg. conversion",
+      "pr_avg_sub": "invite to check-in",
+      "col_conv": "Invite → check-in",
+      "col_rate": "Guests",
+      "push_tab": "Push campaign",
+      "new_campaign": "New campaign",
+      "f_title": "Title",
+      "f_desc": "Description",
+      "f_aud": "Audience",
+      "f_tap": "On tap",
+      "aud_chips": [
+        "Visited in last 30 days",
+        "Techno",
+        "25-34",
+        "Favourited"
+      ],
+      "tap_value": "Open venue profile ▾",
+      "lock_date": "Friday, 27 November"
+    },
+    "problem": "Running a venue is hard work. The list is in one place, the door in another, campaigns somewhere else, and that’s exactly <em>where the money slips away.</em>",
+    "problems": [
+      {
+        "t": "The list lives in WhatsApp, check-ins on paper",
+        "d": "When the night ends, nobody knows who came and who didn’t."
+      },
+      {
+        "t": "Your PR team keeps its own notebook",
+        "d": "You can’t measure who brought how many people, or who actually got in."
+      },
+      {
+        "t": "Campaigns keep reaching the same people",
+        "d": "You reach the people who already follow you, not new ones."
+      }
+    ],
+    "flow_kicker": "How it works",
+    "flow_title": "Before, during and after the night.",
+    "flow_sub": "Bouncinn Business at every stage",
+    "phases": [
+      {
+        "label": "Before the night",
+        "tag": "Build the crowd",
+        "title": "Reach the right people",
+        "desc": "Feature your event in the app, send targeted push notifications, launch a brand campaign.",
+        "items": [
+          [
+            "In-app banner",
+            "Reach"
+          ],
+          [
+            "Targeted push",
+            "Reach"
+          ],
+          [
+            "Instagram campaign",
+            "Reach"
+          ],
+          [
+            "Guest list requests",
+            "CRM"
+          ]
+        ]
+      },
+      {
+        "label": "During the night",
+        "tag": "Run the door",
+        "title": "See who’s at the door",
+        "desc": "Check-ins stream in live and QR campaigns are redeemed at the venue.",
+        "items": [
+          [
+            "Live check-in feed",
+            "CRM"
+          ],
+          [
+            "Capacity and arrival rate",
+            "CRM"
+          ],
+          [
+            "QR brand offer",
+            "Campaign"
+          ],
+          [
+            "Entries per PR",
+            "CRM"
+          ]
+        ]
+      },
+      {
+        "label": "After the night",
+        "tag": "Measure, bring back",
+        "title": "Who came, who’ll come back?",
+        "desc": "Download the report, see returning guests and no-shows, plan the next night.",
+        "items": [
+          [
+            "Age and visit split",
+            "Analytics"
+          ],
+          [
+            "First-time / returning",
+            "Analytics"
+          ],
+          [
+            "PR conversion rate",
+            "Analytics"
+          ],
+          [
+            "Campaign usage report",
+            "Campaign"
+          ]
+        ]
+      }
+    ],
+    "crm_kicker": "CRM",
+    "crm_title": "All your venue’s data in one panel.",
+    "crm_sub": "Four modules, one login",
+    "modules": {
+      "a": {
+        "kicker": "Analytics",
+        "title": "Now you know who comes to your venue.",
+        "sub": "Live data to grow",
+        "items": [
+          "Guests, check-ins, favourites and subscribers",
+          "Age split, first-time and returning guests",
+          "Weekly traffic and no-show rate",
+          "One screen for promotion, pricing and capacity decisions"
+        ]
+      },
+      "b": {
+        "kicker": "Guest management",
+        "title": "The list and the door, together.",
+        "sub": "Smart guest list and check-in",
+        "text": "Requests from your PR channels land in one list. You approve, the door checks people in, and by the end of the night you know who came and who didn’t."
+      },
+      "c": {
+        "kicker": "PR management",
+        "title": "Which PR actually brings guests?",
+        "sub": "Live PR analytics",
+        "text": "See each PR’s invited guests and the ones who actually walked through the door. Split your PR budget by conversion rate, not by guesswork."
+      },
+      "d": {
+        "kicker": "Targeted push",
+        "title": "Not more people. The right people.",
+        "sub": "Campaigns straight to users",
+        "text": "Pick your audience from venue and event data, write the message, check how it looks on the phone and send. Users who tap land straight on your venue profile."
+      }
+    },
+    "brand_kicker": "Brand campaigns",
+    "brand_eyebrow": "Promotion Engine",
+    "brand_title": "Your brand, inside the night.",
+    "brand_text": "A drinks brand, a sponsor or the venue itself: you create an offer, it lands on the phones of people going out that night, and they redeem it at the venue by scanning a QR code. You see how many received it and how many used it, live in the panel.",
+    "parties": [
+      {
+        "who": "Brand",
+        "title": "Measurable visibility",
+        "text": "The right night, the right crowd. You know how many people actually used it."
+      },
+      {
+        "who": "Venue",
+        "title": "Extra value for guests",
+        "text": "One more reason to come. The campaign is tied to the night and door traffic goes up."
+      },
+      {
+        "who": "User",
+        "title": "A perk only on Bouncinn",
+        "text": "Sees offers like “free signature cocktail until 28 February” in the app and redeems them at the venue with a QR code."
+      }
+    ],
+    "steps": [
+      {
+        "label": "Create",
+        "title": "Set up the offer in the panel",
+        "text": "What’s on offer, at which venue, for which event, and until when."
+      },
+      {
+        "label": "Target",
+        "title": "Choose the audience",
+        "text": "People going that night, people who saved the venue, age or music genre."
+      },
+      {
+        "label": "Redeem",
+        "title": "Users scan the QR at the venue",
+        "text": "The offer shows in the app and is redeemed at the till or bar with a QR code."
+      },
+      {
+        "label": "Measure",
+        "title": "See results live",
+        "text": "Sent, seen, redeemed. A report when the campaign ends."
+      }
+    ],
+    "mock": {
+      "offer": "Offer",
+      "offer_value": "Free signature cocktail",
+      "date_short": "28 Feb",
+      "start": "+ Start campaign",
+      "aud_chips": [
+        "Going to this event",
+        "25-34",
+        "Techno",
+        "Saved the venue"
+      ],
+      "reach": "Estimated reach",
+      "reach_value": "4,800 people",
+      "detail": "Details",
+      "last_day": "Valid until",
+      "last_day_value": "28 February 2026",
+      "scan": "Scan to redeem",
+      "active": "Active campaigns",
+      "sent": "Sent",
+      "sent_value": "254.8k",
+      "used": "Redeemed",
+      "used_value": "41,294"
+    },
+    "usecases_label": "Example uses",
+    "usecases": [
+      "🍸 First drink from a drinks brand",
+      "🎧 Sponsored night, branded entry",
+      "⏰ Free entry before 1 AM",
+      "👯 Bring a friend, second one discounted"
+    ],
+    "reach_kicker": "Reach",
+    "reach_title": "Reach people who don’t know you yet.",
+    "reach_sub": "A CRM manages your existing guests; Bouncinn brings new ones",
+    "reach_cards": [
+      {
+        "t": "Your event, where people look first",
+        "d": "Stand out on the home screen with an in-app banner."
+      },
+      {
+        "t": "Your campaign, delivered directly",
+        "d": "Announce your campaign instantly with a push notification."
+      },
+      {
+        "t": "Beyond your followers",
+        "d": "Creative Instagram content made for your event."
+      },
+      {
+        "t": "People who meet show up",
+        "d": "People who see who’s going and match are more motivated to come."
+      }
+    ],
+    "banner_alt": "Featured event banner on the Bouncinn home screen",
+    "ig_live": "● LIVE",
+    "facts_weekly": "people bounced in to this week’s events",
+    "facts_top": "bounce-ins to {venue} events",
+    "facts_venues": "popular {city} venues in the app",
+    "facts_adult": "users, with selfie-verifiable profiles",
+    "venues_line": "Their events are on Bouncinn",
+    "trust_kicker": "Infrastructure",
+    "trust_title": "Secure, yours, ready to scale.",
+    "trust": [
+      {
+        "t": "Your database is yours alone",
+        "d": "Each venue’s guest data is private and never shared with other venues."
+      },
+      {
+        "t": "White-label use",
+        "d": "Use the panel with your own brand and your venue’s name."
+      },
+      {
+        "t": "Scalable infrastructure",
+        "d": "The same panel from a single venue to multi-venue groups."
+      }
+    ],
+    "faq_kicker": "FAQ",
+    "faq_kicker2": "Business",
+    "faq_title": "What venues and brands ask",
+    "faq_sub": "Short answers about Bouncinn Business",
+    "faq_intro_title": "Let’s talk about your next night.",
+    "faq_intro_text": "Tell us about your venue or event and we’ll set up the panel and your first campaign together.",
+    "faq_user_link": "Bouncinn for users",
+    "faq": [
+      {
+        "q": "What is Bouncinn Business?",
+        "a": "Bouncinn Business is a CRM and campaign panel for venues and promoters. You manage the guest list, check-ins, PR performance and campaigns in one place, and your campaigns reach people in the Bouncinn app who are going out that night."
+      },
+      {
+        "q": "What can I track in a nightclub CRM?",
+        "a": "Total guests, check-ins, people who saved your venue, subscribers, age split, first-time and returning guests and no-shows all show in the panel. You can follow weekly guest traffic and the latest check-ins live, and export the report."
+      },
+      {
+        "q": "How do brand campaigns work?",
+        "a": "A brand or venue creates an offer in the Bouncinn panel tied to a specific event or venue, for example a free signature cocktail at a cocktail bar. The offer appears in targeted users’ apps, they redeem it at the venue by scanning a QR code, and the panel shows live how many received it and how many used it."
+      },
+      {
+        "q": "Who can I send push notifications to?",
+        "a": "You send push notifications to an audience you pick from venue and event data; the goal is reaching the right people, not more people. Before sending, you see how the notification will look on iOS and Android in a live preview."
+      },
+      {
+        "q": "Does Bouncinn sell tickets?",
+        "a": "No, Bouncinn doesn’t sell tickets; your tickets stay on your own ticketing channel. But you can grow your sales by running your campaigns on Bouncinn: banners, push notifications, discount codes and brand campaigns put your event in front of people going out that night."
+      },
+      {
+        "q": "Is my data safe?",
+        "a": "Each venue’s database is private and never shared with other venues. You can also use the panel white-label, with your own brand."
+      },
+      {
+        "q": "How do I get started with Bouncinn Business?",
+        "a": "Just email partnership@bouncinn.com with your venue or event. We set up the panel and campaigns together for your venue."
+      }
+    ]
+  },
+  "DeleteAccount": {
+    "title": "Delete your account",
+    "intro": "Sign in to the Bouncinn account you want to delete. You will confirm on the next step.",
+    "loading": "Loading",
+    "google": "Continue with Google",
+    "apple": "Continue with Apple",
+    "or": "or use your email",
+    "email": "Email",
+    "password": "Password",
+    "sign_in": "Sign in",
+    "signed_in_as": "Signed in as",
+    "warning_permanent": "This is permanent. Your account cannot be restored.",
+    "warning_content": "You will lose access to your profile, matches and chats.",
+    "warning_subscription": "Premium subscriptions are not cancelled automatically. Cancel yours in the App Store or Google Play.",
+    "confirm": "I confirm, delete my account",
+    "cancel": "Cancel and sign out",
+    "done_title": "Your account has been deleted",
+    "done_body": "You have been signed out. You can close this page.",
+    "error_credentials": "Wrong email or password.",
+    "error_oauth": "Sign-in was not completed. Please try again.",
+    "error_generic": "Something went wrong. Check your connection and try again.",
+    "error_delete": "Your account could not be deleted. Please try again.",
+    "error_session": "Your session has expired. Please sign in again."
+  },
+  "Blog": {
+    "kicker": "Bouncinn Blog",
+    "title": "Where tonight, and with whom?",
+    "lead": "Guides, honest comparisons and a weekly techno pick for anyone heading to a concert, club night or festival in Istanbul.",
+    "meta_title": "Bouncinn Blog | Istanbul nightlife and event guide",
+    "meta_description": "Guides for going to concerts, club nights and festivals in Istanbul alone, comparisons of meet-up apps and weekly techno picks.",
+    "all": "All",
+    "featured": "Featured",
+    "latest": "Latest posts",
+    "latest_sub": "A new guide every week, a new pick every Friday",
+    "posts": "Posts",
+    "empty": "No posts in this category yet.",
+    "read_min": "{n} min read",
+    "min_short": "{n} min",
+    "short_answer": "Short answer",
+    "in_this_post": "In this post",
+    "faq": "Frequently asked questions",
+    "sources": "Sources",
+    "updated": "Last updated",
+    "related": "You might also like",
+    "all_posts": "All posts",
+    "app_card_title": "Who's going tonight?",
+    "app_card_sub": "Pick your event, see who's going, match before the night starts. Free to download.",
+    "author_bio": "Made by clubbers, for clubbers. We follow Istanbul's nights every week.",
+    "share": "Share",
+    "copy_link": "Copy link",
+    "copied": "Copied",
+    "breadcrumb_home": "Bouncinn"
+  }
+}
