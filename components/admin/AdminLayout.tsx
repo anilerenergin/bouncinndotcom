@@ -132,7 +132,7 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
   );
 
   return (
-    <div className="flex h-screen bg-[#050506] text-white overflow-hidden">
+    <div lang="en" className="flex h-screen bg-[#050506] text-white overflow-hidden">
 
       {/* Desktop Sidebar */}
       <aside className="hidden lg:flex w-64 flex-shrink-0 border-r border-white/10 bg-[#0A0A0C]/90 flex-col">

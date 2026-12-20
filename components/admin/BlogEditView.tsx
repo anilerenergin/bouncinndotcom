@@ -373,7 +373,7 @@ export default function BlogEditView({ id, fromId, targetLocale }: { id?: string
 
       {preview ? (
         <div className="rounded-xl border border-white/10 bg-[#090909] p-6 md:p-10">
-          <div className="mx-auto max-w-[680px] font-inter">
+          <div lang={form.locale} className="mx-auto max-w-[680px] font-inter">
             <span className="rounded-md border border-white/15 px-2 py-0.5 text-[11px] uppercase tracking-[0.1em]">{categoryLabel(form.category, form.locale)}</span>
             <h1 className="mt-4 text-[40px] font-extrabold leading-[0.98] tracking-[-0.045em]">{form.title}</h1>
             {form.excerpt && <p className="mt-4 text-[18px] leading-relaxed text-white/60">{form.excerpt}</p>}

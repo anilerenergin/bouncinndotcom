@@ -110,7 +110,7 @@
     "bounce_in": "Bounce-in",
     "going": "gidiyor",
     "checkins": "bounce-in",
-    "guestlist_open": "Guestlist açık",
+    "guestlist_open": "GUESTLIST açık",
     "upcoming_events": "{count} yaklaşan etkinlik",
     "no_events": "Bu filtrede etkinlik yok. Diğerlerine göz at.",
     "rank": "#{rank}",
@@ -119,7 +119,7 @@
     "more_in_app": "Daha fazlası uygulamada",
     "more_in_app_sub": "Tüm etkinlikleri, mekanları ve gidenleri gör.",
     "features_eyebrow": "Bouncinn nasıl çalışır",
-    "features_title": "Bilet, biletten fazlası.",
+    "features_title": "Bilet, biletten fazlası",
     "f1_title": "Gece başlamadan tanış",
     "f1_desc": "Aynı etkinliğe ya da mekana gidenleri keşfet, eşleş ve oraya birlikte git.",
     "f2_title": "Kimler gidiyor, gör",
@@ -207,10 +207,10 @@
     ]
   },
   "Business": {
-    "hero_eyebrow": "Bouncinn Business · CRM & Analytics",
-    "hero_title": "Gecenizi tek panelden yönetin, yeni misafir kazanın.",
+    "hero_eyebrow": "BOUNCINN BUSINESS · CRM & ANALYTICS",
+    "hero_title": "Gecenizi tek panelden yönetin, yeni misafir kazanın",
     "hero_sub": "Misafir listesi, check-in, PR takibi ve kampanyalar tek yerde. Üstüne, sizi henüz tanımayan ama o gece dışarı çıkacak insanlara Bouncinn uygulamasından ulaşırsınız.",
-    "closing_title": "Yeni arkadaşlıklar, yeni müşteriler.",
+    "closing_title": "Yeni arkadaşlıklar, yeni müşteriler",
     "closing_sub": "Sıradaki gecenizi birlikte planlayalım.",
     "banner_label": "Öne çıkan",
     "push_app": "BOUNCINN",
@@ -268,7 +268,7 @@
       "download": "↓ Raporu indir",
       "guests": "Misafir",
       "guests_sub": "liste talebi",
-      "checkin": "Check-in",
+      "checkin": "CHECK-IN",
       "checkin_sub": "bu gece gelen",
       "fav": "Favori",
       "fav_sub": "mekânı favorileyen",
@@ -311,7 +311,7 @@
       "pr_pending_sub": "yeni talep",
       "pr_avg": "Ort. dönüşüm",
       "pr_avg_sub": "davetten check-in'e",
-      "col_conv": "Davet → check-in",
+      "col_conv": "Davet → CHECK-IN",
       "col_rate": "Misafir",
       "push_tab": "Push kampanyası",
       "new_campaign": "Yeni kampanya",
@@ -344,7 +344,7 @@
       }
     ],
     "flow_kicker": "Nasıl çalışır",
-    "flow_title": "Gecenin öncesi, sırası, sonrası.",
+    "flow_title": "Gecenin öncesi, sırası, sonrası",
     "flow_sub": "Bouncinn Business her aşamada yanınızda",
     "phases": [
       {
@@ -421,12 +421,12 @@
       }
     ],
     "crm_kicker": "CRM",
-    "crm_title": "Mekânınızın tüm verisi tek panelde.",
+    "crm_title": "Mekânınızın tüm verisi tek panelde",
     "crm_sub": "Dört modül, tek giriş",
     "modules": {
       "a": {
         "kicker": "Analiz paneli",
-        "title": "Mekânınıza kim geliyor, artık biliyorsunuz.",
+        "title": "Mekânınıza kim geliyor, artık biliyorsunuz",
         "sub": "Büyümek için canlı veri",
         "items": [
           "Misafir, check-in, favori ve abone sayıları",
@@ -437,7 +437,7 @@
       },
       "b": {
         "kicker": "Misafir yönetimi",
-        "title": "Liste de kapı da tek yerde.",
+        "title": "Liste de kapı da tek yerde",
         "sub": "Akıllı misafir listesi ve check-in",
         "text": "PR kanallarından gelen talepler tek listede toplanır. Onaylarsınız, kapıda check-in yapılır, kim geldi kim gelmedi gece biterken bellidir."
       },
@@ -449,14 +449,14 @@
       },
       "d": {
         "kicker": "Hedefli push",
-        "title": "Daha çok insana değil, doğru insana.",
+        "title": "Daha çok insana değil, doğru insana",
         "sub": "Doğrudan kullanıcıya kampanya",
         "text": "Kitlenizi mekân ve etkinlik verisine göre seçin, mesajı yazın, telefonda nasıl görüneceğine bakıp gönderin. Bildirime dokunan kullanıcı doğrudan mekân profilinize gelir."
       }
     },
     "brand_kicker": "Marka kampanyaları",
-    "brand_eyebrow": "Promotion Engine",
-    "brand_title": "Markanız, gecenin içinde.",
+    "brand_eyebrow": "PROMOTION ENGINE",
+    "brand_title": "Markanız, gecenin içinde",
     "brand_text": "İçecek markası, sponsor ya da mekânın kendisi: bir teklif oluşturursunuz, teklif o geceye gidecek kullanıcıların telefonuna düşer, kullanıcı mekânda QR'ı okutup kullanır. Kaç kişiye gittiğini, kaç kişinin kullandığını panelde anlık görürsünüz.",
     "parties": [
       {
@@ -528,7 +528,7 @@
       "👯 Arkadaşınla gel, ikinciye indirim"
     ],
     "reach_kicker": "Erişim",
-    "reach_title": "Sizi henüz tanımayanlara ulaşın.",
+    "reach_title": "Sizi henüz tanımayanlara ulaşın",
     "reach_sub": "CRM mevcut misafirinizi yönetir; Bouncinn yenilerini getirir",
     "reach_cards": [
       {
@@ -554,9 +554,9 @@
     "facts_top": "bounce-in, {venue} etkinliklerine",
     "facts_venues": "popüler {city} mekânı uygulamada",
     "facts_adult": "kullanıcılar, selfie ile doğrulanabilir profiller",
-    "venues_line": "Etkinlikleri Bouncinn'de",
+    "venues_line": "Etkinlikleri BOUNCINN'de",
     "trust_kicker": "Altyapı",
-    "trust_title": "Güvenli, size ait, büyümeye hazır.",
+    "trust_title": "Güvenli, size ait, büyümeye hazır",
     "trust": [
       {
         "t": "Veritabanı sadece sizin",
@@ -572,10 +572,10 @@
       }
     ],
     "faq_kicker": "SSS",
-    "faq_kicker2": "Business",
+    "faq_kicker2": "BUSINESS",
     "faq_title": "Mekân ve markaların sordukları",
     "faq_sub": "Bouncinn Business hakkında kısa cevaplar",
-    "faq_intro_title": "Sıradaki gecenizi konuşalım.",
+    "faq_intro_title": "Sıradaki gecenizi konuşalım",
     "faq_intro_text": "Mekânınızı ya da etkinliğinizi yazın, paneli ve ilk kampanyayı birlikte kuralım.",
     "faq_user_link": "Kullanıcılar için Bouncinn",
     "faq": [
@@ -634,7 +634,7 @@
     "error_session": "Oturumunun süresi doldu. Lütfen tekrar giriş yap."
   },
   "Blog": {
-    "kicker": "Bouncinn Blog",
+    "kicker": "BOUNCINN BLOG",
     "title": "Bu gece nereye, kiminle?",
     "lead": "İstanbul’da konsere, kulüp gecesine ya da festivale gidenler için rehberler, dürüst karşılaştırmalar ve her hafta sonunun techno seçkisi.",
     "meta_title": "Bouncinn Blog | İstanbul gece hayatı ve etkinlik rehberi",

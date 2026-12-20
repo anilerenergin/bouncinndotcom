@@ -119,7 +119,7 @@
     "more_in_app": "Mehr in der App",
     "more_in_app_sub": "Alle Events, Locations und wer hingeht.",
     "features_eyebrow": "So funktioniert Bouncinn",
-    "features_title": "Ein Ticket – und mehr als ein Ticket.",
+    "features_title": "Ein Ticket – und mehr als ein Ticket",
     "f1_title": "Lernt euch kennen, bevor die Nacht beginnt",
     "f1_desc": "Entdecke, wer zum selben Event oder in dieselbe Location geht, matche und geht zusammen hin.",
     "f2_title": "Sieh, wer hingeht",
@@ -207,10 +207,10 @@
     ]
   },
   "Business": {
-    "hero_eyebrow": "Bouncinn Business · CRM & Analytics",
-    "hero_title": "Steuere deine Nacht aus einem Panel und gewinne neue Gäste.",
+    "hero_eyebrow": "BOUNCINN BUSINESS · CRM & ANALYTICS",
+    "hero_title": "Steuere deine Nacht aus einem Panel und gewinne neue Gäste",
     "hero_sub": "Gästeliste, Check-in, PR-Tracking und Kampagnen an einem Ort. Dazu erreichst du über die Bouncinn-App Leute, die dich noch nicht kennen, aber an diesem Abend ausgehen.",
-    "closing_title": "Neue Freundschaften, neue Kunden.",
+    "closing_title": "Neue Freundschaften, neue Kunden",
     "closing_sub": "Lass uns deine nächste Nacht gemeinsam planen.",
     "banner_label": "Empfohlen",
     "push_app": "BOUNCINN",
@@ -344,7 +344,7 @@
       }
     ],
     "flow_kicker": "So funktioniert’s",
-    "flow_title": "Vor, während und nach der Nacht.",
+    "flow_title": "Vor, während und nach der Nacht",
     "flow_sub": "Bouncinn Business in jeder Phase",
     "phases": [
       {
@@ -421,12 +421,12 @@
       }
     ],
     "crm_kicker": "CRM",
-    "crm_title": "Alle Daten deiner Location in einem Panel.",
+    "crm_title": "Alle Daten deiner Location in einem Panel",
     "crm_sub": "Vier Module, ein Login",
     "modules": {
       "a": {
         "kicker": "Analyse",
-        "title": "Jetzt weißt du, wer zu dir kommt.",
+        "title": "Jetzt weißt du, wer zu dir kommt",
         "sub": "Live-Daten fürs Wachstum",
         "items": [
           "Gäste, Check-ins, Favoriten und Abonnenten",
@@ -437,7 +437,7 @@
       },
       "b": {
         "kicker": "Gästemanagement",
-        "title": "Liste und Tür an einem Ort.",
+        "title": "Liste und Tür an einem Ort",
         "sub": "Smarte Gästeliste und Check-in",
         "text": "Anfragen aus deinen PR-Kanälen landen in einer Liste. Du bestätigst, an der Tür wird eingecheckt, und am Ende der Nacht ist klar, wer kam und wer nicht."
       },
@@ -449,14 +449,14 @@
       },
       "d": {
         "kicker": "Gezielter Push",
-        "title": "Nicht mehr Leute, sondern die richtigen.",
+        "title": "Nicht mehr Leute, sondern die richtigen",
         "sub": "Kampagnen direkt an Nutzer",
         "text": "Wähle deine Zielgruppe nach Location- und Eventdaten, schreib die Nachricht, prüf die Vorschau und sende. Wer tippt, landet direkt auf deinem Location-Profil."
       }
     },
     "brand_kicker": "Markenkampagnen",
-    "brand_eyebrow": "Promotion Engine",
-    "brand_title": "Deine Marke, mitten in der Nacht.",
+    "brand_eyebrow": "PROMOTION ENGINE",
+    "brand_title": "Deine Marke, mitten in der Nacht",
     "brand_text": "Getränkemarke, Sponsor oder die Location selbst: Du erstellst ein Angebot, es landet auf den Handys der Leute, die an dem Abend ausgehen, und sie lösen es vor Ort per QR-Code ein. Wie viele es erhalten und wie viele es genutzt haben, siehst du live im Panel.",
     "parties": [
       {
@@ -528,7 +528,7 @@
       "👯 Bring eine Freundin mit, zweiter Eintritt günstiger"
     ],
     "reach_kicker": "Reichweite",
-    "reach_title": "Erreiche Leute, die dich noch nicht kennen.",
+    "reach_title": "Erreiche Leute, die dich noch nicht kennen",
     "reach_sub": "Ein CRM verwaltet deine Gäste; Bouncinn bringt neue",
     "reach_cards": [
       {
@@ -556,7 +556,7 @@
     "facts_adult": "Nutzer, Profile per Selfie verifizierbar",
     "venues_line": "Ihre Events sind auf Bouncinn",
     "trust_kicker": "Infrastruktur",
-    "trust_title": "Sicher, deins, bereit zu wachsen.",
+    "trust_title": "Sicher, deins, bereit zu wachsen",
     "trust": [
       {
         "t": "Die Datenbank gehört nur dir",
@@ -572,10 +572,10 @@
       }
     ],
     "faq_kicker": "FAQ",
-    "faq_kicker2": "Business",
+    "faq_kicker2": "BUSINESS",
     "faq_title": "Was Locations und Marken fragen",
     "faq_sub": "Kurze Antworten zu Bouncinn Business",
-    "faq_intro_title": "Lass uns über deine nächste Nacht reden.",
+    "faq_intro_title": "Lass uns über deine nächste Nacht reden",
     "faq_intro_text": "Erzähl uns von deiner Location oder deinem Event, und wir richten Panel und erste Kampagne gemeinsam ein.",
     "faq_user_link": "Bouncinn für Nutzer",
     "faq": [
@@ -634,7 +634,7 @@
     "error_session": "Deine Sitzung ist abgelaufen. Bitte melde dich erneut an."
   },
   "Blog": {
-    "kicker": "Bouncinn Blog",
+    "kicker": "BOUNCINN BLOG",
     "title": "Wohin heute Nacht, und mit wem?",
     "lead": "Ratgeber, ehrliche Vergleiche und jede Woche eine Techno-Auswahl für alle, die in Istanbul zu Konzerten, Clubnächten oder Festivals gehen.",
     "meta_title": "Bouncinn Blog | Istanbul Nachtleben und Event-Ratgeber",
