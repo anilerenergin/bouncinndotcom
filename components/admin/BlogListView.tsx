@@ -14,6 +14,7 @@ import { localizedPath } from '@/lib/site';
 type Row = {
   id: string;
   locale: string;
+  translation_group: string | null;
   slug: string;
   status: 'draft' | 'published';
   category: string;
@@ -43,7 +44,7 @@ export default function BlogListView() {
     let cancelled = false;
     supabase
       .from('blog_posts')
-      .select('id,locale,slug,status,category,title,cover_url,featured,published_at,updated_at')
+      .select('id,locale,slug,status,category,title,cover_url,featured,published_at,updated_at,translation_group')
       .order('updated_at', { ascending: false })
       .limit(500)
       .then(({ data, error: err }) => {
@@ -105,7 +106,6 @@ export default function BlogListView() {
             <option value="all">All</option>
             <option value="tr">Turkish</option>
             <option value="en">English</option>
-            <option value="de">German</option>
           </select>
         </div>
       </div>
@@ -153,7 +153,14 @@ export default function BlogListView() {
                         {r.status}
                       </span>
                     </td>
-                    <td className="whitespace-nowrap px-6 py-4 uppercase text-white/60">{r.locale}</td>
+                    <td className="whitespace-nowrap px-6 py-4 uppercase text-white/60">
+                      {r.locale}
+                      {rows
+                        .filter((o) => o.id !== r.id && o.translation_group && o.translation_group === r.translation_group)
+                        .map((o) => (
+                          <span key={o.id} title="Also written in this language" className="ml-1.5 rounded border border-white/15 px-1 text-[10px] text-white/45">+{o.locale}</span>
+                        ))}
+                    </td>
                     <td className="whitespace-nowrap px-6 py-4 text-white/60">{fmt(r.published_at)}</td>
                     <td className="whitespace-nowrap px-6 py-4 text-white/60">{fmt(r.updated_at)}</td>
                     <td className="whitespace-nowrap px-6 py-4 text-right">

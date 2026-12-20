@@ -38,21 +38,33 @@ type Form = {
   reading_minutes: string;
   author_name: string;
   published_at: string | null;
+  translation_group: string | null;
 };
 
 const empty = (): Form => ({
   locale: 'tr', slug: '', status: 'draft', category: 'rehber', title: '', excerpt: '', short_answer: '', body: '',
   faq: [], sources: [], cover_url: '', cover_alt: '', meta_title: '', meta_description: '', geo_questions: '',
-  featured: false, reading_minutes: '', author_name: 'Bouncinn Ekibi', published_at: null,
+  featured: false, reading_minutes: '', author_name: 'Bouncinn Ekibi', published_at: null, translation_group: null,
 });
+
+/** Languages a post can be written in. A post and its translations share translation_group. */
+const LANGUAGES = [
+  { code: 'tr', label: 'Turkish', short: 'TR' },
+  { code: 'en', label: 'English', short: 'EN' },
+] as const;
+
+type Sibling = { id: string; locale: string; status: string };
+type SourceText = { locale: string; title: string; excerpt: string; short_answer: string; body: string; faq: BlogFaq[] };
+
+/** Covers are shown up to ~1250 px wide, ~2500 px on sharp screens. Below this they look soft. */
+const MIN_COVER_WIDTH = 1600;
 
 /**
  * Resizes an image in the browser and returns a WebP blob.
  * crop = true: centre-crops to exactly width×height (covers).
  * crop = false: scales down to fit inside width×height, keeps the ratio (images inside the text).
  */
-async function toWebp(file: File, width: number, height: number, crop: boolean): Promise<Blob> {
-  const bitmap = await createImageBitmap(file);
+async function toWebp(bitmap: ImageBitmap, width: number, height: number, crop: boolean, maxBytes: number): Promise<Blob> {
   let sx = 0, sy = 0, sw = bitmap.width, sh = bitmap.height, dw: number, dh: number;
   if (crop) {
     const target = width / height;
@@ -69,23 +81,30 @@ async function toWebp(file: File, width: number, height: number, crop: boolean):
   if (!ctx) throw new Error('Canvas not supported');
   ctx.imageSmoothingQuality = 'high';
   ctx.drawImage(bitmap, sx, sy, sw, sh, 0, 0, dw, dh);
-  bitmap.close();
-  for (const quality of [0.82, 0.72, 0.62]) {
+  const qualities = [0.9, 0.86, 0.82, 0.78];
+  for (const quality of qualities) {
     const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/webp', quality));
     if (!blob) throw new Error('Could not encode the image');
-    if (blob.size <= 250 * 1024 || quality === 0.62) return blob;
+    if (blob.size <= maxBytes || quality === qualities[qualities.length - 1]) return blob;
   }
   throw new Error('Could not encode the image');
 }
 
-async function uploadImage(file: File, folder: string, kind: 'cover' | 'inline'): Promise<string> {
+/** Uploads an image; returns its public URL and the width of the original, to warn about small photos. */
+async function uploadImage(file: File, folder: string, kind: 'cover' | 'inline'): Promise<{ url: string; sourceWidth: number }> {
   if (!file.type.startsWith('image/')) throw new Error('Please choose an image file.');
   if (file.size > 20 * 1024 * 1024) throw new Error('The original image must be 20 MB or smaller.');
-  const blob = kind === 'cover' ? await toWebp(file, 1600, 900, true) : await toWebp(file, 1360, 1600, false);
+  const bitmap = await createImageBitmap(file);
+  const sourceWidth = bitmap.width;
+  // Covers: 2400×1350 so they stay sharp on large and high-density screens. Inline images: up to 2000 px wide.
+  const blob = kind === 'cover'
+    ? await toWebp(bitmap, 2400, 1350, true, 600 * 1024)
+    : await toWebp(bitmap, 2000, 2400, false, 450 * 1024);
+  bitmap.close();
   const path = `${folder || 'draft'}/${kind}-${crypto.randomUUID().slice(0, 8)}.webp`;
   const { error } = await supabase.storage.from(BUCKET).upload(path, blob, { contentType: 'image/webp', cacheControl: '31536000' });
   if (error) throw error;
-  return supabase.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
+  return { url: supabase.storage.from(BUCKET).getPublicUrl(path).data.publicUrl, sourceWidth };
 }
 
 async function revalidatePublicBlog() {
@@ -104,13 +123,13 @@ function Counter({ value, max }: { value: string; max: number }) {
   return <span className={`ml-2 font-mono text-[10px] ${n > max ? 'text-live-red' : 'text-white/35'}`}>{n}/{max}</span>;
 }
 
-export default function BlogEditView({ id }: { id?: string }) {
+export default function BlogEditView({ id, fromId, targetLocale }: { id?: string; fromId?: string; targetLocale?: Form['locale'] }) {
   const router = useRouter();
   const params = useParams();
   const currentLocale = (params.locale as string) || 'en';
   const [form, setForm] = useState<Form>(empty);
   const [postId, setPostId] = useState<string | undefined>(id);
-  const [isLoading, setIsLoading] = useState(Boolean(id));
+  const [isLoading, setIsLoading] = useState(Boolean(id || fromId));
   const [isSaving, setIsSaving] = useState(false);
   const [uploading, setUploading] = useState<'cover' | 'inline' | null>(null);
   const [error, setError] = useState('');
@@ -118,6 +137,9 @@ export default function BlogEditView({ id }: { id?: string }) {
   const [slugTouched, setSlugTouched] = useState(Boolean(id));
   const [preview, setPreview] = useState(false);
   const [showDelete, setShowDelete] = useState(false);
+  const [siblings, setSiblings] = useState<Sibling[]>([]);
+  const [source, setSource] = useState<SourceText | null>(null);
+  const [coverWidth, setCoverWidth] = useState<number | null>(null);
   const bodyRef = useRef<HTMLTextAreaElement>(null);
   const coverInput = useRef<HTMLInputElement>(null);
   const inlineInput = useRef<HTMLInputElement>(null);
@@ -137,10 +159,44 @@ export default function BlogEditView({ id }: { id?: string }) {
         meta_description: data.meta_description || '', geo_questions: (data.geo_questions || []).join(', '),
         featured: Boolean(data.featured), reading_minutes: data.reading_minutes ? String(data.reading_minutes) : '',
         author_name: data.author_name || 'Bouncinn Ekibi', published_at: data.published_at,
+        translation_group: data.translation_group || null,
       });
       setIsLoading(false);
     })();
   }, [id]);
+
+  // New translation of an existing post: same group, cover, category and settings; the text is written fresh.
+  useEffect(() => {
+    if (id || !fromId) return;
+    let cancelled = false;
+    supabase.from('blog_posts').select('*').eq('id', fromId).single().then(({ data, error: err }) => {
+      if (cancelled) return;
+      if (err || !data) { setError(err?.message || 'Original post not found.'); setIsLoading(false); return; }
+      setForm({
+        ...empty(),
+        locale: targetLocale || (data.locale === 'tr' ? 'en' : 'tr'),
+        category: data.category, cover_url: data.cover_url || '', geo_questions: (data.geo_questions || []).join(', '),
+        author_name: data.author_name || 'Bouncinn Ekibi', reading_minutes: '', translation_group: data.translation_group,
+      });
+      setSource({
+        locale: data.locale, title: data.title, excerpt: data.excerpt || '', short_answer: data.short_answer || '',
+        body: data.body || '', faq: Array.isArray(data.faq) ? data.faq : [],
+      });
+      setIsLoading(false);
+    });
+    return () => { cancelled = true; };
+  }, [id, fromId, targetLocale]);
+
+  // The other language versions of this post, for the language tabs.
+  useEffect(() => {
+    const group = form.translation_group;
+    if (!group) return;
+    let cancelled = false;
+    supabase.from('blog_posts').select('id,locale,status').eq('translation_group', group).then(({ data }) => {
+      if (!cancelled) setSiblings((data as Sibling[]) || []);
+    });
+    return () => { cancelled = true; };
+  }, [form.translation_group, postId]);
 
   const setTitle = (title: string) => setForm((f) => ({ ...f, title, slug: slugTouched ? f.slug : slugify(title) }));
 
@@ -150,6 +206,7 @@ export default function BlogEditView({ id }: { id?: string }) {
     if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(form.slug)) list.push('Slug may only contain lowercase letters, digits and hyphens.');
     if (!form.cover_url) list.push('No cover image.');
     if (form.cover_url && !form.cover_alt.trim()) list.push('Cover image has no alt text.');
+    if (form.cover_url && coverWidth && coverWidth < MIN_COVER_WIDTH) list.push(`Cover photo is only ${coverWidth} px wide and will look blurry. Upload one at least ${MIN_COVER_WIDTH} px wide (2400 px is best).`);
     if (!form.short_answer.trim()) list.push('No short answer (the box at the top of the post).');
     if (form.meta_title.length > 60) list.push('Page title is longer than 60 characters.');
     if (form.meta_description.length > 155) list.push('Meta description is longer than 155 characters.');
@@ -158,7 +215,7 @@ export default function BlogEditView({ id }: { id?: string }) {
     const missingAlt = (form.body.match(/!\[\]\(/g) || []).length;
     if (missingAlt) list.push(`${missingAlt} image(s) in the text have no alt text.`);
     return list;
-  }, [form]);
+  }, [form, coverWidth]);
 
   const save = useCallback(async (nextStatus?: 'draft' | 'published') => {
     setError(''); setNotice('');
@@ -179,6 +236,7 @@ export default function BlogEditView({ id }: { id?: string }) {
       featured: form.featured, reading_minutes: form.reading_minutes ? Number(form.reading_minutes) : null,
       author_name: form.author_name.trim() || 'Bouncinn Ekibi',
       published_at: status === 'published' ? form.published_at : null,
+      ...(form.translation_group ? { translation_group: form.translation_group } : {}),
     };
     try {
       if (row.featured) {
@@ -186,10 +244,13 @@ export default function BlogEditView({ id }: { id?: string }) {
       }
       const query = postId
         ? supabase.from('blog_posts').update(row).eq('id', postId).select('id,status,published_at').single()
-        : supabase.from('blog_posts').insert(row).select('id,status,published_at').single();
+        : supabase.from('blog_posts').insert(row).select('id,status,published_at,translation_group').single();
       const { data, error: err } = await query;
-      if (err) throw new Error(err.code === '23505' ? 'Another post in this language already uses this slug.' : err.message);
-      setForm((f) => ({ ...f, status: data.status, published_at: data.published_at }));
+      if (err) {
+        if (err.code === '23505' && /group_locale/.test(err.message)) throw new Error('This post already has a version in that language. Open it from the language tabs.');
+        throw new Error(err.code === '23505' ? 'Another post in this language already uses this slug.' : err.message);
+      }
+      setForm((f) => ({ ...f, status: data.status, published_at: data.published_at, translation_group: (data as { translation_group?: string }).translation_group || f.translation_group }));
       await revalidatePublicBlog();
       setNotice(status === 'published' ? 'Published. The post is live.' : nextStatus === 'draft' ? 'Unpublished. The post is a draft again.' : 'Saved.');
       if (!postId) { setPostId(data.id); router.replace(`/${currentLocale}/admin/blog/${data.id}`); }
@@ -203,7 +264,10 @@ export default function BlogEditView({ id }: { id?: string }) {
   const onCover = async (file?: File) => {
     if (!file) return;
     setUploading('cover'); setError('');
-    try { set('cover_url', await uploadImage(file, form.slug, 'cover')); }
+    try {
+      const { url, sourceWidth } = await uploadImage(file, form.slug, 'cover');
+      set('cover_url', url); setCoverWidth(Math.min(sourceWidth, 2400));
+    }
     catch (e) { setError((e as Error)?.message || 'Upload failed.'); }
     finally { setUploading(null); if (coverInput.current) coverInput.current.value = ''; }
   };
@@ -212,7 +276,7 @@ export default function BlogEditView({ id }: { id?: string }) {
     if (!file) return;
     setUploading('inline'); setError('');
     try {
-      const url = await uploadImage(file, form.slug, 'inline');
+      const { url } = await uploadImage(file, form.slug, 'inline');
       const el = bodyRef.current;
       const snippet = `\n\n![Describe what the image shows](${url} "Caption, optional")\n\n`;
       const pos = el ? el.selectionStart : form.body.length;
@@ -248,6 +312,33 @@ export default function BlogEditView({ id }: { id?: string }) {
             <span className={form.status === 'published' ? 'text-green-400' : 'text-yellow-300'}>{form.status === 'published' ? 'Published' : 'Draft'}</span>
             {form.slug && <> · {publicUrl}</>}
           </p>
+          <div className="mt-3 flex flex-wrap items-center gap-1.5" aria-label="Language versions">
+            {LANGUAGES.map((lang) => {
+              const sibling = siblings.find((s) => s.locale === lang.code);
+              const isCurrent = lang.code === form.locale;
+              const base = 'inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-xs font-bold';
+              if (isCurrent) {
+                return <span key={lang.code} className={`${base} border-white bg-white text-black`}>{lang.short}</span>;
+              }
+              if (sibling) {
+                return (
+                  <Link key={lang.code} href={`/${currentLocale}/admin/blog/${sibling.id}`} className={`${base} border-white/15 text-white/80 hover:border-white/40 hover:text-white`}>
+                    {lang.short}
+                    <span className={sibling.status === 'published' ? 'text-green-400' : 'text-yellow-300'}>●</span>
+                  </Link>
+                );
+              }
+              return postId ? (
+                <Link key={lang.code} href={`/${currentLocale}/admin/blog/new?from=${postId}&locale=${lang.code}`} className={`${base} border-dashed border-white/25 text-white/60 hover:border-white/50 hover:text-white`}>
+                  <Plus className="size-3" /> {lang.label} version
+                </Link>
+              ) : (
+                <span key={lang.code} className={`${base} border-dashed border-white/10 text-white/30`} title="Save the post first">
+                  <Plus className="size-3" /> {lang.label} version
+                </span>
+              );
+            })}
+          </div>
         </div>
         <div className="flex flex-wrap gap-2">
           <Button variant="ghost" onClick={() => setPreview((p) => !p)} className="gap-2 border border-white/10 text-white/80 hover:bg-white/10 hover:text-white">
@@ -304,6 +395,39 @@ export default function BlogEditView({ id }: { id?: string }) {
       ) : (
         <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_380px]">
           <div className="space-y-6">
+            {source && (
+              <details open className="rounded-xl border border-white/10 bg-white/[0.03] p-4 text-sm">
+                <summary className="cursor-pointer font-bold text-white">
+                  Original ({source.locale.toUpperCase()}) to translate
+                  <span className="ml-2 font-normal text-white/40">Cover, category and settings were copied. Translate the text, then write the alt text in this language.</span>
+                </summary>
+                <div className="mt-4 space-y-3 text-white/70">
+                  {[
+                    ['Title', source.title],
+                    ['Summary', source.excerpt],
+                    ['Short answer', source.short_answer],
+                  ].filter(([, v]) => v).map(([label, value]) => (
+                    <div key={label}>
+                      <p className="text-[11px] font-bold uppercase tracking-wider text-white/40">{label}</p>
+                      <p className="mt-1 select-all whitespace-pre-wrap">{value}</p>
+                    </div>
+                  ))}
+                  {source.body && (
+                    <div>
+                      <p className="text-[11px] font-bold uppercase tracking-wider text-white/40">Text</p>
+                      <pre className="mt-1 max-h-72 select-all overflow-auto whitespace-pre-wrap rounded-lg bg-black/40 p-3 font-mono text-xs leading-relaxed">{source.body}</pre>
+                    </div>
+                  )}
+                  {source.faq.length > 0 && (
+                    <div>
+                      <p className="text-[11px] font-bold uppercase tracking-wider text-white/40">FAQ</p>
+                      {source.faq.map((f) => <p key={f.q} className="mt-1"><b className="text-white/80">{f.q}</b> {f.a}</p>)}
+                    </div>
+                  )}
+                </div>
+              </details>
+            )}
+
             <Section title="Content">
               <TextField label="Title (H1)" value={form.title} onChange={setTitle} required placeholder="İstanbul’da konsere ya da partiye tek gidenler için 7 yol" />
               <Field label="Summary" hint="One paragraph under the title and on the blog card.">
@@ -318,7 +442,7 @@ export default function BlogEditView({ id }: { id?: string }) {
                   <Button type="button" variant="ghost" size="sm" disabled={uploading !== null} onClick={() => inlineInput.current?.click()} className="gap-1.5 border border-white/10 text-white/80 hover:bg-white/10 hover:text-white">
                     {uploading === 'inline' ? <Loader2 className="size-3.5 animate-spin" /> : <ImagePlus className="size-3.5" />} Add image
                   </Button>
-                  <span className="self-center text-xs text-white/40">Resized to max 1360 px wide, saved as WebP.</span>
+                  <span className="self-center text-xs text-white/40">Resized to max 2000 px wide, saved as WebP.</span>
                 </div>
                 <textarea ref={bodyRef} value={form.body} onChange={(e) => set('body', e.target.value)} rows={26} className={`${textareaCls} font-mono text-[13px] leading-relaxed`} />
               </Field>
@@ -371,14 +495,19 @@ export default function BlogEditView({ id }: { id?: string }) {
               >
                 {form.cover_url ? (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={form.cover_url} alt={form.cover_alt} className="absolute inset-0 h-full w-full object-cover" />
+                  <img
+                    src={form.cover_url}
+                    alt={form.cover_alt}
+                    onLoad={(e) => setCoverWidth(e.currentTarget.naturalWidth)}
+                    className="absolute inset-0 h-full w-full object-cover"
+                  />
                 ) : uploading === 'cover' ? (
                   <Loader2 className="size-6 animate-spin" />
                 ) : (
                   <span className="flex flex-col items-center gap-2 text-sm"><Upload className="size-5" /> Upload cover</span>
                 )}
               </button>
-              <p className="text-xs text-white/40">Any photo works: it is centre-cropped to 1600×900 (16:9), saved as WebP under 250 KB. Keep the subject in the middle; the card crops it to 16:10.</p>
+              <p className="text-xs text-white/40">Use a photo at least 1600 px wide (2400 px is best); small photos look blurry on the site. It is centre-cropped to 16:9 and saved as WebP. Keep the subject in the middle; the card crops it to 16:10.</p>
               {form.cover_url && (
                 <Button type="button" variant="ghost" size="sm" onClick={() => set('cover_url', '')} className="gap-1.5 text-white/60 hover:text-white"><Trash2 className="size-3.5" /> Remove cover</Button>
               )}
@@ -391,7 +520,8 @@ export default function BlogEditView({ id }: { id?: string }) {
               <div className="grid grid-cols-2 gap-3">
                 <Field label="Language">
                   <select value={form.locale} onChange={(e) => set('locale', e.target.value as Form['locale'])} className={selectCls}>
-                    <option value="tr">Turkish</option><option value="en">English</option><option value="de">German</option>
+                    {LANGUAGES.map((l) => <option key={l.code} value={l.code}>{l.label}</option>)}
+                    {!LANGUAGES.some((l) => l.code === form.locale) && <option value={form.locale}>{form.locale.toUpperCase()}</option>}
                   </select>
                 </Field>
                 <Field label="Category">

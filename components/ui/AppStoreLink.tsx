@@ -8,7 +8,7 @@ interface AppStoreLinkProps {
   ariaLabel?: string;
 }
 
-const APP_STORE_URL = 'https://apps.apple.com/us/app/bouncinn/id6759291367';
+const APP_STORE_URL = 'https://apps.apple.com/tr/app/bouncinn/id6759291367';
 
 export function AppStoreLink({ className, children, ariaLabel }: AppStoreLinkProps) {
   const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {

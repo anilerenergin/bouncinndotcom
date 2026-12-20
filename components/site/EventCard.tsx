@@ -28,7 +28,7 @@ export function EventCard({ event, className }: { event: DiscoverEvent; classNam
 
   return (
     <Link
-      href={localizedPath(locale, '/download')}
+      href={localizedPath(locale, `/event/${event.id}`)}
       className={cn(
         'group flex flex-col overflow-hidden rounded-[24px] bg-[#111] ring-1 ring-white/[0.07] transition duration-300 hover:ring-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF3332]',
         className,
@@ -44,10 +44,13 @@ export function EventCard({ event, className }: { event: DiscoverEvent; classNam
           </span>
         )}
 
-        <div className="absolute right-3 top-3 flex min-w-[44px] flex-col items-center rounded-xl border border-white/15 bg-black/60 px-2 py-1.5 text-white backdrop-blur-md">
+        <time
+          dateTime={event.startsAt}
+          className="absolute right-3 top-3 flex min-w-[44px] flex-col items-center rounded-xl border border-white/15 bg-black/60 px-2 py-1.5 text-white backdrop-blur-md"
+        >
           <span className="text-[9px] font-medium leading-none tracking-[0.12em]">{formatMonthShort(event.startsAt, locale)}</span>
           <span className="mt-1 text-[17px] font-extrabold leading-none tabular-nums">{formatDay(event.startsAt, locale)}</span>
-        </div>
+        </time>
 
         {event.tags.length > 0 && (
           <div className="absolute bottom-3 left-3 right-3 flex flex-wrap gap-1.5">

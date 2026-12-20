@@ -83,12 +83,16 @@
     "copied_short": "Kopyalandı",
     "copy_email": "Kopyala",
     "delete_account": "Hesabı sil",
-    "tab_blog": "Blog"
+    "tab_blog": "Blog",
+    "faq": "Sık sorulan sorular",
+    "contact_general": "Genel",
+    "contact_support": "Destek",
+    "contact_partnership": "İş birliği"
   },
   "Home": {
     "hero_eyebrow": "İstanbul · Bu gece",
     "hero_title": "Seninle aynı etkinliğe gidenlerle tanış",
-    "hero_sub": "Etkinliğini seç, gidenleri gör, gece başlamadan eşleş.",
+    "hero_sub": "İstanbul’da bu gece nereye gidiyorsan, oraya kimlerin geldiğini bilet almadan gör. Aynı etkinliğe gidenlerle eşleş, geceye birlikte başla.",
     "hero_cta": "Uygulamayı indir",
     "hero_secondary": "Popüler etkinlikler",
     "hero_live": "<b>{count}</b> kişi bu haftanın etkinliklerine bounce-in yaptı",
@@ -121,13 +125,13 @@
     "f2_title": "Kimler gidiyor, gör",
     "f2_desc": "Etkinliğe gidecek insanları bilet almadan önce gör.",
     "f3_title": "Bu gece ne var, kaçırma",
-    "f3_desc": "İstanbul'un etkinlikleri ve mekanları tek ekranda.",
+    "f3_desc": "İstanbul'un etkinlikleri ve mekanları tek ekranda. Misafir listesine yazıl.",
     "f4_title": "Bouncinn'e özel fırsatlar",
-    "f4_desc": "QR kodunu okut, etkinlik ve mekanlarda promosyonlardan yararlan.",
+    "f4_desc": "QR kodunu okut, anlaşmalı mekanlarda promosyonlardan yararlan. Herkes 18+, profiller selfie ile doğrulanabilir.",
     "closing_title": "Yalnız gitme 🖤",
     "closing_sub": "Bir sonraki gecen, yeni ekibinle başlasın.",
     "business_teaser_title": "Etkinlik ya da mekan mı işletiyorsun?",
-    "business_teaser_sub": "Bouncinn Business ile etkinliğini daha fazla insana ulaştır.",
+    "business_teaser_sub": "Mekânlar ve organizatörler için uygulama içi öne çıkarma, push bildirim, indirim kodu ve misafir listesi paneli.",
     "business_teaser_cta": "Bouncinn Business'ı keşfet",
     "venue_type_nightclub": "Gece kulübü",
     "venue_type_bar": "Bar",
@@ -139,29 +143,80 @@
     "be_first": "İlk sen git",
     "live": "Canlı",
     "city": "İstanbul",
-    "choose_city": "Şehir seç"
+    "choose_city": "Şehir seç",
+    "meta_title": "Bouncinn: Aynı etkinliğe gidenlerle tanış | İstanbul",
+    "meta_description": "İstanbul’da konser, kulüp gecesi ya da festivale kimlerin gittiğini bilet almadan gör, eşleş, birlikte git. iOS ve Android’de indirmesi ücretsiz.",
+    "alt_home": "Bouncinn ana ekranı: İstanbul'daki popüler etkinlikler",
+    "alt_event": "Bouncinn etkinlik detayı: etkinliğe kimlerin gittiği",
+    "alt_match": "Bouncinn eşleşme ekranı: aynı etkinliğe giden biriyle eşleşme",
+    "alt_who": "Etkinliğe kimlerin gittiğini gösteren liste",
+    "alt_qr": "Anlaşmalı mekânda okutulan Bouncinn QR fırsatı",
+    "faq_kicker": "SSS",
+    "faq_title": "Merak edilenler",
+    "faq_sub": "Bouncinn hakkında en çok sorulan sorular",
+    "faq_intro_title": "Konsere, partiye ya da festivale tek mi gidiyorsun?",
+    "faq_intro_text": "Bouncinn tam bunun için var. Aşağıda en sık gelen soruların cevaplarını bulursun. Burada yoksa bize yaz.",
+    "faq_business_link": "Mekân ya da organizatör müsün?",
+    "org_description": "Bouncinn, İstanbul'da aynı etkinliğe gidecek insanları gece başlamadan tanıştıran bir uygulama.",
+    "app_description": "Aynı etkinliğe gidenlerle tanış. Bilet almadan kimlerin gittiğini gör, eşleş, birlikte git. İstanbul'da konser, kulüp gecesi ve festivaller.",
+    "faq": [
+      {
+        "q": "Bouncinn nedir?",
+        "a": "Bouncinn, İstanbul'da aynı etkinliğe gidecek insanları gece başlamadan tanıştıran bir uygulama. Bir etkinlik seçiyorsun, oraya kimlerin gittiğini görüyorsun, eşleşip birlikte gidiyorsun. Konser, kulüp gecesi, techno partisi ve festivaller ağırlıkta."
+      },
+      {
+        "q": "Aynı etkinliğe gidenlerle nasıl tanışırım?",
+        "a": "Bouncinn'de etkinliği seçip o etkinliğe gidenlerle eşleşerek tanışırsın. Eşleştiğin kişiyle uygulamada mesajlaşıp oraya birlikte gitmeyi planlayabilirsin."
+      },
+      {
+        "q": "Bilet almadan bir etkinliğe kimlerin gideceğini görebilir miyim?",
+        "a": "Evet, Bouncinn'de bir etkinliğe kimlerin gideceğini bilet almadan önce görebilirsin. Karar vermeden önce kalabalığa bakmak için uygulamayı indirip etkinliği açman yeterli."
+      },
+      {
+        "q": "Konsere ya da partiye tek gidiyorum, birlikte gidecek birini nasıl bulurum?",
+        "a": "Bouncinn'de gideceğin etkinliği açıp aynı geceye gidenlerle eşleşebilirsin. Böylece kapıda tek başına beklemek yerine tanıştığın biriyle ya da yeni bir ekiple gidersin."
+      },
+      {
+        "q": "Bouncinn ücretsiz mi?",
+        "a": "Evet, Bouncinn'i indirmek ücretsiz. Bouncinn Premium üyelik, Superlike ve mesaj paketleri isteğe bağlı ücretli seçenekler; fiyatlar App Store ve Google Play'de görünür."
+      },
+      {
+        "q": "Hesaplar doğrulanıyor mu, Bouncinn güvenli mi?",
+        "a": "Bouncinn'de profilini selfie ile doğrulayabilirsin; selfie karşılaştırmadan sonra silinir ve yüz verisi saklanmaz. Uygulama yalnızca 18 yaş ve üzeri içindir, rahatsız eden bir kullanıcıyı şikâyet edebilirsin. İlk buluşmayı etkinliğin kendisinde, kalabalık bir ortamda yapmanı öneririz."
+      },
+      {
+        "q": "Bouncinn hangi şehirlerde, hangi mekân ve etkinliklerde geçerli?",
+        "a": "Bouncinn şu an İstanbul'daki etkinlik ve mekânlarla çalışıyor. 74HALL, FLUX, Klein Phönix, nacht., THE END ve Life Park gibi mekânların etkinlikleri uygulamada; güncel liste her hafta değişiyor."
+      },
+      {
+        "q": "Bouncinn'den bilet alabilir miyim, misafir listesine yazılabilir miyim?",
+        "a": "Bouncinn'de bilet satılmıyor; bileti etkinliğin kendi satış kanalından alırsın. Uygulamada misafir listesine yazılabilir, promosyon kodu kullanabilir ve anlaşmalı etkinlik ve mekânlarda QR kodu okutarak Bouncinn'e özel fırsatlardan yararlanabilirsin."
+      },
+      {
+        "q": "Bouncinn'in Tinder, Radiate ve togodo'dan farkı ne?",
+        "a": "Bouncinn'de eşleşme aynı etkinliğe ya da mekâna gidenler arasında olur, Tinder gibi uygulamalarda ise yakınlığa ve profile göre. Radiate dünya genelinde etkinlik sohbetleri ve topluluk üzerine kurulu; togodo ve Eventle gibi uygulamalar genel olarak etkinlik arkadaşı bulmaya yarıyor. Bouncinn İstanbul'un gece hayatına, konser ve festivallerine odaklanıyor ve misafir listesi, promosyon kodu ve QR fırsatlarını da aynı uygulamada sunuyor."
+      },
+      {
+        "q": "Hesabımı nasıl silerim?",
+        "a": "Hesabını uygulamadaki Ayarlar'dan ya da bouncinn.com/delete-account adresinden silebilirsin. Profilin hemen kaybolur, kalan kişisel verilerin 30 gün içinde silinir ya da anonimleştirilir; aboneliğin varsa App Store veya Google Play'den ayrıca iptal etmen gerekir."
+      },
+      {
+        "q": "Mekânım ya da etkinliğim için Bouncinn'i nasıl kullanırım?",
+        "a": "Mekân ve organizatörler Bouncinn Business ile etkinliklerini uygulama içi banner, push bildirim, indirim kodu ve Instagram kampanyalarıyla öne çıkarabilir. Satışları, misafir listesini ve kampanya verilerini tek panelden takip edebilirsin; iş birliği için partnership@bouncinn.com adresine yaz."
+      }
+    ]
   },
   "Business": {
-    "hero_eyebrow": "Bouncinn Business",
-    "hero_title": "Etkinliğinizi daha fazla insana ulaştırın, satışlarınızı artırın.",
-    "hero_sub": "Promosyonunuzu etkinlik arayan insanların kullandığı kanaldan dağıtın, sonucu raporla görün.",
-    "f1_title": "Etkinliğiniz, ilk bakılan yerde",
-    "f1_desc": "Uygulama içi banner ile etkinliğinizi öne çıkarıyor, bilinirliğini artırıyoruz.",
-    "f2_title": "Kampanyanız, doğrudan ulaşıyor",
-    "f2_desc": "Push bildirimiyle müşteriyi kampanyalarınızdan anında haberdar edin.",
-    "f3_title": "Ulaşamadığınız kitleye biz ulaşıyoruz",
-    "f3_desc": "Etkinliğinize özel kreatif Instagram içerikleriyle takipçiniz olmayan insanlara ulaşıyoruz.",
-    "f4_title": "Tanışan insanlar bilet alır",
-    "f4_desc": "Etkinliğinize kimin gideceğini gören insanlar tanışır ve gitmeye daha çok motive olur. Meet Alignment gibi kreatif kampanyalarla bu anı büyütüyoruz.",
-    "f5_title": "Etkinliğinizin tümü tek panelde.",
-    "f5_desc": "Satışları, misafirleri ve kampanya verilerini Bouncinn Business panelinden takip edin.",
+    "hero_eyebrow": "Bouncinn Business · CRM & Analytics",
+    "hero_title": "Gecenizi tek panelden yönetin, yeni misafir kazanın.",
+    "hero_sub": "Misafir listesi, check-in, PR takibi ve kampanyalar tek yerde. Üstüne, sizi henüz tanımayan ama o gece dışarı çıkacak insanlara Bouncinn uygulamasından ulaşırsınız.",
     "closing_title": "Yeni arkadaşlıklar, yeni müşteriler.",
-    "closing_sub": "Sıradaki etkinliğinizi birlikte planlayalım.",
+    "closing_sub": "Sıradaki gecenizi birlikte planlayalım.",
     "banner_label": "Öne çıkan",
     "push_app": "BOUNCINN",
     "push_now": "şimdi",
     "push_title": "Bu cumartesi kaçırma 🔥",
-    "push_body": "Bouncinn'e özel %15 indirim kodun hazır. Hemen bileti kap.",
+    "push_body": "Bouncinn'e özel %15 indirim kodun hazır.",
     "push_time": "21:41",
     "push_date": "Cuma, 27 Kasım",
     "ig_handle": "bouncinn",
@@ -169,10 +224,6 @@
     "ig_sponsored": "Sponsorlu",
     "goers_title": "Gidenler",
     "goers_more": "+{count} kişi daha",
-    "steps_title": "Nasıl çalışıyoruz",
-    "step1": "Görüşme planlıyoruz, etkinliğinizi ve hedeflerinizi dinliyoruz.",
-    "step2": "Banner, push ve Instagram içeriklerinden oluşan kampanyayı kuruyoruz.",
-    "step3": "Satış ve misafir verilerini panelden birlikte takip ediyoruz.",
     "city": "İstanbul",
     "tab_home": "Ana Sayfa",
     "tab_discover": "Keşfet",
@@ -186,7 +237,377 @@
     "banner_title": "Etkinliğiniz burada",
     "bounced_title": "Bu gece Bounced",
     "match": "Eşleştiniz!",
-    "match_sub": "Aynı etkinliğe gidiyorsunuz"
+    "match_sub": "Aynı etkinliğe gidiyorsunuz",
+    "meta_title": "Bouncinn Business | Mekânlar için CRM ve kampanya paneli",
+    "meta_description": "Misafir listesi, check-in, PR takibi, push bildirim ve QR'lı marka kampanyaları tek panelde. İstanbul'daki mekân ve organizatörler için Bouncinn Business.",
+    "schema_description": "Mekân ve organizatörler için CRM ve kampanya paneli: analiz paneli, misafir listesi ve check-in yönetimi, PR performans takibi, hedefli push bildirim ve QR kodlu marka kampanyaları. Kampanyalar Bouncinn uygulamasındaki kullanıcılara ulaşır.",
+    "schema_features": [
+      "Analiz paneli: misafir, check-in, favori, abone, yaş dağılımı, ilk kez gelen ve tekrar gelen misafir, no-show",
+      "Misafir listesi ve check-in yönetimi, kapasite ve geliş oranı",
+      "PR yönetimi: davetten check-in'e dönüşüm oranı",
+      "Hedefli push bildirim kampanyaları ve canlı önizleme",
+      "QR kodlu, etkinliğe ve mekâna bağlı marka kampanyaları",
+      "Uygulama içi banner ve Instagram kampanyaları",
+      "Mekâna özel, paylaşılmayan veritabanı; white-label kullanım"
+    ],
+    "hero_brand_link": "Marka kampanyaları",
+    "demo": "Örnek panel görünümü",
+    "demo_preview": "Örnek panel görünümü · canlı önizleme",
+    "days": [
+      "Pzt",
+      "Sal",
+      "Çar",
+      "Per",
+      "Cum",
+      "Cmt",
+      "Paz"
+    ],
+    "panel": {
+      "overview": "Genel bakış",
+      "overview_sub": "Mekânınızda bu hafta neler oluyor",
+      "download": "↓ Raporu indir",
+      "guests": "Misafir",
+      "guests_sub": "liste talebi",
+      "checkin": "Check-in",
+      "checkin_sub": "bu gece gelen",
+      "fav": "Favori",
+      "fav_sub": "mekânı favorileyen",
+      "subs": "Abone",
+      "subs_sub": "aktif abone",
+      "traffic": "Misafir trafiği",
+      "traffic_sub": "Son 7 günün check-in'leri",
+      "traffic_sub2": "Son 7 gün · günlük check-in",
+      "top_age": "En çok yaş",
+      "first": "İlk kez",
+      "repeat": "Tekrar gelen",
+      "repeat_short": "Tekrar",
+      "noshow": "No-show",
+      "analytics": "Analiz",
+      "gl_title": "Misafir listesi",
+      "gl_sub": "Etkinlik listesi ve check-in'ler",
+      "gl_add": "+ Misafir ekle",
+      "total": "Toplam",
+      "capacity": "kapasite 3.000",
+      "arrival": "%73 geliş",
+      "invited": "Davetli",
+      "pending_arrival": "bekleniyor",
+      "noshow_rate": "%12,5",
+      "col_guest": "Misafir",
+      "col_status": "Durum",
+      "col_pr": "PR",
+      "col_req": "Talep",
+      "st_came": "GELDİ",
+      "st_wait": "BEKLİYOR",
+      "st_ok": "ONAYLI",
+      "ago_now": "az önce",
+      "ago_2": "2 dk",
+      "ago_5": "5 dk",
+      "pr_title": "PR yönetimi",
+      "pr_team": "PR ekibi",
+      "pr_team_sub": "Ekibinizi yönetin, performansı takip edin",
+      "pr_count": "PR",
+      "pr_count_sub": "aktif ağ",
+      "pr_pending": "Onay bekleyen",
+      "pr_pending_sub": "yeni talep",
+      "pr_avg": "Ort. dönüşüm",
+      "pr_avg_sub": "davetten check-in'e",
+      "col_conv": "Davet → check-in",
+      "col_rate": "Misafir",
+      "push_tab": "Push kampanyası",
+      "new_campaign": "Yeni kampanya",
+      "f_title": "Başlık",
+      "f_desc": "Açıklama",
+      "f_aud": "Kitle",
+      "f_tap": "Dokununca",
+      "aud_chips": [
+        "Son 30 günde geldi",
+        "Techno",
+        "25-34",
+        "Favorileyenler"
+      ],
+      "tap_value": "Mekân profilini aç ▾",
+      "lock_date": "Cuma, 27 Kasım"
+    },
+    "problem": "Mekân işletmek zor iş. Liste bir yerde, kapı başka yerde, kampanya bambaşka yerde; para da tam <em>bu arada kaçıyor.</em>",
+    "problems": [
+      {
+        "t": "Liste WhatsApp'ta, check-in kâğıtta",
+        "d": "Kapıda kimin geldiğini, kimin gelmediğini gece bitince kimse bilmiyor."
+      },
+      {
+        "t": "PR ekibi kendi defterini tutuyor",
+        "d": "Kim kaç kişi getirdi, hangisi gerçekten içeri girdi, ölçemiyorsunuz."
+      },
+      {
+        "t": "Kampanyalar hep aynı kitleye gidiyor",
+        "d": "Sizi zaten takip edenlere ulaşıyorsunuz, yeni insanlara değil."
+      }
+    ],
+    "flow_kicker": "Nasıl çalışır",
+    "flow_title": "Gecenin öncesi, sırası, sonrası.",
+    "flow_sub": "Bouncinn Business her aşamada yanınızda",
+    "phases": [
+      {
+        "label": "Gece öncesi",
+        "tag": "Kitle topla",
+        "title": "Doğru insanlara duyurun",
+        "desc": "Etkinliğinizi uygulamada öne çıkarın, hedefli push gönderin, marka kampanyası açın.",
+        "items": [
+          [
+            "Uygulama içi banner",
+            "Erişim"
+          ],
+          [
+            "Hedefli push bildirim",
+            "Erişim"
+          ],
+          [
+            "Instagram kampanyası",
+            "Erişim"
+          ],
+          [
+            "Misafir listesi talepleri",
+            "CRM"
+          ]
+        ]
+      },
+      {
+        "label": "Gece boyunca",
+        "tag": "Kapıyı yönet",
+        "title": "Kapıda kimin geldiğini görün",
+        "desc": "Check-in'ler canlı akar, QR kampanyaları mekânda kullanılır.",
+        "items": [
+          [
+            "Canlı check-in akışı",
+            "CRM"
+          ],
+          [
+            "Kapasite ve geliş oranı",
+            "CRM"
+          ],
+          [
+            "QR ile marka teklifi",
+            "Kampanya"
+          ],
+          [
+            "PR bazında giriş",
+            "CRM"
+          ]
+        ]
+      },
+      {
+        "label": "Gece sonrası",
+        "tag": "Ölç, geri getir",
+        "title": "Kim geldi, kim geri gelecek?",
+        "desc": "Raporu indirin, tekrar gelenleri ve no-show'ları görün, bir sonraki geceyi planlayın.",
+        "items": [
+          [
+            "Yaş ve ziyaret dağılımı",
+            "Analiz"
+          ],
+          [
+            "İlk kez / tekrar gelen",
+            "Analiz"
+          ],
+          [
+            "PR dönüşüm oranı",
+            "Analiz"
+          ],
+          [
+            "Kampanya kullanım raporu",
+            "Kampanya"
+          ]
+        ]
+      }
+    ],
+    "crm_kicker": "CRM",
+    "crm_title": "Mekânınızın tüm verisi tek panelde.",
+    "crm_sub": "Dört modül, tek giriş",
+    "modules": {
+      "a": {
+        "kicker": "Analiz paneli",
+        "title": "Mekânınıza kim geliyor, artık biliyorsunuz.",
+        "sub": "Büyümek için canlı veri",
+        "items": [
+          "Misafir, check-in, favori ve abone sayıları",
+          "Yaş dağılımı, ilk kez ve tekrar gelenler",
+          "Haftalık trafik ve no-show oranı",
+          "Promosyon, fiyat ve kapasite kararları için tek ekran"
+        ]
+      },
+      "b": {
+        "kicker": "Misafir yönetimi",
+        "title": "Liste de kapı da tek yerde.",
+        "sub": "Akıllı misafir listesi ve check-in",
+        "text": "PR kanallarından gelen talepler tek listede toplanır. Onaylarsınız, kapıda check-in yapılır, kim geldi kim gelmedi gece biterken bellidir."
+      },
+      "c": {
+        "kicker": "PR yönetimi",
+        "title": "Hangi PR gerçekten misafir getiriyor?",
+        "sub": "Canlı PR analizi",
+        "text": "Her PR'ın davet ettiği ve kapıdan içeri giren misafiri ayrı ayrı görürsünüz. PR bütçenizi tahmine göre değil, dönüşüm oranına göre dağıtırsınız."
+      },
+      "d": {
+        "kicker": "Hedefli push",
+        "title": "Daha çok insana değil, doğru insana.",
+        "sub": "Doğrudan kullanıcıya kampanya",
+        "text": "Kitlenizi mekân ve etkinlik verisine göre seçin, mesajı yazın, telefonda nasıl görüneceğine bakıp gönderin. Bildirime dokunan kullanıcı doğrudan mekân profilinize gelir."
+      }
+    },
+    "brand_kicker": "Marka kampanyaları",
+    "brand_eyebrow": "Promotion Engine",
+    "brand_title": "Markanız, gecenin içinde.",
+    "brand_text": "İçecek markası, sponsor ya da mekânın kendisi: bir teklif oluşturursunuz, teklif o geceye gidecek kullanıcıların telefonuna düşer, kullanıcı mekânda QR'ı okutup kullanır. Kaç kişiye gittiğini, kaç kişinin kullandığını panelde anlık görürsünüz.",
+    "parties": [
+      {
+        "who": "Marka",
+        "title": "Ölçülebilir görünürlük",
+        "text": "Doğru gecede, doğru kitlede. Kaç kişinin gerçekten kullandığını bilirsiniz."
+      },
+      {
+        "who": "Mekân",
+        "title": "Misafire ek değer",
+        "text": "Gelmek için bir sebep daha. Kampanya geceye bağlı, kapı trafiği artar."
+      },
+      {
+        "who": "Kullanıcı",
+        "title": "Sadece Bouncinn'de olan bir ayrıcalık",
+        "text": "“Ücretsiz imza kokteyl, 28 Şubat'a kadar” gibi teklifleri uygulamada görür, mekânda QR ile kullanır."
+      }
+    ],
+    "steps": [
+      {
+        "label": "Oluştur",
+        "title": "Teklifi panelde kurun",
+        "text": "Ne verilecek, hangi mekânda, hangi etkinlikte, ne zamana kadar."
+      },
+      {
+        "label": "Hedefle",
+        "title": "Kitleyi seçin",
+        "text": "O geceye gidenler, mekânı favorileyenler, yaş ya da müzik türü."
+      },
+      {
+        "label": "Kullan",
+        "title": "Kullanıcı mekânda QR okutur",
+        "text": "Teklif uygulamada görünür, kasada ya da barda QR ile kullanılır."
+      },
+      {
+        "label": "Ölç",
+        "title": "Sonucu anlık görün",
+        "text": "Gönderilen, görülen, kullanılan. Kampanya bitince rapor."
+      }
+    ],
+    "mock": {
+      "offer": "Teklif",
+      "offer_value": "Ücretsiz imza kokteyl",
+      "date_short": "28 Şub",
+      "start": "+ Kampanyayı başlat",
+      "aud_chips": [
+        "Bu etkinliğe gidiyor",
+        "25-34",
+        "Techno",
+        "Mekânı favoriledi"
+      ],
+      "reach": "Tahmini erişim",
+      "reach_value": "4.800 kişi",
+      "detail": "Detay",
+      "last_day": "Son gün",
+      "last_day_value": "28 Şubat 2026",
+      "scan": "Okut ve kullan",
+      "active": "Aktif kampanya",
+      "sent": "Gönderilen",
+      "sent_value": "254,8 B",
+      "used": "Kullanılan",
+      "used_value": "41.294"
+    },
+    "usecases_label": "Örnek kullanımlar",
+    "usecases": [
+      "🍸 İçecek markasından ilk içki",
+      "🎧 Sponsorlu gece, markalı giriş",
+      "⏰ 01:00'den önce ücretsiz giriş",
+      "👯 Arkadaşınla gel, ikinciye indirim"
+    ],
+    "reach_kicker": "Erişim",
+    "reach_title": "Sizi henüz tanımayanlara ulaşın.",
+    "reach_sub": "CRM mevcut misafirinizi yönetir; Bouncinn yenilerini getirir",
+    "reach_cards": [
+      {
+        "t": "Etkinliğiniz, ilk bakılan yerde",
+        "d": "Uygulama içi banner ile ana ekranda öne çıkın."
+      },
+      {
+        "t": "Kampanyanız, doğrudan ulaşıyor",
+        "d": "Push bildirimiyle kampanyanızı anında duyurun."
+      },
+      {
+        "t": "Takipçiniz olmayanlara",
+        "d": "Etkinliğe özel kreatif Instagram içerikleri."
+      },
+      {
+        "t": "Tanışan insanlar etkinliğe gelir",
+        "d": "Kimlerin gideceğini gören, eşleşen insan gelmeye daha çok motive olur."
+      }
+    ],
+    "banner_alt": "Bouncinn ana ekranında öne çıkarılmış etkinlik banner'ı",
+    "ig_live": "● CANLI",
+    "facts_weekly": "kişi bu haftanın etkinliklerine bounce-in yaptı",
+    "facts_top": "bounce-in, {venue} etkinliklerine",
+    "facts_venues": "popüler {city} mekânı uygulamada",
+    "facts_adult": "kullanıcılar, selfie ile doğrulanabilir profiller",
+    "venues_line": "Etkinlikleri Bouncinn'de",
+    "trust_kicker": "Altyapı",
+    "trust_title": "Güvenli, size ait, büyümeye hazır.",
+    "trust": [
+      {
+        "t": "Veritabanı sadece sizin",
+        "d": "Her mekânın misafir verisi kendine özeldir, başka mekânlarla paylaşılmaz."
+      },
+      {
+        "t": "White-label kullanım",
+        "d": "Paneli kendi markanızla, kendi mekânınızın adıyla kullanın."
+      },
+      {
+        "t": "Ölçeklenebilir altyapı",
+        "d": "Tek mekândan çok mekânlı gruplara kadar aynı panel."
+      }
+    ],
+    "faq_kicker": "SSS",
+    "faq_kicker2": "Business",
+    "faq_title": "Mekân ve markaların sordukları",
+    "faq_sub": "Bouncinn Business hakkında kısa cevaplar",
+    "faq_intro_title": "Sıradaki gecenizi konuşalım.",
+    "faq_intro_text": "Mekânınızı ya da etkinliğinizi yazın, paneli ve ilk kampanyayı birlikte kuralım.",
+    "faq_user_link": "Kullanıcılar için Bouncinn",
+    "faq": [
+      {
+        "q": "Bouncinn Business nedir?",
+        "a": "Bouncinn Business, mekân ve organizatörler için bir CRM ve kampanya paneli. Misafir listesini, check-in'leri, PR performansını ve kampanyaları tek yerden yönetirsiniz; kampanyalarınız Bouncinn uygulamasında aynı gece dışarı çıkacak insanlara ulaşır."
+      },
+      {
+        "q": "Gece kulübü için CRM'de neleri takip edebilirim?",
+        "a": "Toplam misafir, check-in, mekânınızı favorileyenler ve aboneler, yaş dağılımı, ilk kez gelenler, tekrar gelenler ve no-show sayısı panelde görünür. Haftalık misafir trafiğini ve son check-in'leri canlı izleyebilir, raporu dışa aktarabilirsiniz."
+      },
+      {
+        "q": "Marka kampanyası nasıl çalışıyor?",
+        "a": "Bir marka ya da mekân, Bouncinn panelinden belirli bir etkinliğe veya mekâna bağlı bir teklif oluşturur, örneğin bir kokteyl barında ücretsiz imza kokteyl. Teklif hedeflenen kullanıcıların uygulamasında görünür, kullanıcı mekânda QR kodu okutarak kullanır ve kaç kişiye gönderildiği, kaç kişinin kullandığı panelde anlık görünür."
+      },
+      {
+        "q": "Push bildirimi kimlere gönderebilirim?",
+        "a": "Push bildirimlerini mekân ve etkinlik verisine göre seçtiğiniz kitleye gönderirsiniz; amaç daha çok insana değil, doğru insana ulaşmak. Bildirimin telefonda nasıl görüneceğini göndermeden önce iOS ve Android için canlı önizlemede görürsünüz."
+      },
+      {
+        "q": "Bouncinn bilet satıyor mu?",
+        "a": "Hayır, Bouncinn bilet satmıyor; biletleriniz kendi satış kanalınızda kalır. Ama kampanyalarınızı Bouncinn'de yaparak satışlarınızı artırabilirsiniz: banner, push bildirim, indirim kodu ve marka kampanyalarıyla etkinliğinizi o gece dışarı çıkacak insanlara duyurursunuz."
+      },
+      {
+        "q": "Verilerim güvende mi?",
+        "a": "Her mekânın veritabanı kendine özeldir ve başka mekânlarla paylaşılmaz. Paneli white-label olarak kendi markanızla da kullanabilirsiniz."
+      },
+      {
+        "q": "Bouncinn Business ile nasıl çalışmaya başlarım?",
+        "a": "partnership@bouncinn.com adresine mekânınızı ya da etkinliğinizi yazmanız yeterli. Paneli ve kampanyaları mekânınıza göre birlikte kuruyoruz."
+      }
+    ]
   },
   "DeleteAccount": {
     "title": "Hesabını sil",

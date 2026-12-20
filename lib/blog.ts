@@ -29,6 +29,7 @@ export type BlogPost = {
   author_name: string;
   published_at: string | null;
   updated_at: string;
+  translation_group: string;
 };
 
 export type BlogCardPost = Pick<
@@ -100,10 +101,31 @@ export async function getBlogPost(locale: string, slug: string): Promise<BlogPos
   return { ...post, faq: Array.isArray(post.faq) ? post.faq : [], sources: Array.isArray(post.sources) ? post.sources : [] };
 }
 
+export type BlogTranslation = { locale: string; slug: string };
+
+/** Published versions of the same post (Turkish, English…), the post itself included. */
+export async function getBlogTranslations(group: string | null | undefined): Promise<BlogTranslation[]> {
+  if (!group || !/^[0-9a-f-]{36}$/i.test(group)) return [];
+  const rows = await rest<BlogTranslation[]>(`blog_posts?translation_group=eq.${group}&select=locale,slug`);
+  return rows || [];
+}
+
+/**
+ * A slug that doesn't exist in this language: if it is another language's post, the version in this
+ * language (if published). Lets the header's language switch land on the right post.
+ */
+export async function findBlogTranslation(locale: string, slug: string): Promise<BlogTranslation | null> {
+  if (!/^[a-z0-9-]{1,160}$/.test(slug)) return null;
+  const rows = await rest<Array<{ translation_group: string }>>(`blog_posts?slug=eq.${slug}&select=translation_group&limit=1`);
+  const group = rows?.[0]?.translation_group;
+  if (!group) return null;
+  return (await getBlogTranslations(group)).find((t) => t.locale === locale) || null;
+}
+
 /** Every published post in every language, for the sitemap. */
-export async function getAllBlogSlugs(): Promise<Array<{ locale: string; slug: string; updated_at: string }>> {
-  const rows = await rest<Array<{ locale: string; slug: string; updated_at: string }>>(
-    'blog_posts?select=locale,slug,updated_at&order=published_at.desc&limit=1000',
+export async function getAllBlogSlugs(): Promise<Array<{ locale: string; slug: string; updated_at: string; translation_group: string }>> {
+  const rows = await rest<Array<{ locale: string; slug: string; updated_at: string; translation_group: string }>>(
+    'blog_posts?select=locale,slug,updated_at,translation_group&order=published_at.desc&limit=1000',
   );
   return rows || [];
 }

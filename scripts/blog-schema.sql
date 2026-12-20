@@ -42,6 +42,7 @@ create table if not exists public.blog_posts (
   author_name      text not null default 'Bouncinn Ekibi',
   published_at     timestamptz,
   created_at       timestamptz not null default now(),
+  translation_group uuid not null default gen_random_uuid(),
   updated_at       timestamptz not null default now(),
   unique (locale, slug)
 );

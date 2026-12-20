@@ -1,5 +1,5 @@
 export const PARTNERSHIP_EMAIL = 'partnership@bouncinn.com';
-export const APP_STORE_URL = 'https://apps.apple.com/us/app/bouncinn/id6759291367';
+export const APP_STORE_URL = 'https://apps.apple.com/tr/app/bouncinn/id6759291367';
 export const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.bouncinn.app&hl=tr';
 export const TIME_ZONE = 'Europe/Istanbul';
 

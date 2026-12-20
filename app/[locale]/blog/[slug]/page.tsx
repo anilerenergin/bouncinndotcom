@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { notFound } from 'next/navigation';
+import { redirect } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 import { SiteShell } from '@/components/SiteShell';
 import { BlogCard, blogPath } from '@/components/blog/BlogCard';
@@ -9,10 +9,13 @@ import { Markdown, tocFromMarkdown } from '@/components/blog/Markdown';
 import { HomeClosing } from '@/components/home/HomeClosing';
 import { CoverImage } from '@/components/site/CoverImage';
 import { Section, SectionHeader } from '@/components/site/Section';
-import { categoryLabel, getBlogPost, getBlogPosts, readingMinutes } from '@/lib/blog';
+import { categoryLabel, findBlogTranslation, getBlogPost, getBlogPosts, getBlogTranslations, readingMinutes } from '@/lib/blog';
 import { formatDayMonth, localizedPath } from '@/lib/site';
 
 const SITE = 'https://www.bouncinn.com';
+
+/** Label of the link to another language's version, written in that language. */
+const READ_IN: Record<string, string> = { tr: 'Türkçe oku', en: 'Read in English', de: 'Auf Deutsch lesen' };
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
 
@@ -22,12 +25,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!post) return { title: 'Blog | Bouncinn' };
 
   const url = `${SITE}${blogPath(locale, slug)}`;
+  const versions = await getBlogTranslations(post.translation_group);
+  const languages = Object.fromEntries(versions.map((v) => [v.locale, `${SITE}${blogPath(v.locale, v.slug)}`]));
   const title = post.meta_title || `${post.title} | Bouncinn`;
   const description = post.meta_description || post.excerpt || undefined;
   return {
     title: { absolute: title },
     description,
-    alternates: { canonical: url },
+    alternates: { canonical: url, ...(versions.length > 1 ? { languages } : {}) },
     openGraph: {
       type: 'article',
       url,
@@ -49,7 +54,12 @@ export default async function BlogPostPage({ params }: Props) {
     getTranslations({ locale, namespace: 'Blog' }),
     getTranslations({ locale, namespace: 'Site' }),
   ]);
-  if (!post) notFound();
+  if (!post) {
+    // The header's language switch keeps the slug: send it to this language's version, or to the blog.
+    const other = await findBlogTranslation(locale, slug);
+    redirect(other ? blogPath(locale, other.slug) : blogPath(locale));
+  }
+  const otherVersions = (await getBlogTranslations(post.translation_group)).filter((v) => v.locale !== locale);
 
   const url = `${SITE}${blogPath(locale, slug)}`;
   const toc = tocFromMarkdown(post.body);
@@ -145,6 +155,17 @@ export default async function BlogPostPage({ params }: Props) {
           )}
           <span className="size-[3px] rounded-full bg-white/30" aria-hidden />
           <span>{t('read_min', { n: minutes })}</span>
+          {otherVersions.map((v) => (
+            <Link
+              key={v.locale}
+              href={blogPath(v.locale, v.slug)}
+              hrefLang={v.locale}
+              lang={v.locale}
+              className="ml-1 rounded-full border border-white/15 px-3 py-1 text-[12px] font-semibold text-white/80 transition hover:border-white/40 hover:text-white"
+            >
+              {READ_IN[v.locale] || v.locale.toUpperCase()} →
+            </Link>
+          ))}
         </div>
       </div>
 

@@ -1,0 +1,24 @@
+# Bouncinn
+
+> Bouncinn, İstanbul'da aynı etkinliğe gidecek insanları gece başlamadan tanıştıran bir mobil uygulamadır (iOS ve Android, 18+). Kullanıcılar bir etkinlik seçer, bilet almadan kimlerin gittiğini görür, eşleşir ve birlikte gider. Bouncinn is an app for meeting people going to the same event in Istanbul: see who's going before you buy a ticket, match, and go together.
+
+- Odak: elektronik müzik, techno partileri, kulüp geceleri, konserler ve festivaller; şu an yalnızca İstanbul.
+- Uygulamada: etkinlik ve mekân keşfi (tarih, şehir, müzik türü filtresi), misafir listesi, promosyon kodu, QR ile Bouncinn'e özel fırsatlar, check-in ile kulüp geçmişi, SoundCloud ile müzik eşleşmesi, selfie ile profil doğrulama.
+- Bouncinn bilet satmaz; bilet etkinliğin kendi satış kanalından alınır. Bouncinn doesn't sell tickets.
+- İndirmesi ücretsiz; Bouncinn Premium, Superlike ve mesaj paketleri isteğe bağlı.
+- Mekânlar ve organizatörler için Bouncinn Business: CRM ve kampanya paneli. Analiz, misafir listesi ve check-in, PR yönetimi, hedefli push bildirim, QR'lı marka kampanyaları, uygulama içi banner ve Instagram kampanyaları.
+
+## Sayfalar
+
+- [Ana sayfa (TR)](https://www.bouncinn.com/tr): Bouncinn nasıl çalışır, bu haftanın İstanbul etkinlikleri, sık sorulan sorular
+- [Home (EN)](https://www.bouncinn.com/): How Bouncinn works, this week's events in Istanbul, FAQ
+- [Bouncinn Business (TR)](https://www.bouncinn.com/tr/business): Mekân ve organizatörler için CRM ve kampanya paneli
+- [Bouncinn Business (EN)](https://www.bouncinn.com/business): CRM and campaign panel for venues and promoters
+- [Blog (TR)](https://www.bouncinn.com/tr/blog): İstanbul gece hayatı rehberleri ve hafta sonu seçkileri
+- [Uygulamayı indir](https://www.bouncinn.com/download)
+
+## İletişim
+
+- Genel: hello@bouncinn.com
+- Destek: support@bouncinn.com
+- İş birliği: partnership@bouncinn.com
