@@ -82,7 +82,8 @@
     "email_copied": "Email address copied",
     "copied_short": "Copied",
     "copy_email": "Copy",
-    "delete_account": "Delete account"
+    "delete_account": "Delete account",
+    "tab_blog": "Blog"
   },
   "Home": {
     "hero_eyebrow": "Istanbul · Tonight",
@@ -210,5 +211,34 @@
     "error_generic": "Something went wrong. Check your connection and try again.",
     "error_delete": "Your account could not be deleted. Please try again.",
     "error_session": "Your session has expired. Please sign in again."
+  },
+  "Blog": {
+    "kicker": "Bouncinn Blog",
+    "title": "Where tonight, and with whom?",
+    "lead": "Guides, honest comparisons and a weekly techno pick for anyone heading to a concert, club night or festival in Istanbul.",
+    "meta_title": "Bouncinn Blog | Istanbul nightlife and event guide",
+    "meta_description": "Guides for going to concerts, club nights and festivals in Istanbul alone, comparisons of meet-up apps and weekly techno picks.",
+    "all": "All",
+    "featured": "Featured",
+    "latest": "Latest posts",
+    "latest_sub": "A new guide every week, a new pick every Friday",
+    "posts": "Posts",
+    "empty": "No posts in this category yet.",
+    "read_min": "{n} min read",
+    "min_short": "{n} min",
+    "short_answer": "Short answer",
+    "in_this_post": "In this post",
+    "faq": "Frequently asked questions",
+    "sources": "Sources",
+    "updated": "Last updated",
+    "related": "You might also like",
+    "all_posts": "All posts",
+    "app_card_title": "Who's going tonight?",
+    "app_card_sub": "Pick your event, see who's going, match before the night starts. Free to download.",
+    "author_bio": "Made by clubbers, for clubbers. We follow Istanbul's nights every week.",
+    "share": "Share",
+    "copy_link": "Copy link",
+    "copied": "Copied",
+    "breadcrumb_home": "Bouncinn"
   }
 }

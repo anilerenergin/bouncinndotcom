@@ -55,6 +55,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
   const tabs = [
     { href: '/', label: t('tab_discover'), active: route === '/' },
     { href: '/business', label: t('tab_business'), active: route.startsWith('/business') },
+    { href: '/blog', label: t('tab_blog'), active: route.startsWith('/blog') },
   ];
 
   return (
@@ -103,7 +104,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
 
         {/* Mobile tabs: full-width segmented control, like the app's toggles */}
         <nav aria-label="Main" className="px-4 pb-3 md:hidden">
-          <div className="grid grid-cols-2 rounded-full border border-white/10 bg-white/[0.03] p-1">
+          <div className="grid grid-cols-3 rounded-full border border-white/10 bg-white/[0.03] p-1">
             {tabs.map((tab) => (
               <Link
                 key={tab.href}

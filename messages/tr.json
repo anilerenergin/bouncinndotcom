@@ -82,7 +82,8 @@
     "email_copied": "Mail adresi kopyalandı",
     "copied_short": "Kopyalandı",
     "copy_email": "Kopyala",
-    "delete_account": "Hesabı sil"
+    "delete_account": "Hesabı sil",
+    "tab_blog": "Blog"
   },
   "Home": {
     "hero_eyebrow": "İstanbul · Bu gece",
@@ -210,5 +211,34 @@
     "error_generic": "Bir sorun oluştu. Bağlantını kontrol edip tekrar dene.",
     "error_delete": "Hesabın silinemedi. Lütfen tekrar dene.",
     "error_session": "Oturumunun süresi doldu. Lütfen tekrar giriş yap."
+  },
+  "Blog": {
+    "kicker": "Bouncinn Blog",
+    "title": "Bu gece nereye, kiminle?",
+    "lead": "İstanbul’da konsere, kulüp gecesine ya da festivale gidenler için rehberler, dürüst karşılaştırmalar ve her hafta sonunun techno seçkisi.",
+    "meta_title": "Bouncinn Blog | İstanbul gece hayatı ve etkinlik rehberi",
+    "meta_description": "İstanbul’da konsere, kulüp gecesine ya da festivale tek gidenler için rehberler, tanışma uygulaması karşılaştırmaları ve haftalık techno seçkileri.",
+    "all": "Tümü",
+    "featured": "Öne çıkan",
+    "latest": "Son yazılar",
+    "latest_sub": "Her hafta yeni rehber, her cuma yeni seçki",
+    "posts": "Yazılar",
+    "empty": "Bu kategoride henüz yazı yok.",
+    "read_min": "{n} dk okuma",
+    "min_short": "{n} dk",
+    "short_answer": "Kısa cevap",
+    "in_this_post": "Bu yazıda",
+    "faq": "Sık sorulan sorular",
+    "sources": "Kaynaklar",
+    "updated": "Son güncelleme",
+    "related": "Bunlar da işine yarar",
+    "all_posts": "Tüm yazılar",
+    "app_card_title": "Bu gece kimler gidiyor?",
+    "app_card_sub": "Etkinliğini seç, gidenleri gör, gece başlamadan eşleş. İndirmesi ücretsiz.",
+    "author_bio": "Kulüpçüler tarafından, kulüpçüler için. İstanbul’un gecelerini her hafta takip ediyoruz.",
+    "share": "Paylaş",
+    "copy_link": "Bağlantıyı kopyala",
+    "copied": "Kopyalandı",
+    "breadcrumb_home": "Bouncinn"
   }
 }

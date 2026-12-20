@@ -82,7 +82,8 @@
     "email_copied": "E-Mail-Adresse kopiert",
     "copied_short": "Kopiert",
     "copy_email": "Kopieren",
-    "delete_account": "Konto löschen"
+    "delete_account": "Konto löschen",
+    "tab_blog": "Blog"
   },
   "Home": {
     "hero_eyebrow": "Istanbul · Heute Nacht",
@@ -210,5 +211,34 @@
     "error_generic": "Etwas ist schiefgelaufen. Prüfe deine Verbindung und versuche es erneut.",
     "error_delete": "Dein Konto konnte nicht gelöscht werden. Bitte versuche es erneut.",
     "error_session": "Deine Sitzung ist abgelaufen. Bitte melde dich erneut an."
+  },
+  "Blog": {
+    "kicker": "Bouncinn Blog",
+    "title": "Wohin heute Nacht, und mit wem?",
+    "lead": "Ratgeber, ehrliche Vergleiche und jede Woche eine Techno-Auswahl für alle, die in Istanbul zu Konzerten, Clubnächten oder Festivals gehen.",
+    "meta_title": "Bouncinn Blog | Istanbul Nachtleben und Event-Ratgeber",
+    "meta_description": "Ratgeber für Konzerte, Clubnächte und Festivals in Istanbul, Vergleiche von Kennenlern-Apps und wöchentliche Techno-Tipps.",
+    "all": "Alle",
+    "featured": "Empfohlen",
+    "latest": "Neueste Beiträge",
+    "latest_sub": "Jede Woche ein neuer Ratgeber, jeden Freitag eine neue Auswahl",
+    "posts": "Beiträge",
+    "empty": "In dieser Kategorie gibt es noch keine Beiträge.",
+    "read_min": "{n} Min. Lesezeit",
+    "min_short": "{n} Min.",
+    "short_answer": "Kurze Antwort",
+    "in_this_post": "In diesem Beitrag",
+    "faq": "Häufige Fragen",
+    "sources": "Quellen",
+    "updated": "Zuletzt aktualisiert",
+    "related": "Das könnte dich auch interessieren",
+    "all_posts": "Alle Beiträge",
+    "app_card_title": "Wer geht heute Nacht hin?",
+    "app_card_sub": "Wähle dein Event, sieh, wer hingeht, und matche vor Beginn der Nacht. Kostenlos.",
+    "author_bio": "Von Clubgängern, für Clubgänger. Wir verfolgen Istanbuls Nächte jede Woche.",
+    "share": "Teilen",
+    "copy_link": "Link kopieren",
+    "copied": "Kopiert",
+    "breadcrumb_home": "Bouncinn"
   }
 }

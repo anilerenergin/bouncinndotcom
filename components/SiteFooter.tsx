@@ -19,6 +19,7 @@ export function SiteFooter() {
   const links = [
     { href: '/', label: t('tab_discover') },
     { href: '/business', label: t('tab_business') },
+    { href: '/blog', label: t('tab_blog') },
     { href: '/download', label: t('download') },
     { href: '/contact', label: t('contact') },
     { href: '/legal', label: t('legal') },
