@@ -73,7 +73,7 @@ export function PushNotification({
 /** Hero: overview dashboard. */
 export function OverviewPanel({ p, demo }: { p: PanelCopy; demo: string }) {
   return (
-    <Window label="Bouncinn Business">
+    <Window label="BOUNCINN BUSINESS">
       <div className={s.ttl}>
         <div>
           <b>{p.overview}</b>
