@@ -4,7 +4,7 @@ import { Section, SectionHeader } from '@/components/site/Section';
 
 const FEATURES = [
   { key: 'f1', src: '/images/app-social-v2.png', alt: 'alt_match' },
-  { key: 'f2', src: '/images/app-bounced-v2.jpg', alt: 'alt_who', ratio: '828 / 1792' },
+  { key: 'f2', src: '/images/app-bounced-v2.jpg', alt: 'alt_who' },
   { key: 'f3', src: '/images/app-home-v2.png', alt: 'alt_home' },
   { key: 'f4', src: '/images/app-promo-v2.png', alt: 'alt_qr' },
 ] as Array<{ key: string; src: string; alt: string; ratio?: string }>;
