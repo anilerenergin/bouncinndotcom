@@ -83,12 +83,16 @@
     "copied_short": "Copied",
     "copy_email": "Copy",
     "delete_account": "Delete account",
-    "tab_blog": "Blog"
+    "tab_blog": "Blog",
+    "faq": "FAQ",
+    "contact_general": "General",
+    "contact_support": "Support",
+    "contact_partnership": "Partnerships"
   },
   "Home": {
     "hero_eyebrow": "Istanbul · Tonight",
     "hero_title": "Meet the people going to your event",
-    "hero_sub": "Pick your event, see who's going, match before the night begins.",
+    "hero_sub": "Wherever you’re heading tonight in Istanbul, see who’s going before you buy a ticket. Match with people going to the same event and start the night together.",
     "hero_cta": "Download the app",
     "hero_secondary": "Popular events",
     "hero_live": "<b>{count}</b> people bounced in to this week's events",
@@ -121,13 +125,13 @@
     "f2_title": "See who's going",
     "f2_desc": "See the people going to an event before you buy your ticket.",
     "f3_title": "Don't miss what's on tonight",
-    "f3_desc": "Istanbul's events and venues on a single screen.",
+    "f3_desc": "Istanbul's events and venues on a single screen. Get on the guest list.",
     "f4_title": "Bouncinn-only perks",
-    "f4_desc": "Scan your QR code and enjoy promotions at events and venues.",
+    "f4_desc": "Scan your QR code for promotions at partner venues. Everyone is 18+, and profiles can be verified with a selfie.",
     "closing_title": "Don't go alone 🖤",
     "closing_sub": "Let your next night start with your new crew.",
     "business_teaser_title": "Running an event or a venue?",
-    "business_teaser_sub": "Reach more people with Bouncinn Business.",
+    "business_teaser_sub": "In-app featuring, push notifications, discount codes and a guest list panel for venues and promoters.",
     "business_teaser_cta": "Explore Bouncinn Business",
     "venue_type_nightclub": "Nightclub",
     "venue_type_bar": "Bar",
@@ -139,29 +143,80 @@
     "be_first": "Be the first",
     "live": "Live",
     "city": "Istanbul",
-    "choose_city": "Choose city"
+    "choose_city": "Choose city",
+    "meta_title": "Bouncinn: Meet people going to the same event | Istanbul",
+    "meta_description": "See who’s going to concerts, club nights and festivals in Istanbul before you buy a ticket, match and go together. Free to download on iOS and Android.",
+    "alt_home": "Bouncinn home screen: popular events in Istanbul",
+    "alt_event": "Bouncinn event detail: who is going to the event",
+    "alt_match": "Bouncinn match screen: matching with someone going to the same event",
+    "alt_who": "List of people going to an event",
+    "alt_qr": "Bouncinn QR perk scanned at a partner venue",
+    "faq_kicker": "FAQ",
+    "faq_title": "Common questions",
+    "faq_sub": "What people ask most about Bouncinn",
+    "faq_intro_title": "Going to a concert, party or festival alone?",
+    "faq_intro_text": "That’s exactly what Bouncinn is for. Below are answers to the questions we hear most. If yours isn’t here, write to us.",
+    "faq_business_link": "Run a venue or events?",
+    "org_description": "Bouncinn is an app that introduces people going to the same event in Istanbul before the night begins.",
+    "app_description": "Meet people going to the same event. See who’s going before you buy a ticket, match and go together. Concerts, club nights and festivals in Istanbul.",
+    "faq": [
+      {
+        "q": "What is Bouncinn?",
+        "a": "Bouncinn is an app that helps you meet people going to the same event in Istanbul before the night begins. You pick an event, see who’s going, match and go together. It focuses on concerts, club nights, techno parties and festivals."
+      },
+      {
+        "q": "How do I meet people going to the same event?",
+        "a": "On Bouncinn you pick an event and match with other people going to it. Once you match, you can chat in the app and plan to go together."
+      },
+      {
+        "q": "Can I see who’s going to an event before I buy a ticket?",
+        "a": "Yes, Bouncinn shows you who’s going to an event before you buy your ticket. Download the app and open the event to see the crowd."
+      },
+      {
+        "q": "I’m going to a concert or party alone. How do I find someone to go with?",
+        "a": "Open the event on Bouncinn and match with people going the same night. Instead of waiting at the door alone, you arrive with someone you’ve already met or a new crew."
+      },
+      {
+        "q": "Is Bouncinn free?",
+        "a": "Yes, Bouncinn is free to download. Bouncinn Premium, Superlikes and message packs are optional paid extras, with prices shown in the App Store and Google Play."
+      },
+      {
+        "q": "Are profiles verified? Is Bouncinn safe?",
+        "a": "You can verify your Bouncinn profile with a selfie; the selfie is deleted after the check and face data is not stored. The app is for people aged 18 and over, and you can report anyone who bothers you. We recommend meeting for the first time at the event itself, in a busy place."
+      },
+      {
+        "q": "Which cities, venues and events does Bouncinn cover?",
+        "a": "Bouncinn currently covers events and venues in Istanbul. Events at venues such as 74HALL, FLUX, Klein Phönix, nacht., THE END and Life Park are in the app, and the list changes every week."
+      },
+      {
+        "q": "Can I buy tickets or get on the guest list through Bouncinn?",
+        "a": "Bouncinn doesn’t sell tickets; you buy them from the event’s own ticketing channel. In the app you can get on the guest list, use promo codes and, at partner events and venues, scan your QR code for Bouncinn-only perks."
+      },
+      {
+        "q": "How is Bouncinn different from Tinder, Radiate or togodo?",
+        "a": "On Bouncinn you match with people going to the same event or venue, while apps like Tinder match by distance and profile. Radiate is built around event chats and community worldwide, and apps like togodo and Eventle help you find a companion for events in general. Bouncinn focuses on Istanbul’s nightlife, concerts and festivals, with guest lists, promo codes and QR perks in the same app."
+      },
+      {
+        "q": "How do I delete my account?",
+        "a": "You can delete your account in the app’s Settings or at bouncinn.com/delete-account. Your profile disappears immediately and the rest of your personal data is deleted or anonymised within 30 days; cancel any subscription separately in the App Store or Google Play."
+      },
+      {
+        "q": "How can my venue or event use Bouncinn?",
+        "a": "Venues and promoters can feature their events with Bouncinn Business through in-app banners, push notifications, discount codes and Instagram campaigns. Guest lists, check-ins and campaign data are tracked in one panel; email partnership@bouncinn.com to get started."
+      }
+    ]
   },
   "Business": {
-    "hero_eyebrow": "Bouncinn Business",
-    "hero_title": "Get your event in front of more people and grow your sales.",
-    "hero_sub": "Distribute your promotion through the channel people use to find events, and see the results in a report.",
-    "f1_title": "Your event, where people look first",
-    "f1_desc": "We feature your event with an in-app banner and grow its awareness.",
-    "f2_title": "Your campaign, delivered directly",
-    "f2_desc": "Let customers know about your campaigns instantly with push notifications.",
-    "f3_title": "We reach the audience you can't",
-    "f3_desc": "We reach people who don't follow you yet with creative Instagram content made for your event.",
-    "f4_title": "People who meet buy tickets",
-    "f4_desc": "People who see who's going to your event meet each other and feel more motivated to go. We amplify that moment with creative campaigns like Meet Alignment.",
-    "f5_title": "Your whole event in one panel.",
-    "f5_desc": "Track sales, guests and campaign data from the Bouncinn Business panel.",
+    "hero_eyebrow": "Bouncinn Business · CRM & Analytics",
+    "hero_title": "Run your night from one panel and win new guests.",
+    "hero_sub": "Guest list, check-in, PR tracking and campaigns in one place. On top of that, the Bouncinn app puts you in front of people who don’t know you yet but are going out that night.",
     "closing_title": "New friendships, new customers.",
-    "closing_sub": "Let's plan your next event together.",
+    "closing_sub": "Let’s plan your next night together.",
     "banner_label": "Featured",
     "push_app": "BOUNCINN",
     "push_now": "now",
-    "push_title": "Don't miss this Saturday 🔥",
-    "push_body": "Your Bouncinn-only 15% discount code is ready. Grab your ticket.",
+    "push_title": "Don’t miss this Saturday 🔥",
+    "push_body": "Your Bouncinn-only 15% discount code is ready.",
     "push_time": "21:41",
     "push_date": "Friday, 27 November",
     "ig_handle": "bouncinn",
@@ -169,10 +224,6 @@
     "ig_sponsored": "Sponsored",
     "goers_title": "Going",
     "goers_more": "+{count} more",
-    "steps_title": "How we work",
-    "step1": "We book a call and listen to your event and your goals.",
-    "step2": "We set up a campaign of banners, push notifications and Instagram content.",
-    "step3": "We track sales and guest data together in the panel.",
     "city": "Istanbul",
     "tab_home": "Home",
     "tab_discover": "Discover",
@@ -186,7 +237,377 @@
     "banner_title": "Your event, here",
     "bounced_title": "Bounced tonight",
     "match": "It's a match!",
-    "match_sub": "Going to the same event"
+    "match_sub": "Going to the same event",
+    "meta_title": "Bouncinn Business | CRM and campaign panel for venues",
+    "meta_description": "Guest lists, check-ins, PR tracking, push notifications and QR brand campaigns in one panel. Bouncinn Business for venues and promoters in Istanbul.",
+    "schema_description": "CRM and campaign panel for venues and promoters: analytics dashboard, guest list and check-in management, PR performance tracking, targeted push notifications and QR brand campaigns. Campaigns reach users of the Bouncinn app.",
+    "schema_features": [
+      "Analytics dashboard: guests, check-ins, favourites, subscribers, age split, first-time and returning guests, no-shows",
+      "Guest list and check-in management, capacity and arrival rate",
+      "PR management: invite-to-check-in conversion rate",
+      "Targeted push notification campaigns with live preview",
+      "QR brand campaigns tied to an event or venue",
+      "In-app banners and Instagram campaigns",
+      "Private, unshared database per venue; white-label use"
+    ],
+    "hero_brand_link": "Brand campaigns",
+    "demo": "Sample panel view",
+    "demo_preview": "Sample panel view · live preview",
+    "days": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat",
+      "Sun"
+    ],
+    "panel": {
+      "overview": "Overview",
+      "overview_sub": "What’s happening at your venue this week",
+      "download": "↓ Download report",
+      "guests": "Guests",
+      "guests_sub": "list requests",
+      "checkin": "Check-ins",
+      "checkin_sub": "arrived tonight",
+      "fav": "Favourites",
+      "fav_sub": "saved your venue",
+      "subs": "Subscribers",
+      "subs_sub": "active",
+      "traffic": "Guest traffic",
+      "traffic_sub": "Check-ins over the last 7 days",
+      "traffic_sub2": "Last 7 days · daily check-ins",
+      "top_age": "Top age",
+      "first": "First time",
+      "repeat": "Returning",
+      "repeat_short": "Returning",
+      "noshow": "No-show",
+      "analytics": "Analytics",
+      "gl_title": "Guest list",
+      "gl_sub": "Event list and check-ins",
+      "gl_add": "+ Add guest",
+      "total": "Total",
+      "capacity": "capacity 3,000",
+      "arrival": "73% arrived",
+      "invited": "Invited",
+      "pending_arrival": "expected",
+      "noshow_rate": "12.5%",
+      "col_guest": "Guest",
+      "col_status": "Status",
+      "col_pr": "PR",
+      "col_req": "Requested",
+      "st_came": "ARRIVED",
+      "st_wait": "PENDING",
+      "st_ok": "APPROVED",
+      "ago_now": "just now",
+      "ago_2": "2 min",
+      "ago_5": "5 min",
+      "pr_title": "PR management",
+      "pr_team": "PR team",
+      "pr_team_sub": "Manage your team and track performance",
+      "pr_count": "PR",
+      "pr_count_sub": "active network",
+      "pr_pending": "Pending",
+      "pr_pending_sub": "new requests",
+      "pr_avg": "Avg. conversion",
+      "pr_avg_sub": "invite to check-in",
+      "col_conv": "Invite → check-in",
+      "col_rate": "Guests",
+      "push_tab": "Push campaign",
+      "new_campaign": "New campaign",
+      "f_title": "Title",
+      "f_desc": "Description",
+      "f_aud": "Audience",
+      "f_tap": "On tap",
+      "aud_chips": [
+        "Visited in last 30 days",
+        "Techno",
+        "25-34",
+        "Favourited"
+      ],
+      "tap_value": "Open venue profile ▾",
+      "lock_date": "Friday, 27 November"
+    },
+    "problem": "Running a venue is hard work. The list is in one place, the door in another, campaigns somewhere else, and that’s exactly <em>where the money slips away.</em>",
+    "problems": [
+      {
+        "t": "The list lives in WhatsApp, check-ins on paper",
+        "d": "When the night ends, nobody knows who came and who didn’t."
+      },
+      {
+        "t": "Your PR team keeps its own notebook",
+        "d": "You can’t measure who brought how many people, or who actually got in."
+      },
+      {
+        "t": "Campaigns keep reaching the same people",
+        "d": "You reach the people who already follow you, not new ones."
+      }
+    ],
+    "flow_kicker": "How it works",
+    "flow_title": "Before, during and after the night.",
+    "flow_sub": "Bouncinn Business at every stage",
+    "phases": [
+      {
+        "label": "Before the night",
+        "tag": "Build the crowd",
+        "title": "Reach the right people",
+        "desc": "Feature your event in the app, send targeted push notifications, launch a brand campaign.",
+        "items": [
+          [
+            "In-app banner",
+            "Reach"
+          ],
+          [
+            "Targeted push",
+            "Reach"
+          ],
+          [
+            "Instagram campaign",
+            "Reach"
+          ],
+          [
+            "Guest list requests",
+            "CRM"
+          ]
+        ]
+      },
+      {
+        "label": "During the night",
+        "tag": "Run the door",
+        "title": "See who’s at the door",
+        "desc": "Check-ins stream in live and QR campaigns are redeemed at the venue.",
+        "items": [
+          [
+            "Live check-in feed",
+            "CRM"
+          ],
+          [
+            "Capacity and arrival rate",
+            "CRM"
+          ],
+          [
+            "QR brand offer",
+            "Campaign"
+          ],
+          [
+            "Entries per PR",
+            "CRM"
+          ]
+        ]
+      },
+      {
+        "label": "After the night",
+        "tag": "Measure, bring back",
+        "title": "Who came, who’ll come back?",
+        "desc": "Download the report, see returning guests and no-shows, plan the next night.",
+        "items": [
+          [
+            "Age and visit split",
+            "Analytics"
+          ],
+          [
+            "First-time / returning",
+            "Analytics"
+          ],
+          [
+            "PR conversion rate",
+            "Analytics"
+          ],
+          [
+            "Campaign usage report",
+            "Campaign"
+          ]
+        ]
+      }
+    ],
+    "crm_kicker": "CRM",
+    "crm_title": "All your venue’s data in one panel.",
+    "crm_sub": "Four modules, one login",
+    "modules": {
+      "a": {
+        "kicker": "Analytics",
+        "title": "Now you know who comes to your venue.",
+        "sub": "Live data to grow",
+        "items": [
+          "Guests, check-ins, favourites and subscribers",
+          "Age split, first-time and returning guests",
+          "Weekly traffic and no-show rate",
+          "One screen for promotion, pricing and capacity decisions"
+        ]
+      },
+      "b": {
+        "kicker": "Guest management",
+        "title": "The list and the door, together.",
+        "sub": "Smart guest list and check-in",
+        "text": "Requests from your PR channels land in one list. You approve, the door checks people in, and by the end of the night you know who came and who didn’t."
+      },
+      "c": {
+        "kicker": "PR management",
+        "title": "Which PR actually brings guests?",
+        "sub": "Live PR analytics",
+        "text": "See each PR’s invited guests and the ones who actually walked through the door. Split your PR budget by conversion rate, not by guesswork."
+      },
+      "d": {
+        "kicker": "Targeted push",
+        "title": "Not more people. The right people.",
+        "sub": "Campaigns straight to users",
+        "text": "Pick your audience from venue and event data, write the message, check how it looks on the phone and send. Users who tap land straight on your venue profile."
+      }
+    },
+    "brand_kicker": "Brand campaigns",
+    "brand_eyebrow": "Promotion Engine",
+    "brand_title": "Your brand, inside the night.",
+    "brand_text": "A drinks brand, a sponsor or the venue itself: you create an offer, it lands on the phones of people going out that night, and they redeem it at the venue by scanning a QR code. You see how many received it and how many used it, live in the panel.",
+    "parties": [
+      {
+        "who": "Brand",
+        "title": "Measurable visibility",
+        "text": "The right night, the right crowd. You know how many people actually used it."
+      },
+      {
+        "who": "Venue",
+        "title": "Extra value for guests",
+        "text": "One more reason to come. The campaign is tied to the night and door traffic goes up."
+      },
+      {
+        "who": "User",
+        "title": "A perk only on Bouncinn",
+        "text": "Sees offers like “free signature cocktail until 28 February” in the app and redeems them at the venue with a QR code."
+      }
+    ],
+    "steps": [
+      {
+        "label": "Create",
+        "title": "Set up the offer in the panel",
+        "text": "What’s on offer, at which venue, for which event, and until when."
+      },
+      {
+        "label": "Target",
+        "title": "Choose the audience",
+        "text": "People going that night, people who saved the venue, age or music genre."
+      },
+      {
+        "label": "Redeem",
+        "title": "Users scan the QR at the venue",
+        "text": "The offer shows in the app and is redeemed at the till or bar with a QR code."
+      },
+      {
+        "label": "Measure",
+        "title": "See results live",
+        "text": "Sent, seen, redeemed. A report when the campaign ends."
+      }
+    ],
+    "mock": {
+      "offer": "Offer",
+      "offer_value": "Free signature cocktail",
+      "date_short": "28 Feb",
+      "start": "+ Start campaign",
+      "aud_chips": [
+        "Going to this event",
+        "25-34",
+        "Techno",
+        "Saved the venue"
+      ],
+      "reach": "Estimated reach",
+      "reach_value": "4,800 people",
+      "detail": "Details",
+      "last_day": "Valid until",
+      "last_day_value": "28 February 2026",
+      "scan": "Scan to redeem",
+      "active": "Active campaigns",
+      "sent": "Sent",
+      "sent_value": "254.8k",
+      "used": "Redeemed",
+      "used_value": "41,294"
+    },
+    "usecases_label": "Example uses",
+    "usecases": [
+      "🍸 First drink from a drinks brand",
+      "🎧 Sponsored night, branded entry",
+      "⏰ Free entry before 1 AM",
+      "👯 Bring a friend, second one discounted"
+    ],
+    "reach_kicker": "Reach",
+    "reach_title": "Reach people who don’t know you yet.",
+    "reach_sub": "A CRM manages your existing guests; Bouncinn brings new ones",
+    "reach_cards": [
+      {
+        "t": "Your event, where people look first",
+        "d": "Stand out on the home screen with an in-app banner."
+      },
+      {
+        "t": "Your campaign, delivered directly",
+        "d": "Announce your campaign instantly with a push notification."
+      },
+      {
+        "t": "Beyond your followers",
+        "d": "Creative Instagram content made for your event."
+      },
+      {
+        "t": "People who meet show up",
+        "d": "People who see who’s going and match are more motivated to come."
+      }
+    ],
+    "banner_alt": "Featured event banner on the Bouncinn home screen",
+    "ig_live": "● LIVE",
+    "facts_weekly": "people bounced in to this week’s events",
+    "facts_top": "bounce-ins to {venue} events",
+    "facts_venues": "popular {city} venues in the app",
+    "facts_adult": "users, with selfie-verifiable profiles",
+    "venues_line": "Their events are on Bouncinn",
+    "trust_kicker": "Infrastructure",
+    "trust_title": "Secure, yours, ready to scale.",
+    "trust": [
+      {
+        "t": "Your database is yours alone",
+        "d": "Each venue’s guest data is private and never shared with other venues."
+      },
+      {
+        "t": "White-label use",
+        "d": "Use the panel with your own brand and your venue’s name."
+      },
+      {
+        "t": "Scalable infrastructure",
+        "d": "The same panel from a single venue to multi-venue groups."
+      }
+    ],
+    "faq_kicker": "FAQ",
+    "faq_kicker2": "Business",
+    "faq_title": "What venues and brands ask",
+    "faq_sub": "Short answers about Bouncinn Business",
+    "faq_intro_title": "Let’s talk about your next night.",
+    "faq_intro_text": "Tell us about your venue or event and we’ll set up the panel and your first campaign together.",
+    "faq_user_link": "Bouncinn for users",
+    "faq": [
+      {
+        "q": "What is Bouncinn Business?",
+        "a": "Bouncinn Business is a CRM and campaign panel for venues and promoters. You manage the guest list, check-ins, PR performance and campaigns in one place, and your campaigns reach people in the Bouncinn app who are going out that night."
+      },
+      {
+        "q": "What can I track in a nightclub CRM?",
+        "a": "Total guests, check-ins, people who saved your venue, subscribers, age split, first-time and returning guests and no-shows all show in the panel. You can follow weekly guest traffic and the latest check-ins live, and export the report."
+      },
+      {
+        "q": "How do brand campaigns work?",
+        "a": "A brand or venue creates an offer in the Bouncinn panel tied to a specific event or venue, for example a free signature cocktail at a cocktail bar. The offer appears in targeted users’ apps, they redeem it at the venue by scanning a QR code, and the panel shows live how many received it and how many used it."
+      },
+      {
+        "q": "Who can I send push notifications to?",
+        "a": "You send push notifications to an audience you pick from venue and event data; the goal is reaching the right people, not more people. Before sending, you see how the notification will look on iOS and Android in a live preview."
+      },
+      {
+        "q": "Does Bouncinn sell tickets?",
+        "a": "No, Bouncinn doesn’t sell tickets; your tickets stay on your own ticketing channel. But you can grow your sales by running your campaigns on Bouncinn: banners, push notifications, discount codes and brand campaigns put your event in front of people going out that night."
+      },
+      {
+        "q": "Is my data safe?",
+        "a": "Each venue’s database is private and never shared with other venues. You can also use the panel white-label, with your own brand."
+      },
+      {
+        "q": "How do I get started with Bouncinn Business?",
+        "a": "Just email partnership@bouncinn.com with your venue or event. We set up the panel and campaigns together for your venue."
+      }
+    ]
   },
   "DeleteAccount": {
     "title": "Delete your account",

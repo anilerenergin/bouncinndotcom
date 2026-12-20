@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { SiteShell } from '@/components/SiteShell';
 import { AppFeatures } from '@/components/home/AppFeatures';
@@ -10,7 +11,31 @@ import { VenueCard } from '@/components/site/VenueCard';
 import { WeekCalendar } from '@/components/site/WeekCalendar';
 import { CitySelector } from '@/components/home/CitySelector';
 import { DEFAULT_CITY_ID, getAvailableCities, getDiscoverData } from '@/lib/discover';
+import { FaqSection } from '@/components/site/FaqSection';
 import { localizedPath } from '@/lib/site';
+import {
+  OG_LOCALE,
+  ORGANIZATION_ID,
+  SITE_URL,
+  absoluteUrl,
+  alternatesFor,
+  faqJsonLd,
+  jsonLdHtml,
+  organizationJsonLd,
+  type FaqItem,
+} from '@/lib/seo';
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: 'Home' });
+  const url = absoluteUrl(locale, '/');
+  return {
+    title: { absolute: t('meta_title') },
+    description: t('meta_description'),
+    alternates: alternatesFor(locale, '/'),
+    openGraph: { title: t('meta_title'), description: t('meta_description'), url, type: 'website', locale: OG_LOCALE[locale] },
+  };
+}
 
 export default async function HomePage({
   params,
@@ -31,6 +56,27 @@ export default async function HomePage({
   ]);
 
   const download = localizedPath(locale, '/download');
+  const faq = t.raw('faq') as FaqItem[];
+  const jsonLd = [
+    organizationJsonLd(t('org_description')),
+    {
+      '@context': 'https://schema.org',
+      '@type': 'MobileApplication',
+      '@id': `${SITE_URL}/#app`,
+      name: 'Bouncinn',
+      description: t('app_description'),
+      operatingSystem: 'iOS, Android',
+      applicationCategory: 'LifestyleApplication',
+      contentRating: '18+',
+      inLanguage: ['tr', 'en'],
+      url: absoluteUrl(locale, '/download'),
+      installUrl: ['https://apps.apple.com/tr/app/bouncinn/id6759291367', 'https://play.google.com/store/apps/details?id=com.bouncinn.app'],
+      publisher: { '@id': ORGANIZATION_ID },
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'TRY' },
+      areaServed: { '@type': 'City', name: 'İstanbul' },
+    },
+    faqJsonLd(`${absoluteUrl(locale, '/')}#sss`, locale, faq),
+  ];
   const weekAhead = generatedAt + 7 * 24 * 3600_000;
   const thisWeek = events.filter((event) => new Date(event.startsAt).getTime() <= weekAhead);
   const weeklyCheckins = thisWeek.reduce((sum, event) => sum + event.checkins, 0);
@@ -41,6 +87,7 @@ export default async function HomePage({
 
   return (
     <SiteShell>
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(jsonLd)} />
       <HomeHero weeklyCheckins={weeklyCheckins} />
       <CitySelector cities={cities} activeId={city.id} label={t('choose_city')} />
       <LiveTicker events={events} />
@@ -97,6 +144,20 @@ export default async function HomePage({
       )}
 
       <AppFeatures />
+      <FaqSection
+        index="05"
+        kicker={t('faq_kicker')}
+        title={t('faq_title')}
+        subtitle={t('faq_sub')}
+        introTitle={t('faq_intro_title')}
+        introText={t('faq_intro_text')}
+        links={[
+          { href: 'mailto:support@bouncinn.com', label: 'support@bouncinn.com' },
+          { href: localizedPath(locale, '/business'), label: t('faq_business_link') },
+        ]}
+        items={faq}
+        deleteAccountHref={localizedPath(locale, '/delete-account')}
+      />
       <HomeClosing />
 
       <MobileStickyCta

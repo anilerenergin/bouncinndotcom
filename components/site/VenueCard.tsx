@@ -25,7 +25,7 @@ export function VenueCard({ venue, className }: { venue: DiscoverVenue; classNam
 
   return (
     <Link
-      href={localizedPath(locale, '/download')}
+      href={localizedPath(locale, `/venue/${venue.id}`)}
       className={cn(
         'group relative block aspect-[4/5] overflow-hidden rounded-[24px] bg-[#111] ring-1 ring-white/[0.07] transition duration-300 hover:ring-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF3332] sm:aspect-[4/3]',
         className,

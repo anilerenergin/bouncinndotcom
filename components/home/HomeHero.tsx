@@ -59,19 +59,19 @@ export function HomeHero({
           <div className="relative w-full max-w-[460px]">
             <PhoneFrame
               src="/images/app-home-v2.png"
-              alt="Bouncinn home"
+              alt={t('alt_home')}
               sizes="(max-width: 768px) 38vw, 200px"
               className="absolute left-0 top-12 w-[38%] opacity-50"
             />
             <PhoneFrame
               src="/images/app-event-v2.png"
-              alt="Bouncinn event detail"
+              alt={t('alt_event')}
               sizes="(max-width: 768px) 38vw, 200px"
               className="absolute right-0 top-12 w-[38%] opacity-50"
             />
             <PhoneFrame
               src="/images/app-social-v2.png"
-              alt="Bouncinn swipe"
+              alt={t('alt_match')}
               priority
               sizes="(max-width: 768px) 52vw, 260px"
               className="relative z-10 mx-auto w-[52%]"

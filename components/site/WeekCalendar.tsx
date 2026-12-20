@@ -57,12 +57,12 @@ export function WeekCalendar({ events, now }: { events: DiscoverEvent[]; now: nu
               {top.map((event) => (
                 <li key={event.id} className="border-b border-white/[0.08] last:border-0">
                   <Link
-                    href={localizedPath(locale, '/download')}
+                    href={localizedPath(locale, `/event/${event.id}`)}
                     className="group grid grid-cols-[2.75rem_2.75rem_minmax(0,1fr)_auto] items-center gap-3 py-3 sm:grid-cols-[3.25rem_3rem_minmax(0,1fr)_auto] sm:gap-4"
                   >
-                    <span className="text-[12px] tabular-nums text-white/60 sm:text-[13px]">
+                    <time dateTime={event.startsAt} className="text-[12px] tabular-nums text-white/60 sm:text-[13px]">
                       {formatTime(event.startsAt, locale)}
-                    </span>
+                    </time>
                     <span className="relative aspect-square overflow-hidden rounded-lg bg-white/5">
                       <CoverImage src={event.cover} alt="" />
                     </span>

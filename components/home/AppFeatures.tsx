@@ -3,10 +3,10 @@ import { PhoneFrame } from '@/components/site/PhoneFrame';
 import { Section, SectionHeader } from '@/components/site/Section';
 
 const FEATURES = [
-  { key: 'f1', src: '/images/app-social-v2.png', alt: 'Swipe' },
-  { key: 'f2', src: '/images/app-bounced-v2.jpg', alt: 'Who is going', ratio: '828 / 1792' },
-  { key: 'f3', src: '/images/app-home-v2.png', alt: 'Home' },
-  { key: 'f4', src: '/images/app-promo-v2.png', alt: 'QR code' },
+  { key: 'f1', src: '/images/app-social-v2.png', alt: 'alt_match' },
+  { key: 'f2', src: '/images/app-bounced-v2.jpg', alt: 'alt_who', ratio: '828 / 1792' },
+  { key: 'f3', src: '/images/app-home-v2.png', alt: 'alt_home' },
+  { key: 'f4', src: '/images/app-promo-v2.png', alt: 'alt_qr' },
 ] as Array<{ key: string; src: string; alt: string; ratio?: string }>;
 
 export function AppFeatures() {
@@ -25,7 +25,7 @@ export function AppFeatures() {
             <div className="flex h-[470px] items-center justify-center border-b border-white/[0.06] bg-[#151515] px-5">
               <PhoneFrame
                 src={feature.src}
-                alt={feature.alt}
+                alt={t(feature.alt)}
                 ratio={feature.ratio}
                 sizes="220px"
                 className="w-full max-w-[200px] transition duration-700 group-hover:-translate-y-2"

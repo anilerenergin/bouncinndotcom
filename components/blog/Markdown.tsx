@@ -19,6 +19,7 @@ export type TocItem = { id: string; text: string };
 export function slugify(text: string) {
   const map: Record<string, string> = { ç: 'c', ğ: 'g', ı: 'i', İ: 'i', ö: 'o', ş: 's', ü: 'u', â: 'a', î: 'i', û: 'u' };
   return text
+    .replace(/['’‘`]/g, '')
     .toLocaleLowerCase('tr')
     .replace(/[çğıİöşüâîû]/g, (ch) => map[ch] || ch)
     .normalize('NFKD')

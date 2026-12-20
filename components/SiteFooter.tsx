@@ -21,6 +21,7 @@ export function SiteFooter() {
     { href: '/business', label: t('tab_business') },
     { href: '/blog', label: t('tab_blog') },
     { href: '/download', label: t('download') },
+    { href: '/#sss', label: t('faq') },
     { href: '/contact', label: t('contact') },
     { href: '/legal', label: t('legal') },
     { href: '/delete-account', label: t('delete_account') },
@@ -38,6 +39,20 @@ export function SiteFooter() {
             <span className="text-[17px] font-black tracking-tight">BOUNCINN</span>
           </Link>
           <p className="mt-3 max-w-xs text-sm text-white/50">{t('tagline')}</p>
+          <p className="mt-4 text-[13px] leading-[1.8] text-white/45">
+            {[
+              ['contact_general', 'hello@bouncinn.com'],
+              ['contact_support', 'support@bouncinn.com'],
+              ['contact_partnership', 'partnership@bouncinn.com'],
+            ].map(([key, email]) => (
+              <span key={email} className="block">
+                {t(key)}:{' '}
+                <a href={`mailto:${email}`} className="transition-colors hover:text-white">
+                  {email}
+                </a>
+              </span>
+            ))}
+          </p>
           <div className="mt-5 flex gap-2">
             <a
               href="https://www.instagram.com/bouncinnapp"
@@ -59,7 +74,9 @@ export function SiteFooter() {
         <ul className="grid grid-cols-2 gap-x-6 gap-y-3 text-sm font-semibold text-white/60 sm:grid-cols-3 md:grid-cols-2">
           {links.map((link) => (
             <li key={link.href}>
-              <Link href={localizedPath(locale, link.href)} className="transition-colors hover:text-white">
+              <Link
+                href={link.href.startsWith('/#') ? `${localizedPath(locale, '/')}${link.href.slice(1)}` : localizedPath(locale, link.href)}
+                className="transition-colors hover:text-white">
                 {link.label}
               </Link>
             </li>

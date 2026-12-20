@@ -83,12 +83,16 @@
     "copied_short": "Kopiert",
     "copy_email": "Kopieren",
     "delete_account": "Konto löschen",
-    "tab_blog": "Blog"
+    "tab_blog": "Blog",
+    "faq": "FAQ",
+    "contact_general": "Allgemein",
+    "contact_support": "Support",
+    "contact_partnership": "Kooperationen"
   },
   "Home": {
     "hero_eyebrow": "Istanbul · Heute Nacht",
     "hero_title": "Lerne die Leute kennen, die zu deinem Event gehen",
-    "hero_sub": "Wähle dein Event, sieh, wer hingeht, und matche, bevor die Nacht beginnt.",
+    "hero_sub": "Egal, wohin du heute Abend in Istanbul gehst: Sieh, wer noch hingeht, bevor du ein Ticket kaufst. Matche mit Leuten auf demselben Event und startet gemeinsam in die Nacht.",
     "hero_cta": "App herunterladen",
     "hero_secondary": "Beliebte Events",
     "hero_live": "<b>{count}</b> Leute sind bei den Events dieser Woche dabei",
@@ -121,13 +125,13 @@
     "f2_title": "Sieh, wer hingeht",
     "f2_desc": "Sieh die Leute, die zu einem Event gehen, bevor du dein Ticket kaufst.",
     "f3_title": "Verpasse nicht, was heute Nacht läuft",
-    "f3_desc": "Istanbuls Events und Locations auf einem Bildschirm.",
+    "f3_desc": "Istanbuls Events und Locations auf einem Screen. Komm auf die Gästeliste.",
     "f4_title": "Exklusive Bouncinn-Vorteile",
-    "f4_desc": "Scanne deinen QR-Code und nutze Aktionen bei Events und Locations.",
+    "f4_desc": "Scanne deinen QR-Code für Aktionen in Partner-Locations. Alle sind 18+, Profile lassen sich per Selfie verifizieren.",
     "closing_title": "Geh nicht allein 🖤",
     "closing_sub": "Lass deine nächste Nacht mit deiner neuen Crew beginnen.",
     "business_teaser_title": "Du veranstaltest Events oder betreibst eine Location?",
-    "business_teaser_sub": "Erreiche mit Bouncinn Business mehr Menschen.",
+    "business_teaser_sub": "In-App-Hervorhebung, Push-Nachrichten, Rabattcodes und ein Gästelisten-Panel für Locations und Veranstalter.",
     "business_teaser_cta": "Bouncinn Business entdecken",
     "venue_type_nightclub": "Nachtclub",
     "venue_type_bar": "Bar",
@@ -139,29 +143,80 @@
     "be_first": "Sei als Erstes dabei",
     "live": "Live",
     "city": "Istanbul",
-    "choose_city": "Stadt wählen"
+    "choose_city": "Stadt wählen",
+    "meta_title": "Bouncinn: Lerne Leute auf deinem Event kennen | Istanbul",
+    "meta_description": "Sieh, wer in Istanbul zu Konzerten, Clubnächten und Festivals geht, bevor du ein Ticket kaufst, matche und geht zusammen hin. Kostenlos für iOS und Android.",
+    "alt_home": "Bouncinn-Startseite: beliebte Events in Istanbul",
+    "alt_event": "Bouncinn-Eventdetail: wer zum Event geht",
+    "alt_match": "Bouncinn-Match-Screen: Match mit jemandem, der zum selben Event geht",
+    "alt_who": "Liste der Leute, die zu einem Event gehen",
+    "alt_qr": "Bouncinn-QR-Vorteil in einer Partner-Location",
+    "faq_kicker": "FAQ",
+    "faq_title": "Häufige Fragen",
+    "faq_sub": "Was Leute am häufigsten über Bouncinn fragen",
+    "faq_intro_title": "Allein zum Konzert, zur Party oder zum Festival?",
+    "faq_intro_text": "Genau dafür gibt es Bouncinn. Unten findest du Antworten auf die häufigsten Fragen. Wenn deine nicht dabei ist, schreib uns.",
+    "faq_business_link": "Du betreibst eine Location oder Events?",
+    "org_description": "Bouncinn ist eine App, die Leute, die in Istanbul zum selben Event gehen, schon vor der Nacht zusammenbringt.",
+    "app_description": "Lerne Leute auf demselben Event kennen. Sieh, wer hingeht, bevor du ein Ticket kaufst, matche und geht zusammen hin. Konzerte, Clubnächte und Festivals in Istanbul.",
+    "faq": [
+      {
+        "q": "Was ist Bouncinn?",
+        "a": "Bouncinn ist eine App, mit der du Leute kennenlernst, die in Istanbul zum selben Event gehen, noch bevor die Nacht beginnt. Du wählst ein Event, siehst, wer hingeht, matchst und gehst zusammen hin. Im Fokus stehen Konzerte, Clubnächte, Techno-Partys und Festivals."
+      },
+      {
+        "q": "Wie lerne ich Leute kennen, die zum selben Event gehen?",
+        "a": "Auf Bouncinn wählst du ein Event und matchst mit anderen, die auch hingehen. Nach dem Match könnt ihr in der App chatten und gemeinsam planen."
+      },
+      {
+        "q": "Kann ich sehen, wer zu einem Event geht, bevor ich ein Ticket kaufe?",
+        "a": "Ja, Bouncinn zeigt dir, wer zu einem Event geht, bevor du dein Ticket kaufst. Lade die App herunter und öffne das Event, um die Leute zu sehen."
+      },
+      {
+        "q": "Ich gehe allein zu einem Konzert oder einer Party. Wie finde ich jemanden, der mitkommt?",
+        "a": "Öffne das Event auf Bouncinn und matche mit Leuten, die am selben Abend hingehen. So wartest du nicht allein an der Tür, sondern kommst mit jemandem, den du schon kennst, oder mit einer neuen Crew."
+      },
+      {
+        "q": "Ist Bouncinn kostenlos?",
+        "a": "Ja, der Download von Bouncinn ist kostenlos. Bouncinn Premium, Superlikes und Nachrichtenpakete sind optionale kostenpflichtige Extras; die Preise siehst du im App Store und bei Google Play."
+      },
+      {
+        "q": "Werden Profile verifiziert? Ist Bouncinn sicher?",
+        "a": "Du kannst dein Bouncinn-Profil per Selfie verifizieren; das Selfie wird nach dem Abgleich gelöscht, Gesichtsdaten werden nicht gespeichert. Die App ist nur für Personen ab 18, und du kannst jeden melden, der dich belästigt. Triff dich beim ersten Mal am besten direkt auf dem Event, an einem belebten Ort."
+      },
+      {
+        "q": "In welchen Städten, Locations und Events gibt es Bouncinn?",
+        "a": "Bouncinn ist derzeit in Istanbul aktiv. Events von Locations wie 74HALL, FLUX, Klein Phönix, nacht., THE END und Life Park sind in der App, und die Liste ändert sich jede Woche."
+      },
+      {
+        "q": "Kann ich über Bouncinn Tickets kaufen oder auf die Gästeliste kommen?",
+        "a": "Bouncinn verkauft keine Tickets; die kaufst du über den Ticketkanal des Events. In der App kannst du auf die Gästeliste kommen, Promo-Codes nutzen und bei Partner-Events und -Locations deinen QR-Code für exklusive Bouncinn-Vorteile scannen."
+      },
+      {
+        "q": "Was unterscheidet Bouncinn von Tinder, Radiate oder togodo?",
+        "a": "Auf Bouncinn matchst du mit Leuten, die zum selben Event oder in dieselbe Location gehen, während Apps wie Tinder nach Entfernung und Profil matchen. Radiate setzt weltweit auf Event-Chats und Community, Apps wie togodo und Eventle helfen allgemein, Begleitung für Events zu finden. Bouncinn konzentriert sich auf Istanbuls Nachtleben, Konzerte und Festivals und bietet Gästelisten, Promo-Codes und QR-Vorteile in derselben App."
+      },
+      {
+        "q": "Wie lösche ich mein Konto?",
+        "a": "Du kannst dein Konto in den Einstellungen der App oder unter bouncinn.com/delete-account löschen. Dein Profil verschwindet sofort, deine übrigen personenbezogenen Daten werden innerhalb von 30 Tagen gelöscht oder anonymisiert; ein Abo musst du separat im App Store oder bei Google Play kündigen."
+      },
+      {
+        "q": "Wie kann meine Location oder mein Event Bouncinn nutzen?",
+        "a": "Locations und Veranstalter können ihre Events mit Bouncinn Business über In-App-Banner, Push-Nachrichten, Rabattcodes und Instagram-Kampagnen hervorheben. Gästelisten, Check-ins und Kampagnendaten verfolgst du in einem Panel; schreib an partnership@bouncinn.com, um zu starten."
+      }
+    ]
   },
   "Business": {
-    "hero_eyebrow": "Bouncinn Business",
-    "hero_title": "Bring dein Event zu mehr Menschen und steigere deinen Umsatz.",
-    "hero_sub": "Verbreite deine Aktion über den Kanal, den Menschen bei der Eventsuche nutzen, und sieh die Ergebnisse im Report.",
-    "f1_title": "Dein Event, dort, wo zuerst geschaut wird",
-    "f1_desc": "Wir heben dein Event mit einem In-App-Banner hervor und steigern seine Bekanntheit.",
-    "f2_title": "Deine Kampagne kommt direkt an",
-    "f2_desc": "Informiere Kunden per Push-Benachrichtigung sofort über deine Kampagnen.",
-    "f3_title": "Wir erreichen das Publikum, das du nicht erreichst",
-    "f3_desc": "Mit kreativen Instagram-Inhalten für dein Event erreichen wir Menschen, die dir noch nicht folgen.",
-    "f4_title": "Wer sich kennenlernt, kauft Tickets",
-    "f4_desc": "Wer sieht, wer zu deinem Event geht, lernt sich kennen und ist motivierter hinzugehen. Mit kreativen Kampagnen wie Meet Alignment verstärken wir diesen Moment.",
-    "f5_title": "Dein ganzes Event in einem Panel.",
-    "f5_desc": "Verfolge Verkäufe, Gäste und Kampagnendaten im Bouncinn Business Panel.",
+    "hero_eyebrow": "Bouncinn Business · CRM & Analytics",
+    "hero_title": "Steuere deine Nacht aus einem Panel und gewinne neue Gäste.",
+    "hero_sub": "Gästeliste, Check-in, PR-Tracking und Kampagnen an einem Ort. Dazu erreichst du über die Bouncinn-App Leute, die dich noch nicht kennen, aber an diesem Abend ausgehen.",
     "closing_title": "Neue Freundschaften, neue Kunden.",
-    "closing_sub": "Lass uns dein nächstes Event gemeinsam planen.",
+    "closing_sub": "Lass uns deine nächste Nacht gemeinsam planen.",
     "banner_label": "Empfohlen",
     "push_app": "BOUNCINN",
     "push_now": "jetzt",
     "push_title": "Verpass diesen Samstag nicht 🔥",
-    "push_body": "Dein exklusiver 15 %-Bouncinn-Code ist bereit. Sichere dir dein Ticket.",
+    "push_body": "Dein exklusiver Bouncinn-Rabattcode über 15 % ist bereit.",
     "push_time": "21:41",
     "push_date": "Freitag, 27. November",
     "ig_handle": "bouncinn",
@@ -169,10 +224,6 @@
     "ig_sponsored": "Gesponsert",
     "goers_title": "Gehen hin",
     "goers_more": "+{count} weitere",
-    "steps_title": "So arbeiten wir",
-    "step1": "Wir vereinbaren einen Termin und hören uns dein Event und deine Ziele an.",
-    "step2": "Wir setzen eine Kampagne aus Bannern, Push-Nachrichten und Instagram-Inhalten auf.",
-    "step3": "Wir verfolgen Verkaufs- und Gästedaten gemeinsam im Panel.",
     "city": "Istanbul",
     "tab_home": "Start",
     "tab_discover": "Entdecken",
@@ -186,7 +237,377 @@
     "banner_title": "Dein Event, genau hier",
     "bounced_title": "Heute Nacht Bounced",
     "match": "It's a Match!",
-    "match_sub": "Ihr geht zum selben Event"
+    "match_sub": "Ihr geht zum selben Event",
+    "meta_title": "Bouncinn Business | CRM- und Kampagnen-Panel für Clubs",
+    "meta_description": "Gästeliste, Check-in, PR-Tracking, Push-Nachrichten und QR-Markenkampagnen in einem Panel. Bouncinn Business für Locations und Veranstalter in Istanbul.",
+    "schema_description": "CRM- und Kampagnen-Panel für Locations und Veranstalter: Analyse-Dashboard, Gästeliste und Check-in, PR-Performance, gezielte Push-Nachrichten und QR-Markenkampagnen. Kampagnen erreichen Nutzer der Bouncinn-App.",
+    "schema_features": [
+      "Analyse-Dashboard: Gäste, Check-ins, Favoriten, Abonnenten, Altersverteilung, Erst- und Stammgäste, No-Shows",
+      "Gästeliste und Check-in, Kapazität und Ankunftsquote",
+      "PR-Management: Conversion von Einladung zu Check-in",
+      "Gezielte Push-Kampagnen mit Live-Vorschau",
+      "QR-Markenkampagnen für ein Event oder eine Location",
+      "In-App-Banner und Instagram-Kampagnen",
+      "Eigene, nicht geteilte Datenbank pro Location; White-Label-Nutzung"
+    ],
+    "hero_brand_link": "Markenkampagnen",
+    "demo": "Beispielansicht des Panels",
+    "demo_preview": "Beispielansicht · Live-Vorschau",
+    "days": [
+      "Mo",
+      "Di",
+      "Mi",
+      "Do",
+      "Fr",
+      "Sa",
+      "So"
+    ],
+    "panel": {
+      "overview": "Übersicht",
+      "overview_sub": "Was diese Woche in deiner Location passiert",
+      "download": "↓ Bericht laden",
+      "guests": "Gäste",
+      "guests_sub": "Listenanfragen",
+      "checkin": "Check-ins",
+      "checkin_sub": "heute da",
+      "fav": "Favoriten",
+      "fav_sub": "haben gespeichert",
+      "subs": "Abonnenten",
+      "subs_sub": "aktiv",
+      "traffic": "Gästeverkehr",
+      "traffic_sub": "Check-ins der letzten 7 Tage",
+      "traffic_sub2": "Letzte 7 Tage · Check-ins pro Tag",
+      "top_age": "Top-Alter",
+      "first": "Erstmals",
+      "repeat": "Wieder da",
+      "repeat_short": "Wieder da",
+      "noshow": "No-Show",
+      "analytics": "Analyse",
+      "gl_title": "Gästeliste",
+      "gl_sub": "Eventliste und Check-ins",
+      "gl_add": "+ Gast hinzufügen",
+      "total": "Gesamt",
+      "capacity": "Kapazität 3.000",
+      "arrival": "73 % da",
+      "invited": "Eingeladen",
+      "pending_arrival": "erwartet",
+      "noshow_rate": "12,5 %",
+      "col_guest": "Gast",
+      "col_status": "Status",
+      "col_pr": "PR",
+      "col_req": "Anfrage",
+      "st_came": "DA",
+      "st_wait": "OFFEN",
+      "st_ok": "BESTÄTIGT",
+      "ago_now": "gerade",
+      "ago_2": "2 Min.",
+      "ago_5": "5 Min.",
+      "pr_title": "PR-Management",
+      "pr_team": "PR-Team",
+      "pr_team_sub": "Team verwalten, Performance verfolgen",
+      "pr_count": "PR",
+      "pr_count_sub": "aktives Netzwerk",
+      "pr_pending": "Offen",
+      "pr_pending_sub": "neue Anfragen",
+      "pr_avg": "Ø Conversion",
+      "pr_avg_sub": "Einladung zu Check-in",
+      "col_conv": "Einladung → Check-in",
+      "col_rate": "Gäste",
+      "push_tab": "Push-Kampagne",
+      "new_campaign": "Neue Kampagne",
+      "f_title": "Titel",
+      "f_desc": "Text",
+      "f_aud": "Zielgruppe",
+      "f_tap": "Beim Tippen",
+      "aud_chips": [
+        "In den letzten 30 Tagen da",
+        "Techno",
+        "25-34",
+        "Favorisiert"
+      ],
+      "tap_value": "Location-Profil öffnen ▾",
+      "lock_date": "Freitag, 27. November"
+    },
+    "problem": "Eine Location zu führen ist harte Arbeit. Die Liste ist hier, die Tür dort, die Kampagne ganz woanders, und genau <em>da geht Geld verloren.</em>",
+    "problems": [
+      {
+        "t": "Liste in WhatsApp, Check-in auf Papier",
+        "d": "Am Ende der Nacht weiß niemand, wer kam und wer nicht."
+      },
+      {
+        "t": "Das PR-Team führt sein eigenes Notizbuch",
+        "d": "Wer wie viele Leute brachte und wer wirklich drin war, lässt sich nicht messen."
+      },
+      {
+        "t": "Kampagnen erreichen immer dieselben Leute",
+        "d": "Du erreichst die, die dir schon folgen, aber keine neuen."
+      }
+    ],
+    "flow_kicker": "So funktioniert’s",
+    "flow_title": "Vor, während und nach der Nacht.",
+    "flow_sub": "Bouncinn Business in jeder Phase",
+    "phases": [
+      {
+        "label": "Vor der Nacht",
+        "tag": "Publikum aufbauen",
+        "title": "Die richtigen Leute erreichen",
+        "desc": "Hebe dein Event in der App hervor, sende gezielte Pushs, starte eine Markenkampagne.",
+        "items": [
+          [
+            "In-App-Banner",
+            "Reichweite"
+          ],
+          [
+            "Gezielter Push",
+            "Reichweite"
+          ],
+          [
+            "Instagram-Kampagne",
+            "Reichweite"
+          ],
+          [
+            "Gästelisten-Anfragen",
+            "CRM"
+          ]
+        ]
+      },
+      {
+        "label": "Während der Nacht",
+        "tag": "Tür steuern",
+        "title": "Sieh, wer an der Tür ist",
+        "desc": "Check-ins laufen live ein, QR-Kampagnen werden vor Ort eingelöst.",
+        "items": [
+          [
+            "Live-Check-in-Feed",
+            "CRM"
+          ],
+          [
+            "Kapazität und Ankunftsquote",
+            "CRM"
+          ],
+          [
+            "QR-Markenangebot",
+            "Kampagne"
+          ],
+          [
+            "Einlass pro PR",
+            "CRM"
+          ]
+        ]
+      },
+      {
+        "label": "Nach der Nacht",
+        "tag": "Messen, zurückholen",
+        "title": "Wer kam, wer kommt wieder?",
+        "desc": "Lade den Bericht, sieh Stammgäste und No-Shows, plane die nächste Nacht.",
+        "items": [
+          [
+            "Alters- und Besuchsverteilung",
+            "Analyse"
+          ],
+          [
+            "Erstmals / wieder da",
+            "Analyse"
+          ],
+          [
+            "PR-Conversion",
+            "Analyse"
+          ],
+          [
+            "Kampagnenbericht",
+            "Kampagne"
+          ]
+        ]
+      }
+    ],
+    "crm_kicker": "CRM",
+    "crm_title": "Alle Daten deiner Location in einem Panel.",
+    "crm_sub": "Vier Module, ein Login",
+    "modules": {
+      "a": {
+        "kicker": "Analyse",
+        "title": "Jetzt weißt du, wer zu dir kommt.",
+        "sub": "Live-Daten fürs Wachstum",
+        "items": [
+          "Gäste, Check-ins, Favoriten und Abonnenten",
+          "Altersverteilung, Erst- und Stammgäste",
+          "Wöchentlicher Verkehr und No-Show-Quote",
+          "Ein Screen für Promotion-, Preis- und Kapazitätsentscheidungen"
+        ]
+      },
+      "b": {
+        "kicker": "Gästemanagement",
+        "title": "Liste und Tür an einem Ort.",
+        "sub": "Smarte Gästeliste und Check-in",
+        "text": "Anfragen aus deinen PR-Kanälen landen in einer Liste. Du bestätigst, an der Tür wird eingecheckt, und am Ende der Nacht ist klar, wer kam und wer nicht."
+      },
+      "c": {
+        "kicker": "PR-Management",
+        "title": "Welche PR bringt wirklich Gäste?",
+        "sub": "Live-PR-Analyse",
+        "text": "Du siehst für jede PR, wen sie eingeladen hat und wer wirklich durch die Tür kam. Dein PR-Budget verteilst du nach Conversion, nicht nach Gefühl."
+      },
+      "d": {
+        "kicker": "Gezielter Push",
+        "title": "Nicht mehr Leute, sondern die richtigen.",
+        "sub": "Kampagnen direkt an Nutzer",
+        "text": "Wähle deine Zielgruppe nach Location- und Eventdaten, schreib die Nachricht, prüf die Vorschau und sende. Wer tippt, landet direkt auf deinem Location-Profil."
+      }
+    },
+    "brand_kicker": "Markenkampagnen",
+    "brand_eyebrow": "Promotion Engine",
+    "brand_title": "Deine Marke, mitten in der Nacht.",
+    "brand_text": "Getränkemarke, Sponsor oder die Location selbst: Du erstellst ein Angebot, es landet auf den Handys der Leute, die an dem Abend ausgehen, und sie lösen es vor Ort per QR-Code ein. Wie viele es erhalten und wie viele es genutzt haben, siehst du live im Panel.",
+    "parties": [
+      {
+        "who": "Marke",
+        "title": "Messbare Sichtbarkeit",
+        "text": "Die richtige Nacht, das richtige Publikum. Du weißt, wie viele es wirklich genutzt haben."
+      },
+      {
+        "who": "Location",
+        "title": "Mehrwert für Gäste",
+        "text": "Ein Grund mehr zu kommen. Die Kampagne hängt an der Nacht, der Andrang an der Tür steigt."
+      },
+      {
+        "who": "Nutzer",
+        "title": "Ein Vorteil nur auf Bouncinn",
+        "text": "Sieht Angebote wie „Signature-Cocktail gratis bis 28. Februar“ in der App und löst sie vor Ort per QR ein."
+      }
+    ],
+    "steps": [
+      {
+        "label": "Erstellen",
+        "title": "Angebot im Panel anlegen",
+        "text": "Was es gibt, in welcher Location, zu welchem Event und bis wann."
+      },
+      {
+        "label": "Zielen",
+        "title": "Zielgruppe wählen",
+        "text": "Wer an dem Abend hingeht, wer die Location gespeichert hat, Alter oder Musikrichtung."
+      },
+      {
+        "label": "Einlösen",
+        "title": "Nutzer scannen den QR vor Ort",
+        "text": "Das Angebot erscheint in der App und wird an Kasse oder Bar per QR eingelöst."
+      },
+      {
+        "label": "Messen",
+        "title": "Ergebnisse live sehen",
+        "text": "Gesendet, gesehen, eingelöst. Bericht nach Kampagnenende."
+      }
+    ],
+    "mock": {
+      "offer": "Angebot",
+      "offer_value": "Signature-Cocktail gratis",
+      "date_short": "28. Feb",
+      "start": "+ Kampagne starten",
+      "aud_chips": [
+        "Geht zu diesem Event",
+        "25-34",
+        "Techno",
+        "Location gespeichert"
+      ],
+      "reach": "Geschätzte Reichweite",
+      "reach_value": "4.800 Personen",
+      "detail": "Details",
+      "last_day": "Gültig bis",
+      "last_day_value": "28. Februar 2026",
+      "scan": "Scannen und einlösen",
+      "active": "Aktive Kampagnen",
+      "sent": "Gesendet",
+      "sent_value": "254,8 Tsd.",
+      "used": "Eingelöst",
+      "used_value": "41.294"
+    },
+    "usecases_label": "Beispiele",
+    "usecases": [
+      "🍸 Erster Drink von einer Getränkemarke",
+      "🎧 Gesponserte Nacht, Marken-Einlass",
+      "⏰ Freier Eintritt vor 1 Uhr",
+      "👯 Bring eine Freundin mit, zweiter Eintritt günstiger"
+    ],
+    "reach_kicker": "Reichweite",
+    "reach_title": "Erreiche Leute, die dich noch nicht kennen.",
+    "reach_sub": "Ein CRM verwaltet deine Gäste; Bouncinn bringt neue",
+    "reach_cards": [
+      {
+        "t": "Dein Event, wo zuerst geschaut wird",
+        "d": "Mit einem In-App-Banner auf der Startseite auffallen."
+      },
+      {
+        "t": "Deine Kampagne, direkt zugestellt",
+        "d": "Kündige deine Kampagne sofort per Push an."
+      },
+      {
+        "t": "Über deine Follower hinaus",
+        "d": "Kreative Instagram-Inhalte speziell für dein Event."
+      },
+      {
+        "t": "Wer sich kennenlernt, kommt",
+        "d": "Wer sieht, wer hingeht, und matcht, ist motivierter zu kommen."
+      }
+    ],
+    "banner_alt": "Hervorgehobenes Event-Banner auf der Bouncinn-Startseite",
+    "ig_live": "● LIVE",
+    "facts_weekly": "Leute haben sich für Events dieser Woche eingebounct",
+    "facts_top": "Bounce-ins zu Events im {venue}",
+    "facts_venues": "beliebte Locations in {city} in der App",
+    "facts_adult": "Nutzer, Profile per Selfie verifizierbar",
+    "venues_line": "Ihre Events sind auf Bouncinn",
+    "trust_kicker": "Infrastruktur",
+    "trust_title": "Sicher, deins, bereit zu wachsen.",
+    "trust": [
+      {
+        "t": "Die Datenbank gehört nur dir",
+        "d": "Die Gästedaten jeder Location sind privat und werden nicht mit anderen geteilt."
+      },
+      {
+        "t": "White-Label-Nutzung",
+        "d": "Nutze das Panel mit deiner eigenen Marke und dem Namen deiner Location."
+      },
+      {
+        "t": "Skalierbare Infrastruktur",
+        "d": "Dasselbe Panel von der einzelnen Location bis zur Gruppe."
+      }
+    ],
+    "faq_kicker": "FAQ",
+    "faq_kicker2": "Business",
+    "faq_title": "Was Locations und Marken fragen",
+    "faq_sub": "Kurze Antworten zu Bouncinn Business",
+    "faq_intro_title": "Lass uns über deine nächste Nacht reden.",
+    "faq_intro_text": "Erzähl uns von deiner Location oder deinem Event, und wir richten Panel und erste Kampagne gemeinsam ein.",
+    "faq_user_link": "Bouncinn für Nutzer",
+    "faq": [
+      {
+        "q": "Was ist Bouncinn Business?",
+        "a": "Bouncinn Business ist ein CRM- und Kampagnen-Panel für Locations und Veranstalter. Gästeliste, Check-ins, PR-Performance und Kampagnen steuerst du an einem Ort, und deine Kampagnen erreichen in der Bouncinn-App Leute, die an dem Abend ausgehen."
+      },
+      {
+        "q": "Was kann ich in einem Club-CRM verfolgen?",
+        "a": "Gäste gesamt, Check-ins, Leute, die deine Location gespeichert haben, Abonnenten, Altersverteilung, Erst- und Stammgäste sowie No-Shows stehen im Panel. Den wöchentlichen Gästeverkehr und die letzten Check-ins siehst du live und kannst den Bericht exportieren."
+      },
+      {
+        "q": "Wie funktionieren Markenkampagnen?",
+        "a": "Eine Marke oder Location erstellt im Bouncinn-Panel ein Angebot für ein bestimmtes Event oder eine Location, zum Beispiel einen Gratis-Signature-Cocktail in einer Cocktailbar. Das Angebot erscheint in der App der Zielgruppe, die Nutzer lösen es vor Ort per QR-Code ein, und das Panel zeigt live, wie viele es erhalten und genutzt haben."
+      },
+      {
+        "q": "An wen kann ich Push-Nachrichten senden?",
+        "a": "Du sendest Pushs an eine Zielgruppe, die du nach Location- und Eventdaten auswählst; es geht um die richtigen Leute, nicht um mehr Leute. Vor dem Senden siehst du in einer Live-Vorschau, wie die Nachricht auf iOS und Android aussieht."
+      },
+      {
+        "q": "Verkauft Bouncinn Tickets?",
+        "a": "Nein, Bouncinn verkauft keine Tickets; deine Tickets bleiben in deinem eigenen Verkaufskanal. Aber mit Kampagnen auf Bouncinn kannst du deine Verkäufe steigern: Banner, Push-Nachrichten, Rabattcodes und Markenkampagnen bringen dein Event zu Leuten, die an dem Abend ausgehen."
+      },
+      {
+        "q": "Sind meine Daten sicher?",
+        "a": "Die Datenbank jeder Location ist privat und wird nicht mit anderen Locations geteilt. Du kannst das Panel auch als White-Label mit deiner eigenen Marke nutzen."
+      },
+      {
+        "q": "Wie starte ich mit Bouncinn Business?",
+        "a": "Schreib einfach an partnership@bouncinn.com und erzähl uns von deiner Location oder deinem Event. Panel und Kampagnen richten wir gemeinsam für deine Location ein."
+      }
+    ]
   },
   "DeleteAccount": {
     "title": "Konto löschen",

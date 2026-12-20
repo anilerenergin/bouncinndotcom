@@ -5,7 +5,7 @@ import { FadeInSection } from '@/components/ui/FadeInSection';
 import { motion } from 'framer-motion';
 import { AppStoreLink } from '@/components/ui/AppStoreLink';
 
-const APP_STORE_URL = 'https://apps.apple.com/us/app/bouncinn/id6759291367';
+const APP_STORE_URL = 'https://apps.apple.com/tr/app/bouncinn/id6759291367';
 const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.bouncinn.app';
 
 export function HeroSection() {

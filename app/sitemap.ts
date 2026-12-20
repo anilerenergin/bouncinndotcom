@@ -20,12 +20,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
   }));
 
-  const posts = (await getAllBlogSlugs()).map((post) => ({
-    url: `${SITE}${localizedPath(post.locale, `/blog/${post.slug}`)}`,
-    lastModified: new Date(post.updated_at),
-    changeFrequency: 'monthly' as const,
-    priority: 0.6,
-  }));
+  const all = await getAllBlogSlugs();
+  const postUrl = (post: { locale: string; slug: string }) => `${SITE}${localizedPath(post.locale, `/blog/${post.slug}`)}`;
+  const posts = all.map((post) => {
+    const versions = all.filter((p) => p.translation_group && p.translation_group === post.translation_group);
+    return {
+      url: postUrl(post),
+      lastModified: new Date(post.updated_at),
+      changeFrequency: 'monthly' as const,
+      priority: 0.6,
+      ...(versions.length > 1 ? { alternates: { languages: Object.fromEntries(versions.map((v) => [v.locale, postUrl(v)])) } } : {}),
+    };
+  });
 
   return [...pages, ...posts];
 }
