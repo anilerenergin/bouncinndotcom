@@ -107,7 +107,14 @@ export default async function BusinessPage({ params }: Props) {
   const weekly = discover
     ? discover.events.filter((e) => new Date(e.startsAt).getTime() <= weekAhead).reduce((sum, e) => sum + e.checkins, 0)
     : 0;
-  const venues = discover ? [...discover.venues].sort((a, b) => b.checkins - a.checkins).slice(0, 6) : [];
+  // Venues we don't show by name on the Business page.
+  const HIDDEN_VENUES = /klein\s*ph[öo]nix/i;
+  const venues = discover
+    ? [...discover.venues]
+        .filter((v) => !HIDDEN_VENUES.test(v.name))
+        .sort((a, b) => b.checkins - a.checkins)
+        .slice(0, 6)
+    : [];
   const top = venues[0];
 
   const pageUrl = absoluteUrl(locale, '/business');
