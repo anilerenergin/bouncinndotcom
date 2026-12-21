@@ -158,7 +158,7 @@ export default async function BlogPostPage({ params }: Props) {
           {otherVersions.map((v) => (
             <Link
               key={v.locale}
-              href={blogPath(v.locale, v.slug)}
+              href={`/${v.locale}/blog/${v.slug}`}
               hrefLang={v.locale}
               lang={v.locale}
               className="ml-1 rounded-full border border-white/15 px-3 py-1 text-[12px] font-semibold text-white/80 transition hover:border-white/40 hover:text-white"
