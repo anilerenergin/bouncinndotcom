@@ -97,7 +97,6 @@ export default async function BusinessPage({ params }: Props) {
   const parties = t.raw('parties') as Party[];
   const steps = t.raw('steps') as Step[];
   const mock = t.raw('mock') as Record<string, string> & { aud_chips: string[] };
-  const usecases = t.raw('usecases') as string[];
   const reach = t.raw('reach_cards') as Card[];
   const trust = t.raw('trust') as Card[];
   const faq = t.raw('faq') as FaqItem[];
@@ -360,14 +359,6 @@ export default async function BusinessPage({ params }: Props) {
                 ))}
               </div>
 
-              <div className={s.usecases}>
-                <span className={s.eyebrow}>{t('usecases_label')}</span>
-                {usecases.map((u) => (
-                  <span key={u} className={s.u}>
-                    {u}
-                  </span>
-                ))}
-              </div>
             </div>
           </div>
         </section>
