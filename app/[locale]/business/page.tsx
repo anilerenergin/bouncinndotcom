@@ -116,6 +116,9 @@ export default async function BusinessPage({ params }: Props) {
         .slice(0, 6)
     : [];
   const top = venues[0];
+  // Venue names shown in the "Etkinlikleri Bouncinn'de" strip, in this order.
+  const FEATURED_VENUES = ['74HALL', 'FLUX', 'nacht.', 'THE END', 'DUNIA'];
+  const venueKey = (name: string) => name.toLowerCase().replace(/[^a-z0-9]/g, '');
 
   const pageUrl = absoluteUrl(locale, '/business');
   const jsonLd = [
@@ -459,11 +462,16 @@ export default async function BusinessPage({ params }: Props) {
               </div>
               <div className={s['venues-line']}>
                 <span className={s.eyebrow}>{t('venues_line')}</span>
-                {venues.map((v) => (
-                  <Link key={v.id} href={localizedPath(locale, `/venue/${v.id}`)}>
-                    <b>{v.name}</b>
-                  </Link>
-                ))}
+                {FEATURED_VENUES.map((name) => {
+                  const match = discover?.venues.find((v) => venueKey(v.name) === venueKey(name));
+                  return match ? (
+                    <Link key={name} href={localizedPath(locale, `/venue/${match.id}`)}>
+                      <b>{name}</b>
+                    </Link>
+                  ) : (
+                    <b key={name}>{name}</b>
+                  );
+                })}
               </div>
             </div>
           </section>
