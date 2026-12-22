@@ -62,7 +62,7 @@ export function FeaturedBlogCard({
         <span className="text-[11px] font-medium uppercase tracking-[0.12em] text-white/45">
           {kicker} · {categoryLabel(post.category, locale)}
         </span>
-        <h2 className="mt-4 text-[30px] font-extrabold leading-[0.98] tracking-[-0.04em] text-white md:text-[44px]">{post.title}</h2>
+        <h2 className="mt-4 text-[30px] font-extrabold leading-[1.06] tracking-[-0.04em] text-white md:text-[44px]">{post.title}</h2>
         {post.excerpt && <p className="mt-4 text-[17px] leading-relaxed text-white/55">{post.excerpt}</p>}
         <div className={cn('flex items-center gap-2.5 pt-6 text-[13px] text-white/50', 'mt-auto')}>
           <span className="flex items-center gap-2 font-semibold text-white/75">
