@@ -76,7 +76,7 @@ export default async function BlogIndexPage({ params, searchParams }: Props) {
         <div className="mx-auto grid w-full max-w-7xl items-end gap-8 px-4 pb-12 pt-8 md:grid-cols-[1.2fr_0.8fr] md:gap-12 md:px-8 md:pb-14 md:pt-20">
           <div>
             <Mono>{t('kicker')}</Mono>
-            <h1 className="mt-5 max-w-[13ch] text-[46px] font-extrabold leading-[0.92] tracking-[-0.05em] text-white sm:text-[68px] lg:text-[92px]">
+            <h1 className="mt-5 max-w-[13ch] text-[46px] font-extrabold leading-[1.04] tracking-[-0.05em] text-white sm:text-[68px] lg:text-[92px]">
               {t('title')}
             </h1>
           </div>
