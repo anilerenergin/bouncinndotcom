@@ -12,7 +12,7 @@
 
   .bhero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
   .bhero .grid{display:grid;grid-template-columns:1fr 1.1fr;align-items:center;gap:64px;padding-top:80px;padding-bottom:80px}
-  .bhero h1{margin-top:24px;max-width:15ch;font-size:72px;font-weight:800;line-height:.95;letter-spacing:-.05em}
+  .bhero h1{margin-top:24px;max-width:15ch;font-size:72px;font-weight:800;line-height:1.04;letter-spacing:-.05em}
   .bhero p.lead{margin-top:24px;max-width:31rem;font-size:19px;line-height:1.6;color:rgba(255,255,255,.6)}
   .mailbtn{display:inline-flex;align-items:center;gap:10px;height:56px;border-radius:999px;background:var(--red);padding:0 24px;font-size:15px;font-weight:700}
   .mailbtn:hover{background:#ff4847}
@@ -92,7 +92,7 @@
   .feat.rev{grid-template-columns:1.15fr 1fr}
   .feat.rev .t{order:2;justify-self:end}
   .feat.rev .v{order:1}
-  .feat h3{margin-top:16px;font-size:44px;font-weight:800;line-height:.98;letter-spacing:-.04em}
+  .feat h3{margin-top:16px;font-size:44px;font-weight:800;line-height:1.06;letter-spacing:-.04em}
   .feat .sub{margin-top:12px;font-size:15px;font-weight:600;color:var(--red)}
   .feat p{margin-top:16px;font-size:17px;line-height:1.65;color:var(--muted)}
   .feat ul{margin-top:18px;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:15px;color:rgba(255,255,255,.75)}
@@ -125,7 +125,7 @@
   /* MARKA KAMPANYALARI */
   .brand{border-radius:28px;background:#101010;box-shadow:0 0 0 1px var(--line);overflow:hidden}
   .brand .top{display:grid;grid-template-columns:1fr 1fr;gap:48px;padding:56px;align-items:center}
-  .brand h2{margin-top:16px;font-size:64px;font-weight:800;line-height:.92;letter-spacing:-.05em}
+  .brand h2{margin-top:16px;font-size:64px;font-weight:800;line-height:1.04;letter-spacing:-.05em}
   .brand .top p{margin-top:18px;font-size:17px;line-height:1.65;color:rgba(255,255,255,.6)}
   .tri{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:12px}
   .tri .who{border-radius:20px;background:#151515;box-shadow:0 0 0 1px rgba(255,255,255,.07);padding:18px}
@@ -203,7 +203,7 @@
   @media(max-width:900px){.trust{grid-template-columns:1fr}}
 
   .close{border-top:1px solid var(--line);padding-top:96px}
-  .close h2{margin-top:24px;max-width:14ch;font-size:96px;font-weight:800;line-height:.92;letter-spacing:-.05em}
+  .close h2{margin-top:24px;max-width:14ch;font-size:96px;font-weight:800;line-height:1.04;letter-spacing:-.05em}
   .close .row{margin-top:40px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
   .close p{max-width:24rem;font-size:18px;line-height:1.6;color:rgba(255,255,255,.6)}
   @media(max-width:900px){.close h2{font-size:48px}}
