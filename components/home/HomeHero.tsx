@@ -18,7 +18,7 @@ export function HomeHero({
     <section className="relative overflow-hidden border-b border-white/[0.08]">
       <div className="relative mx-auto grid w-full max-w-7xl gap-12 px-4 pt-8 md:grid-cols-[1.15fr_0.85fr] md:gap-6 md:px-8 md:pt-20">
         <div className="md:pb-20">
-          <h1 className="max-w-[12ch] text-[46px] font-extrabold leading-[0.92] tracking-[-0.05em] text-white sm:text-[68px] lg:text-[92px]">
+          <h1 className="max-w-[12ch] text-[46px] font-extrabold leading-[1.04] tracking-[-0.05em] text-white sm:text-[68px] lg:text-[92px]">
             {t('hero_title')}
           </h1>
           <p className="mt-6 max-w-[26rem] text-[17px] leading-relaxed text-white/60 md:text-[19px]">{t('hero_sub')}</p>
