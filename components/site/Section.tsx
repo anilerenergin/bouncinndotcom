@@ -63,7 +63,7 @@ export function SectionHeader({
           </Link>
         )}
       </div>
-      <h2 className="mt-3 text-[32px] font-extrabold leading-[0.95] tracking-[-0.04em] text-white md:text-[52px]">{title}</h2>
+      <h2 className="mt-3 text-[32px] font-extrabold leading-[1.06] tracking-[-0.04em] text-white md:text-[52px]">{title}</h2>
       {subtitle && <p className="mt-2.5 text-[15px] text-white/50">{subtitle}</p>}
     </header>
   );
