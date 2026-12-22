@@ -19,7 +19,7 @@ export function HomeClosing() {
       <div className="relative grid overflow-hidden rounded-[28px] bg-[#101010] ring-1 ring-white/[0.08] md:grid-cols-[1.1fr_0.9fr]">
         <div className="relative z-10 p-6 pt-10 sm:p-10 md:p-16">
           <Mono>BOUNCINN</Mono>
-          <h2 className="mt-5 max-w-[11ch] text-[52px] font-extrabold leading-[0.9] tracking-[-0.05em] text-white md:text-[96px]">
+          <h2 className="mt-5 max-w-[11ch] text-[52px] font-extrabold leading-[1.04] tracking-[-0.05em] text-white md:text-[96px]">
             {words.map((word, index) => (
               <span key={index} className="whitespace-nowrap">
                 {word}
