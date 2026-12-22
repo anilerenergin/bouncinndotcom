@@ -57,7 +57,7 @@ export function PublicEventPage({ event }: { event: PublicEventDetail }) {
             BOUNCINN
           </Link>
           <p className="text-xs font-black uppercase tracking-[0.22em] text-live-red">Event</p>
-          <h1 className="mt-2 text-4xl font-black leading-[0.95] tracking-tight md:text-6xl">{event.title}</h1>
+          <h1 className="mt-2 text-4xl font-black leading-[1.05] tracking-tight md:text-6xl">{event.title}</h1>
           <p className="mt-4 text-lg font-semibold text-white/78">{place}</p>
 
           <div className="mt-6 flex flex-wrap gap-2">
@@ -110,7 +110,7 @@ export function PublicVenuePage({ venue }: { venue: PublicVenueDetail }) {
             BOUNCINN
           </Link>
           <p className="text-xs font-black uppercase tracking-[0.22em] text-live-red">Venue</p>
-          <h1 className="mt-2 text-4xl font-black leading-[0.95] tracking-tight md:text-6xl">{venue.name}</h1>
+          <h1 className="mt-2 text-4xl font-black leading-[1.05] tracking-tight md:text-6xl">{venue.name}</h1>
           {type ? <p className="mt-4 text-lg font-semibold text-white/78">{type}</p> : null}
 
           <div className="mt-6 flex flex-wrap gap-2">
