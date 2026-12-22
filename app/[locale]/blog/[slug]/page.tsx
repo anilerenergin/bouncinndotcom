@@ -137,7 +137,7 @@ export default async function BlogPostPage({ params }: Props) {
         <span className="mt-6 inline-block rounded-md border border-white/15 bg-white/[0.04] px-2.5 py-1 text-[11px] uppercase tracking-[0.1em]">
           {categoryLabel(post.category, locale)}
         </span>
-        <h1 className="mt-4 text-[38px] font-extrabold leading-[0.98] tracking-[-0.045em] text-white md:text-[64px]">{post.title}</h1>
+        <h1 className="mt-4 text-[38px] font-extrabold leading-[1.05] tracking-[-0.045em] text-white md:text-[64px]">{post.title}</h1>
         {post.excerpt && <p className="mt-5 max-w-[40rem] text-[17px] leading-relaxed text-white/60 md:text-[20px]">{post.excerpt}</p>}
         <div className="mt-7 flex flex-wrap items-center gap-2.5 text-[14px] text-white/50">
           <span className="flex items-center gap-2 font-semibold text-white">
