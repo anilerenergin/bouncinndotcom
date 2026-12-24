@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
-import { AlertTriangle, ExternalLink, FileText, Loader2, Plus, Search } from 'lucide-react';
+import { AlertTriangle, CheckCircle2, CloudDownload, ExternalLink, FileText, Loader2, Plus, Search } from 'lucide-react';
 import AdminLayout from '@/components/admin/AdminLayout';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -39,6 +39,9 @@ export default function BlogListView() {
   const [search, setSearch] = useState('');
   const [status, setStatus] = useState<'all' | 'draft' | 'published'>('all');
   const [lang, setLang] = useState<'all' | 'tr' | 'en' | 'de'>('all');
+  const [reloadKey, setReloadKey] = useState(0);
+  const [isImporting, setIsImporting] = useState(false);
+  const [importResult, setImportResult] = useState('');
 
   useEffect(() => {
     let cancelled = false;
@@ -54,7 +57,28 @@ export default function BlogListView() {
         setIsLoading(false);
       });
     return () => { cancelled = true; };
-  }, []);
+  }, [reloadKey]);
+
+  // Brings the blog agent's new drafts from the Drive folder in as drafts (the site also does this once a day).
+  const importFromDrive = async () => {
+    setIsImporting(true);
+    setImportResult('');
+    setError('');
+    try {
+      const { data } = await supabase.auth.getSession();
+      const res = await fetch('/api/blog/import-drive', { method: 'POST', headers: { Authorization: `Bearer ${data.session?.access_token || ''}` } });
+      const body = (await res.json()) as { ok: boolean; error?: string; imported?: Array<{ file: string }>; skipped?: Array<{ file: string; reason: string }> };
+      if (!body.ok) throw new Error(body.error || `Import failed (${res.status})`);
+      const n = body.imported?.length || 0;
+      const skipped = body.skipped || [];
+      setImportResult(`${n === 0 ? 'No new drafts in Drive' : `${n} draft${n === 1 ? '' : 's'} imported (TR + EN)`}${skipped.length ? ` · skipped: ${skipped.map((s) => `${s.file} (${s.reason})`).join(', ')}` : ''}`);
+      if (n) setReloadKey((k) => k + 1);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Import failed');
+    } finally {
+      setIsImporting(false);
+    }
+  };
 
   const visible = useMemo(() => {
     const q = search.trim().toLocaleLowerCase('tr');
@@ -73,10 +97,21 @@ export default function BlogListView() {
           <h2 className="text-2xl font-black tracking-tight sm:text-3xl">Blog</h2>
           <p className="mt-1 text-sm text-white/60">{published} published · {rows.length - published} drafts</p>
         </div>
-        <Link href={`/${currentLocale}/admin/blog/new`}>
-          <Button className="gap-2 bg-live-red text-white hover:bg-live-red/90"><Plus className="size-4" /> New post</Button>
-        </Link>
+        <div className="flex flex-wrap gap-2">
+          <Button variant="ghost" onClick={importFromDrive} disabled={isImporting} className="gap-2 border border-white/10 text-white/80 hover:bg-white/10 hover:text-white">
+            {isImporting ? <Loader2 className="size-4 animate-spin" /> : <CloudDownload className="size-4" />} Import from Drive
+          </Button>
+          <Link href={`/${currentLocale}/admin/blog/new`}>
+            <Button className="gap-2 bg-live-red text-white hover:bg-live-red/90"><Plus className="size-4" /> New post</Button>
+          </Link>
+        </div>
       </div>
+
+      {importResult && (
+        <div className="mb-6 flex gap-2 rounded-lg border border-green-500/30 bg-green-500/10 p-4 text-sm text-green-100">
+          <CheckCircle2 className="mt-0.5 size-4 shrink-0" /><span>{importResult}</span>
+        </div>
+      )}
 
       {error && (
         <div className="mb-6 flex gap-2 rounded-lg border border-red-500/30 bg-red-500/10 p-4 text-sm text-red-100">
