@@ -140,6 +140,8 @@ export default function BlogEditView({ id, fromId, targetLocale }: { id?: string
   const [siblings, setSiblings] = useState<Sibling[]>([]);
   const [source, setSource] = useState<SourceText | null>(null);
   const [coverWidth, setCoverWidth] = useState<number | null>(null);
+  // The blog agent's notes for a draft imported from Drive (what to check, chosen keywords).
+  const [importNotes, setImportNotes] = useState<string | null>(null);
   const bodyRef = useRef<HTMLTextAreaElement>(null);
   const coverInput = useRef<HTMLInputElement>(null);
   const inlineInput = useRef<HTMLInputElement>(null);
@@ -161,6 +163,7 @@ export default function BlogEditView({ id, fromId, targetLocale }: { id?: string
         author_name: data.author_name || 'Bouncinn Ekibi', published_at: data.published_at,
         translation_group: data.translation_group || null,
       });
+      setImportNotes(data.status === 'draft' ? data.import_notes || null : null);
       setIsLoading(false);
     })();
   }, [id]);
@@ -368,6 +371,13 @@ export default function BlogEditView({ id, fromId, targetLocale }: { id?: string
       {notice && (
         <div className="mb-4 flex gap-2 rounded-lg border border-green-500/30 bg-green-500/10 p-4 text-sm text-green-100">
           <CheckCircle2 className="mt-0.5 size-4 shrink-0" /><span>{notice}</span>
+        </div>
+      )}
+      {importNotes && form.status === 'draft' && (
+        <div className="mb-4 rounded-lg border border-yellow-400/30 bg-yellow-400/10 p-4 text-sm text-yellow-50">
+          <p className="mb-2 flex items-center gap-2 font-bold"><AlertTriangle className="size-4 shrink-0" /> Imported from Drive: check before publishing</p>
+          <p className="whitespace-pre-wrap leading-relaxed text-yellow-50/85">{importNotes}</p>
+          <p className="mt-2 text-xs text-yellow-50/60">Add the cover and images, then publish. These notes are cleared when the post goes live.</p>
         </div>
       )}
 
