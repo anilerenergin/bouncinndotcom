@@ -17,6 +17,31 @@ import { localizedPath } from '@/lib/site';
 import { supabase } from '@/lib/supabase';
 
 const BUCKET = 'blog';
+/** Images of drafts are kept apart; publishing moves them to BUCKET (see scripts/blog-agent.sql). */
+const DRAFT_BUCKET = 'blog-drafts';
+const DRAFT_MARK = `/storage/v1/object/public/${DRAFT_BUCKET}/`;
+
+/** Copies every draft image a post uses (cover and inline) into the public bucket and rewrites the links. */
+async function promoteDraftImages(coverUrl: string, body: string) {
+  const urls = new Set<string>();
+  if (coverUrl.includes(DRAFT_MARK)) urls.add(coverUrl);
+  for (const match of body.matchAll(/https?:\/\/[^\s)"']+/g)) if (match[0].includes(DRAFT_MARK)) urls.add(match[0]);
+  const moved: string[] = [];
+  let cover = coverUrl;
+  let text = body;
+  for (const url of urls) {
+    const path = decodeURIComponent(url.split(DRAFT_MARK)[1].split('?')[0]);
+    const { data: file, error: downErr } = await supabase.storage.from(DRAFT_BUCKET).download(path);
+    if (downErr || !file) throw new Error(`Could not read the draft image ${path}: ${downErr?.message || 'missing'}`);
+    const { error: upErr } = await supabase.storage.from(BUCKET).upload(path, file, { contentType: file.type || 'image/webp', cacheControl: '31536000', upsert: true });
+    if (upErr) throw new Error(`Could not publish the image ${path}: ${upErr.message}`);
+    const publicUrl = supabase.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
+    if (cover === url) cover = publicUrl;
+    text = text.split(url).join(publicUrl);
+    moved.push(path);
+  }
+  return { cover, body: text, moved };
+}
 
 type Form = {
   locale: 'tr' | 'en' | 'de';
@@ -91,7 +116,7 @@ async function toWebp(bitmap: ImageBitmap, width: number, height: number, crop: 
 }
 
 /** Uploads an image; returns its public URL and the width of the original, to warn about small photos. */
-async function uploadImage(file: File, folder: string, kind: 'cover' | 'inline'): Promise<{ url: string; sourceWidth: number }> {
+async function uploadImage(file: File, folder: string, kind: 'cover' | 'inline', bucket: string = BUCKET): Promise<{ url: string; sourceWidth: number }> {
   if (!file.type.startsWith('image/')) throw new Error('Please choose an image file.');
   if (file.size > 20 * 1024 * 1024) throw new Error('The original image must be 20 MB or smaller.');
   const bitmap = await createImageBitmap(file);
@@ -102,9 +127,9 @@ async function uploadImage(file: File, folder: string, kind: 'cover' | 'inline')
     : await toWebp(bitmap, 2000, 2400, false, 450 * 1024);
   bitmap.close();
   const path = `${folder || 'draft'}/${kind}-${crypto.randomUUID().slice(0, 8)}.webp`;
-  const { error } = await supabase.storage.from(BUCKET).upload(path, blob, { contentType: 'image/webp', cacheControl: '31536000' });
+  const { error } = await supabase.storage.from(bucket).upload(path, blob, { contentType: 'image/webp', cacheControl: '31536000' });
   if (error) throw error;
-  return { url: supabase.storage.from(BUCKET).getPublicUrl(path).data.publicUrl, sourceWidth };
+  return { url: supabase.storage.from(bucket).getPublicUrl(path).data.publicUrl, sourceWidth };
 }
 
 async function revalidatePublicBlog() {
@@ -140,7 +165,7 @@ export default function BlogEditView({ id, fromId, targetLocale }: { id?: string
   const [siblings, setSiblings] = useState<Sibling[]>([]);
   const [source, setSource] = useState<SourceText | null>(null);
   const [coverWidth, setCoverWidth] = useState<number | null>(null);
-  // The blog agent's notes for a draft imported from Drive (what to check, chosen keywords).
+  // The blog agent's notes on its draft (what to check, chosen keywords).
   const [importNotes, setImportNotes] = useState<string | null>(null);
   const bodyRef = useRef<HTMLTextAreaElement>(null);
   const coverInput = useRef<HTMLInputElement>(null);
@@ -229,11 +254,23 @@ export default function BlogEditView({ id, fromId, targetLocale }: { id?: string
       return;
     }
     setIsSaving(true);
+    // Publishing moves the draft's images from the drafts bucket to the public one.
+    let coverUrl = form.cover_url;
+    let bodyText = form.body;
+    let movedImages: string[] = [];
+    if (status === 'published') {
+      try {
+        const promoted = await promoteDraftImages(form.cover_url, form.body);
+        coverUrl = promoted.cover; bodyText = promoted.body; movedImages = promoted.moved;
+      } catch (e) {
+        setError((e as Error)?.message || 'Could not move the images.'); setIsSaving(false); return;
+      }
+    }
     const row = {
       locale: form.locale, slug: form.slug, status, category: form.category, title: form.title.trim(),
-      excerpt: form.excerpt.trim() || null, short_answer: form.short_answer.trim() || null, body: form.body,
+      excerpt: form.excerpt.trim() || null, short_answer: form.short_answer.trim() || null, body: bodyText,
       faq: form.faq.filter((f) => f.q.trim() && f.a.trim()), sources: form.sources.filter((s) => s.url.trim()),
-      cover_url: form.cover_url || null, cover_alt: form.cover_alt.trim() || null,
+      cover_url: coverUrl || null, cover_alt: form.cover_alt.trim() || null,
       meta_title: form.meta_title.trim() || null, meta_description: form.meta_description.trim() || null,
       geo_questions: form.geo_questions.split(',').map((s) => s.trim().toUpperCase()).filter(Boolean),
       featured: form.featured, reading_minutes: form.reading_minutes ? Number(form.reading_minutes) : null,
@@ -253,7 +290,9 @@ export default function BlogEditView({ id, fromId, targetLocale }: { id?: string
         if (err.code === '23505' && /group_locale/.test(err.message)) throw new Error('This post already has a version in that language. Open it from the language tabs.');
         throw new Error(err.code === '23505' ? 'Another post in this language already uses this slug.' : err.message);
       }
-      setForm((f) => ({ ...f, status: data.status, published_at: data.published_at, translation_group: (data as { translation_group?: string }).translation_group || f.translation_group }));
+      setForm((f) => ({ ...f, status: data.status, published_at: data.published_at, cover_url: coverUrl, body: bodyText, translation_group: (data as { translation_group?: string }).translation_group || f.translation_group }));
+      if (movedImages.length) await supabase.storage.from(DRAFT_BUCKET).remove(movedImages);
+      if (status === 'published') setImportNotes(null);
       await revalidatePublicBlog();
       setNotice(status === 'published' ? 'Published. The post is live.' : nextStatus === 'draft' ? 'Unpublished. The post is a draft again.' : 'Saved.');
       if (!postId) { setPostId(data.id); router.replace(`/${currentLocale}/admin/blog/${data.id}`); }
@@ -268,7 +307,7 @@ export default function BlogEditView({ id, fromId, targetLocale }: { id?: string
     if (!file) return;
     setUploading('cover'); setError('');
     try {
-      const { url, sourceWidth } = await uploadImage(file, form.slug, 'cover');
+      const { url, sourceWidth } = await uploadImage(file, form.slug, 'cover', form.status === 'published' ? BUCKET : DRAFT_BUCKET);
       set('cover_url', url); setCoverWidth(Math.min(sourceWidth, 2400));
     }
     catch (e) { setError((e as Error)?.message || 'Upload failed.'); }
@@ -279,7 +318,7 @@ export default function BlogEditView({ id, fromId, targetLocale }: { id?: string
     if (!file) return;
     setUploading('inline'); setError('');
     try {
-      const { url } = await uploadImage(file, form.slug, 'inline');
+      const { url } = await uploadImage(file, form.slug, 'inline', form.status === 'published' ? BUCKET : DRAFT_BUCKET);
       const el = bodyRef.current;
       const snippet = `\n\n![Describe what the image shows](${url} "Caption, optional")\n\n`;
       const pos = el ? el.selectionStart : form.body.length;
@@ -375,7 +414,7 @@ export default function BlogEditView({ id, fromId, targetLocale }: { id?: string
       )}
       {importNotes && form.status === 'draft' && (
         <div className="mb-4 rounded-lg border border-yellow-400/30 bg-yellow-400/10 p-4 text-sm text-yellow-50">
-          <p className="mb-2 flex items-center gap-2 font-bold"><AlertTriangle className="size-4 shrink-0" /> Imported from Drive: check before publishing</p>
+          <p className="mb-2 flex items-center gap-2 font-bold"><AlertTriangle className="size-4 shrink-0" /> Notes from the blog agent: check before publishing</p>
           <p className="whitespace-pre-wrap leading-relaxed text-yellow-50/85">{importNotes}</p>
           <p className="mt-2 text-xs text-yellow-50/60">Add the cover and images, then publish. These notes are cleared when the post goes live.</p>
         </div>
