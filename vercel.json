@@ -1,0 +1,5 @@
+{
+  "crons": [
+    { "path": "/api/blog/import-drive", "schedule": "30 12 * * *" }
+  ]
+}
